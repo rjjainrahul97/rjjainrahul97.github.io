@@ -8,6 +8,9 @@ Personal site, published from the `main` branch at https://rjjainrahul97.github.
 - Version directory: https://rjjainrahul97.github.io/review/
 - Version 1 archive (original): https://rjjainrahul97.github.io/review/main/
 - Version 2 archive (growth diagnostic): https://rjjainrahul97.github.io/review/test/
+- Version 4 preview (commercial engine, under review): https://rjjainrahul97.github.io/review/v4/
+
+The full version chain, content rules and promotion steps are in `EVOLUTION.md`. Agents: see `CLAUDE.md` (Claude Code) and `AGENTS.md` (Codex).
 
 All three views are hosted together by GitHub Pages. The footer links to the version directory; each archive links back to the current website and all versions. The archives carry `noindex,follow` so they remain accessible without competing with the current page in search.
 

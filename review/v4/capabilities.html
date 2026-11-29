@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Capability map · Rahul Jain</title>
+<meta name="description" content="Interactive capability map linking sixteen projects to seven capabilities and four target roles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B4BF2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' fill='white' font-family='Arial' font-weight='700'%3ERJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2B4BF2}a:hover{color:#1A2FA8}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.nav a{color:#0B0F19;text-decoration:none;font-size:14px;font-weight:500;padding:10px 4px}
+.nav a:hover{color:#2B4BF2}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2B4BF2;margin:0}
+.disp{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;margin:0;color:#0B0F19}
+.lead{font-size:19px;line-height:1.55;color:#3D4454;margin:0}
+.body{font-size:15px;line-height:1.6;color:#3D4454;margin:0}
+.card{background:#FFFFFF;border:1px solid #E3E6EC;border-radius:18px;padding:24px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;min-height:44px;box-sizing:border-box}
+.btn-p{background:#0B0F19;color:#FFFFFF}.btn-p:hover{color:#FFFFFF;background:#2B4BF2}
+.mode{font-family:Inter,sans-serif;font-size:14px;font-weight:600;border-radius:12px;padding:12px 16px;min-height:44px;cursor:pointer;text-align:left}
+.node{font-family:Inter,sans-serif;font-size:13px;font-weight:600;border-radius:10px;cursor:pointer;text-align:left;padding:0 12px;box-sizing:border-box;line-height:1.2;transition:opacity .2s}
+.cell{height:30px;border-radius:6px;border:none;cursor:pointer;padding:0}
+.nav a.btn-p{color:#FFFFFF}
+.mob{display:none}
+.short{display:none}
+@media (max-width: 760px){
+.wrap{padding:0 20px}
+.nav{padding-top:14px !important;padding-bottom:14px !important}
+.nav div{gap:14px !important}
+.nav a{font-size:13px}
+.desk{display:none !important}
+.mob{display:flex !important}
+.full{display:none}
+.short{display:inline}
+.hm-wrap{min-width:0 !important}
+.hm-row{grid-template-columns:repeat(var(--n), minmax(0, 1fr)) !important}
+.hm-label{grid-column:1 / -1}
+}
+.dc-slot{display:contents}
+img{max-width:100%}
+</style>
+</head>
+<body>
+<div data-preview-bar style="background:#0B0F19;color:#E7EAF2;font:500 13px Inter,system-ui,sans-serif;padding:8px 20px;text-align:center">Version 4 preview · not yet live · <a href="../../" style="color:#93C5FD">Current site</a> · <a href="../" style="color:#93C5FD">All versions</a></div>
+<div style="width: 100%; background: #FFFFFF; font-family: Inter, sans-serif; color: #0B0F19">
+
+<nav class="wrap nav" aria-label="Main" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 22px; padding-bottom: 22px">
+<a href="index.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Rahul Jain</a>
+<div style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="ai-gtm.html">AI GTM</a><a href="work.html">Work</a><a href="capabilities.html" style="color: #2B4BF2">Capabilities</a><a href="builds.html">Builds</a><a href="about.html">About</a>
+</div>
+<a class="btn btn-p" href="about.html#contact" style="padding: 10px 18px">Let's talk</a>
+</nav>
+
+<section class="wrap" style="padding-top: 48px; padding-bottom: 36px; display: flex; flex-direction: column; gap: 18px">
+<p class="eyebrow">Capability map</p>
+<h1 class="disp" style="font-size: clamp(34px, 4.72vw, 68px); line-height: 1; max-width: 1050px">Sixteen projects. Seven capabilities. Trace any line.</h1>
+<p class="lead" style="max-width: 780px">Pick a view, then tap any item. The map lights up every project, capability and role it connects to. Thick lines are primary links; thin lines are supporting ones.</p>
+</section>
+
+<!-- MODE SWITCH -->
+<template data-dc="1"><section class="wrap" style="padding-bottom: 20px">
+<div role="group" aria-label="Choose a view" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+<button type="button" class="mode" onClick="{{ m.pick }}" style="{{ m.style }}" aria-pressed="{{ m.pressed }}"><span style="display: block; font-size: 15px">{{ m.label }}</span><span style="display: block; font-size: 12px; font-weight: 500; opacity: .8; padding-top: 3px">{{ m.sub }}</span></button>
+</sc-for>
+</div>
+</section></template>
+
+<!-- 3-LAYER MAP -->
+<template data-dc="2"><section class="wrap" style="padding-bottom: 64px">
+<div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 18px; background: #FAFBFD">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<p style="margin: 0; font-size: 14px; color: #3D4454"><b style="color: #0B0F19">{{ selLabel }}</b></p>
+<button type="button" class="mode" onClick="{{ clear }}" style="background: #FFFFFF; border: 1px solid #CDD2DC; color: #0B0F19; padding: 8px 14px">Clear selection</button>
+</div>
+<div class="desk" style="overflow-x: auto">
+<div style="position: relative; width: 1160px; height: 800px; margin: 0 auto">
+<div style="position: absolute; left: 0; top: 0; width: 300px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1A2FA8">{{ colA }}</div>
+<div style="position: absolute; left: 430px; top: 0; width: 300px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #4A23A8">{{ colB }}</div>
+<div style="position: absolute; left: 860px; top: 0; width: 300px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0A5C50">{{ colC }}</div>
+<svg width="1160" height="800" viewBox="0 0 1160 800" style="position: absolute; left: 0; top: 0" aria-hidden="true">
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="40">
+<path d="{{ l.d }}" fill="none" stroke="{{ l.stroke }}" stroke-width="{{ l.w }}" stroke-opacity="{{ l.op }}" stroke-linecap="round"></path>
+</sc-for>
+</svg>
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="30">
+<button type="button" class="node" onClick="{{ n.pick }}" style="{{ n.style }}" aria-pressed="{{ n.pressed }}">{{ n.label }}</button>
+</sc-for>
+</div>
+</div>
+<div class="mob" style="flex-direction: column; gap: 18px">
+<sc-for list="{{ mcols }}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #3D4454">{{ c.title }}</p>
+<sc-for list="{{ c.nodes }}" as="n" hint-placeholder-count="6"><button type="button" class="node" onClick="{{ n.pick }}" style="{{ n.style }}" aria-pressed="{{ n.pressed }}">{{ n.label }}</button></sc-for>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; color: #3D4454">Project-to-capability links come from my evidence bank. Capability-to-role links are my positioning, not a claim of past titles.</p>
+</div>
+</section></template>
+
+<!-- HEATMAP -->
+<template data-dc="3"><section style="background: #F3F4F7; padding: 80px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px"><p class="eyebrow">Heatmap</p><h2 class="disp" style="font-size: clamp(27px, 3.06vw, 44px)">Where the depth actually sits.</h2><p class="body">Rows are projects, columns are capabilities. Tap a row to trace it on the map above.</p></div>
+<div style="display: flex; gap: 16px; font-size: 13px; color: #3D4454; align-items: center">
+<span style="display: flex; gap: 6px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 4px; background: #2B4BF2"></span>Primary</span>
+<span style="display: flex; gap: 6px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 4px; background: #9AA8F5"></span>Supporting</span>
+<span style="display: flex; gap: 6px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 4px; background: #FFFFFF; border: 1px solid #CDD2DC"></span>None</span>
+</div>
+</div>
+<div class="card" style="overflow-x: auto; padding: 20px">
+<div class="hm-wrap" style="min-width: 980px; display: flex; flex-direction: column; gap: 6px">
+<div class="hm-row" style="--n: 7; display: grid; grid-template-columns: 270px repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end">
+<span class="hm-label"></span>
+<sc-for list="{{ capHeads }}" as="h" hint-placeholder-count="7"><span style="font-size: 12px; font-weight: 700; color: #0B0F19; line-height: 1.25; padding-bottom: 6px"><span class="full">{{ h.label }}</span><span class="short" style="font-size: 10.5px; letter-spacing: -.01em">{{ h.short }}</span></span></sc-for>
+</div>
+<sc-for list="{{ heatRows }}" as="r" hint-placeholder-count="15">
+<div class="hm-row" style="--n: 7; display: grid; grid-template-columns: 270px repeat(7, minmax(0, 1fr)); gap: 6px; align-items: center">
+<span class="hm-label" style="{{ r.labelStyle }}">{{ r.label }}</span>
+<sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7">
+<button type="button" class="cell" onClick="{{ r.pick }}" style="{{ c.style }}" aria-label="{{ c.aria }}"></button>
+</sc-for>
+</div>
+</sc-for>
+<div class="hm-row" style="--n: 7; display: grid; grid-template-columns: 270px repeat(7, minmax(0, 1fr)); gap: 6px; align-items: center; padding-top: 8px; border-top: 1px solid #E3E6EC">
+<span class="hm-label" style="font-size: 13px; font-weight: 700">Depth score</span>
+<sc-for list="{{ capHeads }}" as="h" hint-placeholder-count="7"><span class="disp" style="font-size: 20px; color: #1A2FA8">{{ h.score }}</span></sc-for>
+</div>
+</div>
+</div>
+</div>
+</section></template>
+
+<!-- FUNNEL -->
+<section class="wrap" style="padding-top: 80px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px">
+<p class="eyebrow">Evidence funnel</p>
+<h2 class="disp" style="font-size: clamp(27px, 3.06vw, 44px); line-height: 1.05">From raw experience to one story.</h2>
+<p class="body">Everything on this site is distilled from an evidence bank I maintain. Claims that lack an artefact are tracked separately and labelled as my own account.</p>
+</div>
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; align-items: center; gap: 8px" role="img" aria-label="Evidence funnel from 139 records to one story">
+<div style="width: 100%; background: #1A2FA8; color: #FFFFFF; border-radius: 12px; padding: 14px 20px; box-sizing: border-box; display: flex; justify-content: space-between"><span style="font-weight: 600">Evidence records</span><span class="disp" style="color: #FFFFFF; font-size: 22px">139</span></div>
+<div style="width: 86%; background: #2B4BF2; color: #FFFFFF; border-radius: 12px; padding: 14px 20px; box-sizing: border-box; display: flex; justify-content: space-between"><span style="font-weight: 600">Project experiences</span><span class="disp" style="color: #FFFFFF; font-size: 22px">86</span></div>
+<div style="width: 72%; background: #4E68F2; color: #FFFFFF; border-radius: 12px; padding: 14px 20px; box-sizing: border-box; display: flex; justify-content: space-between"><span style="font-weight: 600">Achievements + stories</span><span class="disp" style="color: #FFFFFF; font-size: 22px">30</span></div>
+<div style="width: 58%; background: #6D3FD8; color: #FFFFFF; border-radius: 12px; padding: 14px 20px; box-sizing: border-box; display: flex; justify-content: space-between"><span style="font-weight: 600">Role proofs</span><span class="disp" style="color: #FFFFFF; font-size: 22px">12</span></div>
+<div style="width: 44%; background: #4A23A8; color: #FFFFFF; border-radius: 12px; padding: 14px 20px; box-sizing: border-box; display: flex; justify-content: space-between"><span style="font-weight: 600">CV variants</span><span class="disp" style="color: #FFFFFF; font-size: 22px">6</span></div>
+<div style="width: 30%; background: #0B0F19; color: #FFFFFF; border-radius: 12px; padding: 14px 20px; box-sizing: border-box; display: flex; justify-content: space-between"><span style="font-weight: 600">Story</span><span class="disp" style="color: #FFFFFF; font-size: 22px">1</span></div>
+</div>
+</section>
+</div>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'lead', sel: null }; }
+  renderVals() {
+    const caps = [
+      ['sales', 'Sales strategy & ops'], ['revops', 'RevOps & GTM design'], ['partner', 'Partner & channel economics'],
+      ['pricing', 'Pricing & quote-to-cash'], ['corp', 'Corporate strategy & op model'], ['ai', 'AI GTM & transformation'], ['cadence', 'Operating cadence (CoS)']
+    ];
+    const capName = {}; caps.forEach((c) => { capName[c[0]] = c[1]; });
+    const emps = [['HP', 'HP Inc'], ['ACN', 'Accenture Strategy'], ['DEL', 'Monitor Deloitte']];
+    const P = [
+      ['hp1', 'HP · Enterprise accounts', 'HP', { sales: 2 }, '$8M+ a year, 4 years over quota'],
+      ['hp4', 'HP · Channel coverage', 'HP', { partner: 2, sales: 1 }, '$500K a year recurring'],
+      ['hp2', 'HP · Quota & incentives', 'HP', { sales: 2, revops: 2, partner: 1 }, 'Attainment 2/5 → 5/5'],
+      ['hp3', 'HP · Pricing & Q2C ops', 'HP', { pricing: 2, sales: 1 }, null],
+      ['gc', 'Cloud pre-sales · Chief of Staff', 'ACN', { cadence: 2, revops: 2, sales: 1 }, 'RFPs 2 months → 4 days, 9x'],
+      ['ad', 'Fuel retail · Payments', 'ACN', { pricing: 2, corp: 1, revops: 1 }, '$4.3bn revenue, 480 stations'],
+      ['se', 'Electrical OEM · Coverage', 'ACN', { sales: 2, revops: 1, partner: 1 }, '+33% coverage, $700M base'],
+      ['if', 'Consumer goods · Sales op model', 'ACN', { corp: 2, sales: 1 }, '187-FTE plan, 40 BUs'],
+      ['du', 'Paints group · CPQ', 'ACN', { pricing: 2, corp: 1 }, 'Value from year 3 → year 1'],
+      ['di', 'Hi-tech OEM · Incentive redesign', 'DEL', { partner: 2, corp: 1, cadence: 1 }, '25 → 8 plans, $70B+ OEM'],
+      ['dm', 'Hi-tech OEM · Payout delivery', 'DEL', { partner: 2, cadence: 1 }, 'First live partner payout'],
+      ['cs', 'Converge Sales · Sector strategy', 'DEL', { ai: 2, corp: 1, revops: 1 }, 'Bet moved to complex B2B'],
+      ['ob', 'Converge Sales · Outcome pricing', 'DEL', { ai: 2, pricing: 2 }, 'Gainshare pricing model'],
+      ['ao', 'GenAI practice enablement', 'DEL', { ai: 2, cadence: 1 }, '~25% utilisation, 200+ practice'],
+      ['pr', 'Pipeline reporting', 'DEL', { cadence: 2, revops: 1 }, 'Weekly leadership use'],
+      ['ba', 'Sales tools portfolio strategy', 'DEL', { corp: 2 }, 'Build vs buy criteria set']
+    ];
+    const roles = [['r_bo', 'Strategy & Ops / BizOps'], ['r_gtm', 'GTM / Sales Strategy'], ['r_ro', 'Revenue Operations'], ['r_pa', 'Partnerships'], ['r_cs', 'Corporate Strategy'], ['r_cos', 'Chief of Staff'], ['r_ai', 'AI GTM lead']];
+    const capRole = { sales: { r_gtm: 2, r_bo: 1 }, revops: { r_ro: 2, r_gtm: 1 }, partner: { r_pa: 2, r_gtm: 1 }, pricing: { r_ro: 1, r_gtm: 1, r_cs: 1 }, corp: { r_cs: 2, r_bo: 2 }, ai: { r_ai: 2, r_gtm: 1 }, cadence: { r_cos: 2, r_bo: 2 } };
+
+    const mode = this.state.mode;
+    let cols, e12 = [], e23 = [], heads;
+    const capNodes = caps.map((c) => ({ id: c[0], label: c[1] }));
+    const projNodes = P.map((p) => ({ id: p[0], label: p[1] }));
+    if (mode === 'lead') {
+      heads = ['A · Projects', 'B · Capabilities', 'C · Roles it fits'];
+      cols = [projNodes, capNodes, roles.map((r) => ({ id: r[0], label: r[1] }))];
+      P.forEach((p) => Object.keys(p[3]).forEach((k) => e12.push([p[0], k, p[3][k]])));
+      Object.keys(capRole).forEach((k) => Object.keys(capRole[k]).forEach((r) => e23.push([k, r, capRole[k][r]])));
+    } else if (mode === 'origin') {
+      heads = ['A · Employers', 'B · Projects', 'C · Capabilities'];
+      cols = [emps.map((e) => ({ id: e[0], label: e[1] })), projNodes, capNodes];
+      P.forEach((p) => { e12.push([p[2], p[0], 2]); Object.keys(p[3]).forEach((k) => e23.push([p[0], k, p[3][k]])); });
+    } else {
+      heads = ['A · Capabilities', 'B · Projects', 'C · Proven outcomes'];
+      const withOut = P.filter((p) => p[4]);
+      cols = [capNodes, withOut.map((p) => ({ id: p[0], label: p[1] })), withOut.map((p) => ({ id: 'o_' + p[0], label: p[4] }))];
+      withOut.forEach((p) => { Object.keys(p[3]).forEach((k) => e12.push([k, p[0], p[3][k]])); e23.push([p[0], 'o_' + p[0], 2]); });
+    }
+
+    const H = 800, top = 34, X = [0, 430, 860], W = 300;
+    const pos = {};
+    cols.forEach((col, ci) => {
+      const n = col.length, avail = H - top - 6;
+      const step = avail / n, h = Math.min(56, step - 8);
+      col.forEach((nd, i) => { pos[nd.id] = { ci, x: X[ci], y: top + i * step + (step - h) / 2, h }; });
+    });
+
+    const sel = this.state.sel && pos[this.state.sel] ? this.state.sel : null;
+    const actN = {}, actL = {};
+    if (sel) {
+      actN[sel] = 1;
+      const ci = pos[sel].ci;
+      const fwd = (edges, from) => { const out = []; edges.forEach((e, i) => { if (from[e[0]]) { out.push(e[1]); return i; } }); return out; };
+      const mark = (edges, tag, test) => { edges.forEach((e, i) => { if (test(e)) { actL[tag + i] = 1; actN[e[0]] = 1; actN[e[1]] = 1; } }); };
+      if (ci === 0) {
+        mark(e12, 'a', (e) => e[0] === sel);
+        const mids = {}; e12.forEach((e) => { if (e[0] === sel) mids[e[1]] = 1; });
+        mark(e23, 'b', (e) => mids[e[0]]);
+      } else if (ci === 1) {
+        mark(e12, 'a', (e) => e[1] === sel);
+        mark(e23, 'b', (e) => e[0] === sel);
+      } else {
+        mark(e23, 'b', (e) => e[1] === sel);
+        const mids = {}; e23.forEach((e) => { if (e[1] === sel) mids[e[0]] = 1; });
+        mark(e12, 'a', (e) => mids[e[1]]);
+      }
+    }
+    const curve = (a, b) => {
+      const x1 = a.x + W, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2, mx = (x1 + x2) / 2;
+      return 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2;
+    };
+    const linkObj = (e, tag, i) => {
+      const on = !sel || actL[tag + i];
+      return { d: curve(pos[e[0]], pos[e[1]]), stroke: e[2] === 2 ? (tag === 'a' ? '#2B4BF2' : '#6D3FD8') : (tag === 'a' ? '#9AA8F5' : '#B9A5F2'), w: e[2] === 2 ? 3 : 1.5, op: sel ? (on ? 0.95 : 0.06) : (e[2] === 2 ? 0.55 : 0.4) };
+    };
+    const links = e12.map((e, i) => linkObj(e, 'a', i)).concat(e23.map((e, i) => linkObj(e, 'b', i)));
+
+    const palette = [['#EEF1FF', '#1A2FA8', '#C5CDF9'], ['#F1ECFF', '#4A23A8', '#D8CFF2'], ['#E5F4F1', '#0A5C50', '#B5DDD5']];
+    const nodes = [];
+    const mcols = heads.map((h) => ({ title: h, nodes: [] }));
+    cols.forEach((col, ci) => col.forEach((nd) => {
+      const p = pos[nd.id], pl = palette[ci], isSel = nd.id === sel, on = !sel || actN[nd.id];
+      const bg = isSel ? '#0B0F19' : (sel && on ? pl[1] : pl[0]);
+      const fg = isSel || (sel && on) ? '#FFFFFF' : pl[1];
+      nodes.push({
+        label: nd.label, pressed: isSel ? 'true' : 'false',
+        style: 'position: absolute; left: ' + p.x + 'px; top: ' + p.y + 'px; width: ' + W + 'px; height: ' + p.h + 'px; background: ' + bg + '; color: ' + fg + '; border: 1px solid ' + (isSel ? '#0B0F19' : pl[2]) + '; opacity: ' + (on ? 1 : 0.35),
+        pick: () => this.setState({ sel: isSel ? null : nd.id })
+      });
+      mcols[ci].nodes.push({ label: nd.label, pressed: isSel ? 'true' : 'false', pick: () => this.setState({ sel: isSel ? null : nd.id }), style: 'width: 100%; min-height: 44px; padding: 10px 12px; background: ' + bg + '; color: ' + fg + '; border: 1px solid ' + (isSel ? '#0B0F19' : pl[2]) + '; opacity: ' + (on ? 1 : 0.4) });
+    }));
+
+    const modeDefs = [['lead', 'Where it leads', 'Projects → capabilities → roles'], ['origin', 'Where it came from', 'Employers → projects → capabilities'], ['proof', 'What it proves', 'Capabilities → projects → outcomes']];
+    const modes = modeDefs.map((m) => ({
+      label: m[1], sub: m[2], pressed: m[0] === mode ? 'true' : 'false',
+      style: m[0] === mode ? 'background: #0B0F19; color: #FFFFFF; border: 1px solid #0B0F19' : 'background: #FFFFFF; color: #0B0F19; border: 1px solid #CDD2DC',
+      pick: () => this.setState({ mode: m[0], sel: null })
+    }));
+
+    let selLabel = 'Tap any node to trace its connections.';
+    if (sel) { const all = [].concat(cols[0], cols[1], cols[2]); const f = all.find((n) => n.id === sel); selLabel = 'Tracing: ' + (f ? f.label : sel); }
+
+    const shorts = { sales: 'Sales', revops: 'RevOps', partner: 'Partner', pricing: 'Price', corp: 'Strat', ai: 'AI', cadence: 'CoS' };
+    const capHeads = caps.map((c) => ({ label: c[1], short: shorts[c[0]], score: P.reduce((s, p) => s + (p[3][c[0]] || 0), 0) }));
+    const heatRows = P.map((p) => {
+      const isSel = sel === p[0];
+      return {
+        label: p[1],
+        labelStyle: 'font-size: 13px; font-weight: ' + (isSel ? '700' : '500') + '; color: ' + (isSel ? '#2B4BF2' : '#0B0F19'),
+        pick: () => this.setState({ mode: mode === 'origin' ? 'origin' : 'lead', sel: p[0] }),
+        cells: caps.map((c) => {
+          const v = p[3][c[0]] || 0;
+          return { aria: p[1] + ', ' + c[1] + ': ' + (v === 2 ? 'primary' : v === 1 ? 'supporting' : 'none'), style: 'background: ' + (v === 2 ? '#2B4BF2' : v === 1 ? '#9AA8F5' : '#FFFFFF') + '; ' + (v === 0 ? 'outline: 1px solid #E3E6EC;' : '') + (isSel ? ' box-shadow: 0 0 0 2px #0B0F19;' : '') };
+        })
+      };
+    });
+
+    return { modes, nodes, links, mcols, colA: heads[0], colB: heads[1], colC: heads[2], selLabel, clear: () => this.setState({ sel: null }), capHeads, heatRows };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
