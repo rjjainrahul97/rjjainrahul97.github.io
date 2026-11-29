@@ -8,12 +8,12 @@ Read this before changing anything in this repository. It records every version 
 |---|---|---|---|---|
 | 1 | Original website | `/review/main/` | Archived | main at `ac982e1` |
 | 2 | Growth diagnostic | `/review/test/` | Archived | branch `preview-diagnostic` at `91f06cc` |
-| 3 | Grenade redesign | `/` (root) | **Live** | main at `433c921` |
-| 4 | Commercial engine | `/review/v4/` | **Preview, under review** | branch `v4-commercial-engine` |
+| 3 | Grenade redesign | `/review/v3/` | Archived | main at `433c921` |
+| 4 | Commercial engine | `/` (root) | **Live** | branches `v4-commercial-engine`, `v4-newsletter-name`, `promote-v4` |
 
 Archives are frozen. Only fix archive navigation or metadata, never their content.
 
-## Version 4: what it is
+## Version 4: what it is (live since 29 Nov 2026)
 
 - **Story:** "I've carried a number, fixed the machine, and now I take AI to market." Commercial strategy and operations for enterprise AI.
 - **Six pages, one story:** `index.html` (hook, three acts, "View me as" lens map), `ai-gtm.html` (the turn: where to play, how to price, how to get adoption, first 90 days), `work.html` (8 cases, lens filters), `case-partner-incentives.html` (deep case), `capabilities.html` (three-layer clickable map, heatmap, evidence funnel), `builds.html` (personal AI operating system), `about.html` (dated career arc, honest edges, awards, contact).
@@ -30,18 +30,17 @@ Archives are frozen. Only fix archive navigation or metadata, never their conten
 - **Illustrative visuals** (AI GTM funnel, sector heatmap, gainshare curve) must keep their "illustrative" or "concept" labels.
 - **Writing style:** plain UK English. No em dashes. Use curly quotes in display text.
 
-## Promoting version 4 to live (only after Rahul approves)
+## How version 4 went live (29 Nov 2026, approved by Rahul)
 
-1. Archive version 3. Copy the root `index.html`, `styles.css`, `app.js`, `Profile.jpg` and `README.md` into `/review/v3/`. Add `noindex,follow` and the same archive navigation the other archives carry.
-2. Move version 4 to the root. Copy `/review/v4/*` (including `assets/` and `Profile.jpg`) to `/`, then:
-   - remove the `data-preview-bar` banner from every page;
-   - change `robots` to `index,follow` and add a canonical URL to each page;
-   - change the footer "Versions" link from `../` to `./review/`.
-3. Delete `/review/v4/` or turn it into a redirect to `/`.
-4. Update `review/index.html`: version 3 becomes "Archived", version 4 becomes "Current".
-5. Update the version table above and the README.
-6. Re-run the checks at 1440px, 400px and 320px.
+1. Version 3 archived to `/review/v3/` (its `index.html`, `styles.css`, `app.js`, `Profile.jpg`, `README.md`), with `noindex,follow`, the archive banner and its "Website versions" link pointed at `../`.
+2. Version 4 pages moved from `/review/v4/` to the root, with `assets/dc-lite.js`. Preview banner removed; `noindex` replaced by a canonical URL and Open Graph tags; footer "Versions" link now `./review/`.
+3. Root `styles.css` and `app.js` (version 3 only) removed from the root. `review/index.html` now loads `./v3/styles.css`.
+4. `/review/v4/` now holds only redirects to the matching root pages, so old preview links keep working.
+5. `review/index.html` lists versions 1 to 4, with version 4 current.
+6. Checked at 1440px, 400px and 320px across the root pages, the version 3 archive and the versions page.
+
+The live LinkedIn newsletter is **Thinking Out Loud**. Its URL still contains the old slug `following-the-sun`; do not "fix" the slug or revert the name.
 
 ## Next redesign
 
-Repeat the pattern: build the new version under `/review/vN/` as a preview, add it to `review/index.html`, then archive the current root to `/review/v(N-1)/` before promoting. Add a row to the table above.
+Repeat the pattern: build version 5 under `/review/v5/` as a preview and add it to `review/index.html`. After Rahul approves, archive the root to `/review/v4/` (replacing the redirects there), promote, and add a row to the table above. Note that `review/index.html` borrows `./v3/styles.css`; keep that file in place or give the versions page its own stylesheet.
