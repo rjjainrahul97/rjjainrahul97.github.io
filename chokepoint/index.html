@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chokepoint board mock</title>
-<meta name="description" content="A one-screen mock of the Chokepoint strategy board game: the world map sits at the top with labelled panels for world rules, standings and coming moves below it, region markers show who holds each region, arrows show rivals' next moves, and a hand of cards sits at the bottom. Pick a posture, tap a region to place tokens, play cards and end the year to see a disaster strike and a summit begin. It plays like a digital area-control board game.">
+<meta name="description" content="A one-screen mock of the Chokepoint strategy board game: the world map sits at the top with labelled panels for world rules, standings and coming moves below it, region markers show who holds each region, arrows show rivals' next moves, and a hand of cards sits at the bottom. Pick a posture, tap a region to place tokens, play cards and end the year to see a disaster strike and a summit begin. Each year you also set a national plan: six budget lines, crisis meters for debt, energy, water and cyber, a research race for breakthroughs, and pacts, while bots run the other six countries; a year report explains what moved. It plays like a digital area-control board game with an economy underneath.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -169,6 +169,33 @@ button:focus-visible,.hub:focus-visible{outline:2px solid var(--you);outline-off
 @media(max-width:560px){.rv{grid-template-columns:20px minmax(0,1fr) 34px 16px}.rv .mb{display:none}.rv{font-size:12.5px}.rv .av{width:16px;height:16px}#dials,#rivals,#watch{gap:2px}.dial,.rv,.wl{min-height:16px}.wl{font-size:12.5px}.ph{font-size:14px}.info{gap:6px;padding:6px 8px}.panel{padding:6px 8px}.cap{display:none}.legend span{display:none}
  .dock{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hand hand" "post end";align-items:center;gap:8px 10px;padding:8px 10px}.hand{grid-area:hand;width:100%}.pw{grid-area:post}.end{grid-area:end;min-height:48px}.pb{padding:4px 0}.pb .ico{width:22px;height:22px}.left{margin-top:2px}.yr{width:26px}.stat{padding:3px 7px;font-size:14px}}
 @media(max-height:620px){.hand{height:70px}.card{height:110px}.panel>:not(.ph){display:none}}
+
+.stat.plan .v{color:var(--you)}.stat.plan.fresh{border-color:var(--you);box-shadow:0 0 0 2px rgba(233,186,124,.35)}
+.prof{max-width:560px;margin:2px auto 8px;display:grid;gap:3px;text-align:left;font-size:14px;color:var(--muted)}.prof b{color:var(--you);font:700 18px "Barlow Condensed",sans-serif}.prof i{font-style:normal;color:var(--ink)}
+.scn{display:flex;gap:6px;justify-content:center;align-items:center;margin:0 0 12px;font-size:14px;color:var(--muted)}.scn button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:#0e2129}.scn button[aria-checked="true"]{border-color:var(--you);background:#2a2416;color:var(--you)}
+.big.sheet .go1{display:block;width:100%;min-height:46px;margin-top:14px;border-radius:12px;border:1px solid var(--you);background:var(--you);color:#081319;font:700 19px "Barlow Condensed",sans-serif}
+.pbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.sm{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--edge);background:#12262e;color:var(--ink);font-size:14px}.sm.on{border-color:var(--you);background:#2a2416;color:var(--you)}.sm:disabled{opacity:.45}
+.alert{margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--edge);background:#12262e;font-size:14px;color:var(--ink)}.alert.bad{border-color:var(--bad);background:#33201d}.alert.warn{border-color:var(--warn);background:#2b2412}.alert.ok{border-color:var(--good);background:#15302a}
+.up{color:var(--good)}.down{color:var(--bad)}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 2px}.lk{display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--muted)}.lk i{display:block;width:70%;align-self:end;background:var(--good);border-radius:4px 4px 0 0;min-height:4px}.lk{height:96px;grid-template-rows:1fr auto auto}.lk.weak i{background:var(--bad)}.lk.weak small{color:var(--bad)}.lk b{color:var(--ink);font-size:14px}.lk em{font-style:normal;font-size:11px;margin-left:3px}
+.st12{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.st12 span{display:grid;padding:6px 8px;border-radius:8px;background:#12262e}.st12 b{font:600 17px "Barlow Condensed",sans-serif}.st12 small{color:var(--muted);font-size:11px;line-height:1.2}
+.meters4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}.m4c{display:grid;gap:2px;padding:6px 8px;border-radius:8px;background:#12262e;border:1px solid var(--edge)}.m4c b{font:600 18px "Barlow Condensed",sans-serif}.m4c small{font-size:11px;color:var(--muted)}
+.m4c.m2 b{color:var(--good)}.m4c.m3 b{color:var(--warn)}.m4c.m4{border-color:var(--bad)}.m4c.m4 b{color:var(--bad)}.m4c.cool b{color:var(--water)}
+.mt{position:relative;display:block;height:8px;border-radius:4px;background:#0a1a20;overflow:hidden}.mt .mn{position:absolute;left:0;top:0;bottom:0;background:var(--warn);opacity:.9}.mt .mg{position:absolute;left:0;top:0;bottom:0;background:var(--muted);opacity:.35}.mt .ml{position:absolute;left:80%;top:0;bottom:0;width:2px;background:#fff;z-index:2}
+.wev{display:grid;gap:2px;margin:6px 0;padding:8px 10px;border-radius:10px;background:#162a33;border-left:4px solid var(--water)}.wev.bt{border-left-color:var(--you)}.wev b{font:700 18px "Barlow Condensed",sans-serif}.wev span{font-size:14px}.wev small{color:var(--muted);font-size:12px}
+.hl{font:600 17px Barlow,sans-serif;color:var(--ink)!important}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--edge);background:#12262e;color:var(--ink);font-size:14px}.opt b{font:700 18px "Barlow Condensed",sans-serif;color:var(--muted)}.opt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.opt.on{border-color:var(--you);background:#2a2416}.opt.on b{color:var(--you)}
+.offer{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--edge);background:#12262e;font-size:14px}.offer .av{border-radius:50%}.offer small{display:block;color:var(--muted);font-size:12px;margin:2px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden;vertical-align:middle}.seg button{min-height:34px;min-width:44px;padding:0 12px;border:0;background:#12262e;color:var(--ink);font-size:14px}.seg button.on{background:var(--you);color:#081319;font-weight:600}
+.sel select{margin-left:4px;min-height:34px;border-radius:8px;border:1px solid var(--edge);background:#12262e;color:var(--ink);max-width:100%}
+.money{display:flex;gap:10px;align-items:center;margin:6px 0;padding:8px 10px;border-radius:10px;background:#2a2416;border:1px solid var(--you)}.money b{font:700 30px "Barlow Condensed",sans-serif;color:var(--you)}.money span{display:grid;font-size:14px}.money small{color:var(--muted);font-size:12px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;margin:8px 0;padding-top:6px;border-top:1px solid var(--edge)}.sl label{font-weight:600}.sl output{font:600 17px "Barlow Condensed",sans-serif;color:var(--you)}.sl input{grid-column:1/-1;width:100%;accent-color:var(--you);min-height:28px}.sl small{grid-column:1/-1;color:var(--muted);font-size:12px}.sl .trk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;color:var(--muted)}
+.spent{height:10px;border-radius:5px;background:#0a1a20;overflow:hidden;margin-top:8px}.spent i{display:block;height:100%;background:var(--good)}.spent i.over{background:var(--bad)}
+.drv{display:grid;gap:4px;margin:6px 0}.drv span{display:grid;grid-template-columns:130px minmax(0,1fr) 54px;gap:6px;align-items:center;height:24px;font-size:13px}.drv small{color:var(--muted)}.drv em{position:relative;height:12px;border-left:0;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--edge) calc(50% - 1px),var(--edge) calc(50% + 1px),transparent calc(50% + 1px))}.drv i{position:absolute;top:0;height:12px;border-radius:3px}.drv i.pos{background:var(--good)}.drv i.neg{background:var(--bad)}.drv b{text-align:right;font-weight:600}
+.paper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}.paper article{transform:rotate(var(--tilt));background:#f4efe3;color:#1d1d1d;padding:8px 10px;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.4)}.paper header{display:flex;justify-content:space-between;gap:6px;border-bottom:2px solid #1d1d1d;font:700 13px Georgia,serif}.paper header small{font:400 11px Barlow,sans-serif;color:#555}.paper h5{margin:6px 0 4px;font:700 15px Georgia,serif;line-height:1.2}.big.sheet .paper p{margin:0;font-size:12px;color:#444}
+.tbl tr.me td{color:var(--you);font-weight:600}
+details summary{cursor:pointer;color:var(--muted);margin:10px 0 4px}
+@media(max-width:560px){.st12{grid-template-columns:repeat(2,minmax(0,1fr))}.meters4{grid-template-columns:repeat(2,minmax(0,1fr))}.paper{grid-template-columns:1fr}.drv span{grid-template-columns:96px minmax(0,1fr) 48px}.stat.plan .cap{display:none}}
 </style>
 </head>
 <body>
@@ -200,6 +227,7 @@ button:focus-visible,.hub:focus-visible{outline:2px solid var(--you);outline-off
    <button class="stat" data-sheet="you"><span class="v"><svg class="ico"><use href="#i-coin"/></svg><span id="sBud">6.2</span></span><span class="cap">Budget</span></button>
    <button class="stat" data-sheet="you"><span class="v"><svg class="ico"><use href="#i-voice"/></svg><span id="sInf">3</span></span><span class="cap">Influence</span></button>
    <button class="stat par" data-sheet="you"><span class="v"><svg class="ico"><use href="#i-par"/></svg><span id="sPar">+1.2</span></span><span class="cap">vs par</span></button>
+   <button class="stat plan" id="planB" aria-label="National plan: budget lines, crises and research"><span class="v"><svg class="ico"><use href="#i-build"/></svg><span id="sPlan">5.0</span></span><span class="cap">National plan</span></button>
   </div>
  </header>
  <div class="stage" id="stage">
@@ -239,11 +267,11 @@ button:focus-visible,.hub:focus-visible{outline:2px solid var(--you);outline-off
   <h1>Choke<span>point</span></h1>
   <p class="tag">2027 to 2035. Pick a country and lead it through the fight over chips, data, talent and sea lanes.</p>
   <div class="why">
-   <div><b>What it is</b>A board game on a world map. Each year you pick a posture, place tokens in regions and play cards.</div>
+   <div><b>What it is</b>A board game on a world map. Each year you pick a posture, place tokens and play cards, and set your country's national plan. Bots play the other six countries.</div>
    <div><b>Why it exists</b>To show how tech, trade and climate choices link up, and how one move by a rival changes yours.</div>
-   <div><b>How you win</b>Hold regions, shape the world rules at summits, and end 2035 furthest above par.</div>
+   <div><b>How you win</b>Hold regions, shape the world rules, grow your economy faster than a bot would, and end 2035 furthest above par.</div>
   </div>
-  <div class="pickh">Play as</div><div class="pick" id="pick" role="radiogroup" aria-label="Pick your country"></div><p class="pnote" id="pnote" hidden>Picking another country starts a new game.</p><div class="pickh">Also in the game</div><div class="cast" id="cast"></div>
+  <div class="pickh">Play as</div><div class="pick" id="pick" role="radiogroup" aria-label="Pick your country"></div><p class="pnote" id="pnote" hidden>Picking another country or scenario starts a new game.</p><div class="prof" id="prof"></div><div class="scn" id="scn" role="radiogroup" aria-label="Scenario"><span>World:</span><button role="radio" data-s="calm">Calm</button><button role="radio" data-s="race">Energy race</button></div><div class="pickh">Also in the game</div><div class="cast" id="cast"></div>
   <div class="opb"><button class="go1" id="tStart">Show me how to play</button><button id="tSkip">Skip to the board</button><button id="tDeck">See all 21 cards</button></div>
  </div>
 </div>
@@ -252,6 +280,1543 @@ button:focus-visible,.hub:focus-visible{outline:2px solid var(--you);outline-off
 <script>
 {
 const AT = {"Americas":[245,145],"Europe":[515,115],"Gulf":[647,195],"SouthAsia":[715,197],"EastAsia":[770,155],"SEAsia":[818,273],"Oceania":[862,355]}, COL = {"India":"#e9ba7c","UAE":"#8ccfb5","EU":"#9db4ff","Indonesia":"#f29e8e","Australia":"#d7c56b","US":"#8cbcca","China":"#c99ad6"};
+const SIM = (() => {
+// ---- data.js ----
+// CHOKEPOINT v3.1 rules data. The JavaScript engine is the source of truth from v3.1.
+// design/v3-resolver/model2.py describes the earlier three-country v3.0 rules.
+// Numbers marked [ASM] are design judgement drawn from the 12-country factor sheet (design/v3-resolver/factors/).
+
+const COUNTRIES = ['India', 'UAE', 'EU', 'Indonesia', 'Australia', 'US', 'China'];
+const PLAYABLE = ['India', 'UAE', 'EU', 'Indonesia', 'Australia'];
+const BOT_ONLY = ['US', 'China'];
+const BUCKETS = ['Infrastructure', 'R&D bets', 'Talent', 'Adoption', 'Frontier lab', 'Energy security'];
+const LINKS = ['Power', 'Grid', 'Water', 'Data centres', 'Chips'];
+const LINK_KEYS = ['Power', 'Grid', 'Water', 'DC', 'Chip'];
+const TURNS = 9;
+const START_YEAR = 2027;
+
+// cost: points of Infrastructure money per point of [power, grid, water, data centres, chips].
+// Chips cost the least for the US and its close allies, the most under export controls.
+// chipCap: the most chip points a country can buy in a year (export-licence quota).
+const C = {
+  India: { red: 0.3, chipCap: 1.0, d: 0.40, N: 8, pref: [0.30, 0.10, 0.05, 0.40, 0.10, 0.05], Power0: 2, Grid0: 6, Water0: 2, DC0: 6, Chip0: 4,
+    cost: [1.5, 1.5, 2.5, 1.0, 2.5], Talent0: 5, TalCap: 10, leak0: 0.10, Innov0: 3, Lab0: 4, Adopt0: 0.157,
+    Debt0: 6, Rate0: 0.07, E: 8, importDep: 0.6, exportGain: 0.0, H0: 3 },
+  UAE: { red: 0.05, chipCap: 1.0, d: 0.75, N: 14, pref: [0.40, 0.10, 0.10, 0.20, 0.10, 0.10], Power0: 10, Grid0: 10, Water0: 2, DC0: 4, Chip0: 3,
+    cost: [1.5, 1.0, 2.0, 1.0, 2.0], Talent0: 5, TalCap: 6, leak0: 0.025, Innov0: 2, Lab0: 4, Adopt0: 0.64,
+    Debt0: 1, Rate0: 0.03, E: 3, importDep: 0.0, exportGain: 0.3, H0: 8 },
+  EU: { red: 0.3, chipCap: 1.5, d: 0.30, N: 14, pref: [0.25, 0.20, 0.10, 0.27, 0.15, 0.03], Power0: 6, Grid0: 4, Water0: 7, DC0: 6, Chip0: 6,
+    cost: [2.5, 2.5, 1.5, 1.2, 2.0], Talent0: 7, TalCap: 9, leak0: 0.05, Innov0: 6, Lab0: 5, Adopt0: 0.30,
+    Debt0: 12, Rate0: 0.03, E: 9, importDep: 0.55, exportGain: 0.0, H0: 4 },
+  Indonesia: { red: 0.2, chipCap: 0.8, d: 0.50, N: 6, pref: [0.35, 0.05, 0.10, 0.35, 0.05, 0.10], Power0: 2, Grid0: 4, Water0: 4, DC0: 4, Chip0: 3,
+    cost: [1.2, 1.5, 1.5, 1.0, 2.5], Talent0: 4, TalCap: 8, leak0: 0.10, Innov0: 1.5, Lab0: 2, Adopt0: 0.12,
+    Debt0: 3, Rate0: 0.065, E: 6, importDep: 0.0, exportGain: 0.15, H0: 4 },
+  Australia: { red: 0.15, chipCap: 1.5, d: 0.35, N: 8, pref: [0.35, 0.15, 0.10, 0.25, 0.05, 0.10], Power0: 8, Grid0: 6, Water0: 8, DC0: 6, Chip0: 7,
+    cost: [1.2, 1.5, 1.5, 1.0, 1.8], Talent0: 5, TalCap: 7, leak0: 0.05, Innov0: 3, Lab0: 2, Adopt0: 0.30,
+    Debt0: 3, Rate0: 0.04, E: 4, importDep: 0.0, exportGain: 0.25, H0: 6 },
+  US: { red: 0.15, chipCap: 3.0, d: 0.15, N: 16, pref: [0.20, 0.30, 0.05, 0.10, 0.30, 0.05], Power0: 10, Grid0: 4, Water0: 6, DC0: 10, Chip0: 9,
+    cost: [2.0, 3.0, 2.0, 1.2, 1.2], Talent0: 10, TalCap: 10, leak0: 0.0, Innov0: 8, Lab0: 10, Adopt0: 0.283,
+    Debt0: 24, Rate0: 0.04, E: 10, importDep: 0.1, exportGain: 0.0, H0: 7 },
+  China: { red: 0.05, chipCap: 0.6, d: 0.70, N: 16, pref: [0.35, 0.25, 0.10, 0.10, 0.15, 0.05], Power0: 6, Grid0: 10, Water0: 6, DC0: 8, Chip0: 5,
+    cost: [1.0, 1.0, 1.5, 0.8, 3.0], Talent0: 9, TalCap: 10, leak0: 0.05, Innov0: 7, Lab0: 8, Adopt0: 0.20,
+    Debt0: 12, Rate0: 0.03, E: 10, importDep: 0.25, exportGain: 0.0, H0: 6 },
+};
+
+const G = {
+  F0: 10, Fstep: 1.5, labDecay: 0.85, g0: 0.06, adoptRate: 0.15, adoptCoef: 0.006, labCap: 8, Imax: 30,
+  rentBase: 1.5, rentStep: 0.25, rentMax: 4, upkeep: 0.06, accBase: 0.6, accC: 0.04, hostBonus: 0.3,
+  talCoef: 0.4, retain: 0.01, rdCoef: 0.25, labCoef: 0.6, vcBase: 0.7, vcC: 0.03, ownDiv: 20, rentShare: 0.3,
+  innovRent: 0.15, hostCoef: 0.5, demandCoef: 0.8, incCost: 0.5, drift: 0.05, reversal: 0.15, tilt: 0.3,
+  rdPower: 0.7, rowE0: 6.0, rowEstep: 1.0, supE0: 12, supEstep: 0.4, aiEnergy: 0.3, mCoef: 2.0, fuelCoef: 0.4,
+  erosion: 1.0, hedgeCoef: 0.8, hedgePower: 1.0, hedgeDemand: 0.5, buildDemand: 0.4, poach: 0.004, crisisThr: 0.6, crisisCut: 0.5,
+  crisisConf: 0.1, flightThr: 2.5, flightFrom: 4, flightMult: 0.7, taiwanSize: 3.0, taiwanTurn: 7,
+  // v3.2.4 [ASM]: red tape holds a share (k.red) of infrastructure and lab money in approvals for a year, and delays
+  // cost a quarter of it (redLoss); it also keeps private investors away (redPrivate x red); cutting it
+  // costs cash and confidence. A lab below the frontier still earns from home adoption ("sovereign models") once it
+  // reaches sovShare of the frontier.
+  reformCut: 0.1, reformCash: 0.5, reformConf: 0.02, redFloor: 0.05, redLoss: 0.25, redPrivate: 0.5, sovRate: 0.12, sovShare: 0.4,
+};
+
+const SCENARIOS = {
+  calm: { label: 'Calm world', rowMult: 1.0, note: 'The rest of the world grows its energy demand at the normal pace.' },
+  race: { label: 'Energy race', rowMult: 1.5, note: 'The rest of the world chases energy 50% harder. Importers feel it first.' },
+};
+
+const PROFILE = {
+  India: { flag: '\u{1F1EE}\u{1F1F3}', portrait: 'india-a', map: ['india'],
+    hand: 'Talent and a huge market, but thin power and water, and talent that leaves.',
+    goal: 'Reach 45% AI adoption and keep talent at 5 or more.',
+    says: 'Says: "We will build sovereign frontier models."', does: 'Bot does: funds adoption and quick fixes, licenses breakthroughs for cash.' },
+  UAE: { flag: '\u{1F1E6}\u{1F1EA}', portrait: 'uae-a', map: ['uae'],
+    hand: 'Cash, cheap power and fast approvals, but little water, few researchers and borrowed chips.',
+    goal: 'Earn 3.5 a year from hosting other countries’ AI and reach innovation 9: more than a landlord.',
+    says: 'Says: "We will be a sovereign AI lab."', does: 'Bot does: buys infrastructure and hosts others, rents talent.' },
+  EU: { flag: '\u{1F1EA}\u{1F1FA}', portrait: 'france-a', map: ['germany', 'france'],
+    hand: 'Talent, rules and rich customers, but costly power, slow grid hook-ups and thin venture money.',
+    goal: 'Reach 80% AI adoption while owning 90% of your AI stack.',
+    says: 'Says: "We will lead with trustworthy AI."', does: 'Bot does: regulates first, funds research, rents American clouds.' },
+  Indonesia: { flag: '\u{1F1EE}\u{1F1E9}', portrait: 'indonesia-a', map: ['indonesia'],
+    hand: 'Land, nickel and a young population, but thin power on Java and few senior engineers.',
+    goal: 'Reach 45% AI adoption and compute of 6.',
+    says: 'Says: "We will be Southeast Asia’s AI hub."', does: 'Bot does: sells land and power to neighbours’ data centres, chases adoption.' },
+  Australia: { flag: '\u{1F1E6}\u{1F1FA}', portrait: 'australia-a', map: ['australia'],
+    hand: 'Sun, land, minerals and allied chips, but a small talent base and few factories.',
+    goal: 'Reach innovation 10 and earn 2.5 a year from hosting: process what you dig.',
+    says: 'Says: "We will be a clean-energy AI superpower."', does: 'Bot does: hosts others’ data centres, ships raw minerals.' },
+  US: { flag: '\u{1F1FA}\u{1F1F8}', portrait: 'usa-a', map: ['usa'],
+    hand: 'The frontier labs, the chips and the money, but a slow grid and a heavy interest bill.',
+    goal: 'Keep the lab at or above the frontier, with interest at 1.6 or less.',
+    says: 'Says: "The government will win the AI race."', does: 'Bot does: leaves bets to private money, guards the grid and the lab.' },
+  China: { flag: '\u{1F1E8}\u{1F1F3}', portrait: 'china-a', map: ['china'],
+    hand: 'Factories, a fast grid and state money, but cut off from the best chips.',
+    goal: 'Keep the lab within 1 of the frontier and chips at 6 or more.',
+    says: 'Says: "Self-reliance in every layer."', does: 'Bot does: pours state money into chips and power, gives models away to win users.' },
+};
+
+const BUCKET_HELP = [
+  'Builds your weakest link: power, grid, water, data centres or chips.',
+  'Bets on new ideas. Returns are slow and uncertain, but innovation compounds.',
+  'Keeps researchers at home and trains more. Stops the talent leak.',
+  'Gets businesses and government using AI. Value even on rented compute.',
+  'Builds an AI lab. At the frontier it earns frontier rent; below it, a lab at 40% of the frontier earns as a sovereign model for home users. Needs talent and compute.',
+  'Nuclear, storage and long-term fuel deals. Comes online after 2 years.',
+];
+
+const SIG3 = ['Enterprise AI agents show strong returns worldwide',
+  'Double down: commit 2 now, faster innovation for 3 years (shared with everyone who doubles down)',
+  'License the know-how to a global firm: +2 now', [['Cash', -2], ['Boost', 0.15]], [['Cash', 2]]];
+const SIG6 = ['AI-designed materials cut battery costs',
+  'Double down: commit 2 now, faster innovation for 3 years (shared with everyone who doubles down)',
+  'License the know-how to a global firm: +2 now', [['Cash', -2], ['Boost', 0.15]], [['Cash', 2]]];
+
+// turn -> [headline, A text, B text, A effects, B effects]. Every option costs or gains something real.
+// 'US4' = 3 if the US approved chip exports in year 4, else 1. 'Supply' adds to world energy supply for everyone.
+const DECK = {
+  India: {
+    1: ['Foreign cloud giants pledge data centres in India and ask for fast land, power and water approvals',
+      'Fast-track them: more data centres quickly, more strain on water',
+      'Approve only campuses with an Indian partner: slower, but you keep the know-how',
+      [['DC', 2], ['Water', -0.5], ['Conf', 0.05]], [['DC', 1], ['Innov', 0.5]]],
+    2: ['A cohort of top AI researchers weighs offers from US labs', 'Fund research chairs at home (cost 1.5)',
+      'Let them go and court their networks later (+0.5 saved)', [['Cash', -1.5], ['Talent', 1.5]], [['Cash', 0.5], ['Talent', -1]]],
+    3: SIG3,
+    4: ['A startup wants to run a cheaper foreign model on Indian servers', 'Allow it: faster adoption, more dependence',
+      'Block it and fund a local model (cost 1)', [['Host', 1], ['Adopt', 0.02], ['Conf', 0.05]], [['Cash', -1], ['Lab', 1]]],
+    5: ['Monsoon fails and tech-hub reservoirs run low', 'Ration industrial water',
+      'Fund water recycling plants (cost 1.5)', [['Water', -1]], [['Cash', -1.5], ['Water', 1]]],
+    6: SIG6,
+    7: ['US offers advanced chip access in return for alignment', 'Sign the deal',
+      'Stay non-aligned and buy from several suppliers', [['Chip', 'US4'], ['Conf', 0.05]], [['Chip', 1]]],
+    8: ['Bond markets question the deficit', 'Cut AI spending this year (cost 1)',
+      'Keep spending and accept a higher rate', [['Cash', -1], ['Rate', -0.01]], [['Rate', 0.01]]],
+    9: ['Election year: voters want AI jobs', 'National skilling drive (cost 1)',
+      'Announce a national frontier lab (cost 2)', [['Cash', -1], ['Adopt', 0.03]], [['Cash', -2], ['Lab', 2]]],
+  },
+  UAE: {
+    1: ['A US cloud giant proposes a gigawatt campus', 'Accept US-only chip terms',
+      'Keep options open with other suppliers', [['Chip', 2], ['Conf', 0.05]], [['Chip', 1]]],
+    2: ['Top AI researchers want visas and labs', 'Fund a research institute (cost 2)',
+      'Hire experts on contract (cost 0.5)', [['Cash', -2], ['Talent', 2]], [['Cash', -0.5], ['Talent', 0.5]]],
+    3: SIG3,
+    4: ['Desalination for data centres needs more power', 'Build solar plus desalination (cost 2)',
+      'Partner on cooling technology (cost 1)', [['Cash', -2], ['Water', 2]], [['Cash', -1], ['Water', 1]]],
+    5: ['An Arabic language model wins regional customers', 'Expand regionally: +1 now',
+      'Open-source it to build the ecosystem', [['Cash', 1], ['Adopt', 0.02]], [['Innov', 1], ['Conf', 0.05]]],
+    6: SIG6,
+    7: ['Chip export approvals come with security rules', 'Accept the rules',
+      'Diversify suppliers (cost 1)', [['Chip', 'US4'], ['Conf', 0.05]], [['Cash', -1], ['Chip', 1]]],
+    8: ['Oil prices fall and the budget tightens', 'Borrow to keep investing: +2 now',
+      'Slow projects (cost 1)', [['Cash', 2], ['Rate', 0.005]], [['Cash', -1]]],
+    9: ['Neighbours bid for the same AI tenants', 'Cut power prices for tenants (cost 1.5)',
+      'Compete on speed of approvals', [['Cash', -1.5], ['DC', 2]], [['Conf', 0.05]]],
+  },
+  EU: {
+    1: ['AI Act obligations kick in for general-purpose models', 'Enforce on schedule: trust up, launches slower',
+      'Delay with a simplification package: launches faster, critics cry foul', [['Adopt', -0.02], ['Innov', 0.5], ['Conf', 0.05]], [['Adopt', 0.02], ['Conf', -0.05]]],
+    2: ['Gas prices spike as LNG markets tighten', 'Sign long-term LNG contracts with the US (cost 1)',
+      'Restart and extend nuclear plants (cost 2, protests follow)', [['Cash', -1], ['H', 1]], [['Cash', -2], ['Power', 2], ['H', 1], ['Conf', -0.05]]],
+    3: SIG3,
+    4: ['A European AI lab’s model goes global', 'Back it as a European champion (cost 1.5)',
+      'Let a US cloud giant buy it: +1.5 now', [['Cash', -1.5], ['Lab', 1.5]], [['Cash', 1.5], ['Lab', -1]]],
+    5: ['US cloud giants offer “sovereign clouds” run from Europe', 'Accept: fast capacity, US control',
+      'Fund an EU-owned cloud (cost 2)', [['DC', 2], ['Host', 1]], [['Cash', -2], ['DC', 1], ['Innov', 0.5]]],
+    6: SIG6,
+    7: ['A chipmaker shelves its European fab', 'Raise the subsidy to keep it (cost 2)',
+      'Buy chips from Taiwan and the US instead', [['Cash', -2], ['Chip', 1.5]], [['Chip', 0.5]]],
+    8: ['US labs hire Europe’s best researchers', 'Fast-track AI talent visas and fund chairs (cost 1)',
+      'Hold the line on spending', [['Cash', -1], ['Talent', 1]], [['Talent', -1]]],
+    9: ['Elections: populists attack AI spending', 'Keep spending and borrow for it',
+      'Cut AI budgets: +1.5 now', [['Rate', 0.005], ['Conf', 0.05]], [['Cash', 1.5], ['Conf', -0.1]]],
+  },
+  Indonesia: {
+    1: ['Singapore runs out of land for data centres', 'Open special zones on Batam: fast capacity, thin margins',
+      'Demand local partners and data rules: slower, more know-how', [['DC', 2], ['Conf', 0.05]], [['DC', 1], ['Innov', 0.5]]],
+    2: ['EV makers want refined nickel', 'Ban raw ore exports to force local refining (cost 1, trade dispute)',
+      'Keep exporting raw ore: +2 now', [['Cash', -1], ['Innov', 0.7], ['Conf', -0.05]], [['Cash', 2]]],
+    3: SIG3,
+    4: ['Java’s grid is at capacity', 'Build coal plants fast (cost 1)',
+      'Push geothermal and storage (cost 2)', [['Cash', -1], ['Power', 2], ['Conf', -0.05]], [['Cash', -2], ['Power', 1.5], ['H', 1]]],
+    5: ['Digital ID and public services for 280 million people', 'Build a state cloud (cost 1.5)',
+      'Hire a US cloud: faster, more dependence', [['Cash', -1.5], ['DC', 1], ['Adopt', 0.03]], [['Adopt', 0.04], ['Host', 1]]],
+    6: SIG6,
+    7: ['China offers a smart-city package with cheap loans', 'Accept: +1 now and fast data centres',
+      'Take a US-Japan package instead (cost 1, better chips)', [['Cash', 1], ['DC', 1.5], ['Rate', 0.005]], [['Cash', -1], ['Chip', 1.5]]],
+    8: ['Plenty of young coders, few senior engineers', 'Fund a million AI apprenticeships (cost 1.5)',
+      'Import senior engineers on contract (cost 0.5)', [['Cash', -1.5], ['Talent', 1.5]], [['Cash', -0.5], ['Talent', 0.5]]],
+    9: ['The new capital, Nusantara, wants a smart-city budget', 'Fund it (cost 2)',
+      'Delay it and fix Java’s grid instead', [['Cash', -2], ['DC', 1], ['Conf', 0.05]], [['Power', 1]]],
+  },
+  Australia: {
+    1: ['Cloud giants want gigawatt campuses in the outback', 'Fast-track them with solar and wind',
+      'Approve only campuses that process local data and minerals', [['DC', 2], ['Conf', 0.05]], [['DC', 1], ['Innov', 0.5]]],
+    2: ['Critical minerals: refine at home or ship raw?', 'Subsidise local refining (cost 2)',
+      'Ship raw to China: +2 now', [['Cash', -2], ['Innov', 0.8]], [['Cash', 2]]],
+    3: SIG3,
+    4: ['Allies offer priority access to advanced chips', 'Align fully with the US',
+      'Keep options open', [['Chip', 2], ['Conf', 0.05]], [['Chip', 1]]],
+    5: ['Drought: farmers and data centres fight over water', 'Cap data-centre water use',
+      'Build desalination for data centres (cost 1.5)', [['Water', 1], ['DC', -1]], [['Cash', -1.5], ['Water', 1]]],
+    6: SIG6,
+    7: ['China slaps tariffs on Australian exports after a spat', 'Hold firm (cost 1.5)',
+      'Apologise quietly: +0.5 now', [['Cash', -1.5], ['Conf', 0.05]], [['Cash', 0.5], ['Conf', -0.1]]],
+    8: ['Top graduates leave for US labs', 'Fund national AI fellowships (cost 1)',
+      'Let them go', [['Cash', -1], ['Talent', 1]], [['Talent', -0.5]]],
+    9: ['Election: the nuclear power debate returns', 'Legalise nuclear (cost 1, protests)',
+      'Double down on solar and storage (cost 1)', [['Cash', -1], ['H', 1.5], ['Conf', -0.05]], [['Cash', -1], ['Power', 1]]],
+  },
+  US: {
+    1: ['Data centres wait years for grid connections', 'Push federal permitting reform (lawsuits follow)',
+      'Leave it to utilities and states', [['Grid', 2], ['Conf', -0.05]], []],
+    2: ['Venezuela’s oil industry reopens to US firms', 'Back US firms to run the revival: more oil for the world',
+      'Stay out and let the market decide', [['Supply', 1.0], ['Cash', 0.5], ['Conf', -0.05]], [['Supply', 0.3]]],
+    3: SIG3,
+    4: ['Allies ask for advanced chip export licences', 'Approve with security conditions: +1.5 from sales',
+      'Restrict exports to protect the lead', [['Cash', 1.5]], [['Conf', -0.05], ['Innov', 0.5]]],
+    5: ['Treasury refinancing: rates jump', 'Raise taxes on tech profits',
+      'Absorb the higher rate', [['Conf', -0.1]], [['Rate', 0.02]]],
+    6: SIG6,
+    7: ['A rival releases a cheap open model', 'Match the price and burn cash (cost 1.5)',
+      'Move up-market and cede the low end', [['Cash', -1.5], ['Lab', 1]], [['Lab', -1], ['Cash', 1]]],
+    8: ['Towns oppose new data centres over water', 'Build cold-climate campuses in Greenland under the new security deal (cost 1.5)',
+      'Override local objections at home', [['Cash', -1.5], ['DC', 1.5], ['Water', 1], ['Conf', -0.05]], [['Conf', -0.1], ['DC', 1]]],
+    9: ['Visa rules for AI researchers tighten', 'Carve out an exemption for AI talent',
+      'Hold the line on immigration', [['Talent', 0.5]], [['Talent', -1.5]]],
+  },
+  China: {
+    1: ['New export controls cut off advanced chips', 'Pour state money into domestic chips (cost 2)',
+      'Stockpile and route around the controls', [['Cash', -2], ['Chip', 1], ['Innov', 0.5]], [['Chip', 1], ['Conf', -0.05]]],
+    2: ['The first small modular reactor goes live', 'Build a fleet at home (cost 1.5)',
+      'Export reactors to partners: +1 now', [['Cash', -1.5], ['Power', 1.5], ['H', 1]], [['Cash', 1], ['Supply', 0.5]]],
+    3: SIG3,
+    4: ['A Chinese open-weight model tops global charts', 'Give it away to win users worldwide',
+      'Keep the best version closed', [['Adopt', 0.03], ['Innov', 0.5], ['Lab', -0.5]], [['Lab', 1]]],
+    5: ['A property slump drains local government budgets', 'Bail out local governments (cost 2)',
+      'Let them restructure', [['Cash', -2], ['Conf', 0.05]], [['Conf', -0.1]]],
+    6: SIG6,
+    7: ['Rare-earth export licences become a bargaining chip', 'Tighten licences: +1 now, partners furious',
+      'Keep supplies flowing', [['Cash', 1], ['Conf', -0.05]], [['Conf', 0.05]]],
+    8: ['Graduate unemployment hits a record', 'Fund AI skilling (cost 1)',
+      'Send graduates to factories', [['Cash', -1], ['Adopt', 0.03]], [['Talent', -1]]],
+    9: ['Partners ask China to finance data centres abroad', 'Finance them (cost 1.5)',
+      'Build at home instead', [['Cash', -1.5], ['Conf', 0.05], ['Supply', 0.3]], [['DC', 2]]],
+  },
+};
+
+const TAIWAN = ['Taiwan Strait blockade', 'Taiwan Strait tension: chip supply at risk next year. Own innovation cushions it.',
+  'Always', '>', -1, [['Chip', -3]]];
+// turn -> [name, warning shown the year before, metric, comparator, threshold, effects]
+const SHOCKS = {
+  India: {
+    4: ['Heatwave strains the grid', 'Heatwave forecast for next year: keep power at 4 or more.', 'Power', '<', 4,
+      [['Power', -2], ['Conf', -0.15], ['Adopt', -0.02]]],
+    7: TAIWAN,
+    8: ['Brain-drain wave as foreign labs hire', 'Foreign labs plan a hiring spree: keep talent at 6 or more.', 'Talent', '<', 6,
+      [['Talent', -1.5], ['Innov', -1]]],
+  },
+  UAE: {
+    5: ['Strait of Hormuz closed for months', 'Tension around the Strait of Hormuz: keep water at 5 or more.', 'Water', '<', 5,
+      [['Water', -2], ['Cash', -2], ['Conf', -0.1]]],
+    7: TAIWAN,
+    8: ['Expats leave after a regional scare', 'Expat sentiment is fragile: keep talent at 5 or more.', 'Talent', '<', 5,
+      [['Talent', -1.5]]],
+  },
+  EU: {
+    3: ['Winter gas squeeze', 'Gas traders expect a hard winter: keep energy security at 6 or more.', 'H', '<', 6,
+      [['Power', -1.5], ['Cash', -1], ['Conf', -0.1]]],
+    7: TAIWAN,
+    8: ['Compliance backlog stalls AI launches', 'Regulators plan a wave of AI audits: keep innovation at 8 or more.', 'Innov', '<', 8,
+      [['Adopt', -0.03], ['Conf', -0.05]]],
+  },
+  Indonesia: {
+    4: ['Java blackout', 'Grid operators warn of blackouts: keep power at 4 or more.', 'Power', '<', 4,
+      [['Power', -1.5], ['Conf', -0.1], ['Adopt', -0.01]]],
+    7: TAIWAN,
+    8: ['Nickel price crash', 'Nickel prices look shaky: keep innovation at 4 or more to have something else to sell.', 'Innov', '<', 4,
+      [['Cash', -2], ['Conf', -0.1]]],
+  },
+  Australia: {
+    5: ['Bushfires cut transmission lines', 'A fierce fire season is forecast: keep grid at 7 or more.', 'Grid', '<', 7,
+      [['Grid', -2], ['DC', -1]]],
+    7: TAIWAN,
+    8: ['Mineral prices slump', 'Mineral buyers are cutting orders: keep innovation at 6 or more.', 'Innov', '<', 6,
+      [['Cash', -2], ['Conf', -0.05]]],
+  },
+  US: {
+    6: ['Bond markets revolt', 'Bond markets are watching the interest bill: keep it under 1.3.', 'Interest', '>', 1.3,
+      [['Rate', 0.015], ['Conf', -0.15]]],
+    7: TAIWAN,
+    8: ['Grid freeze: utilities halt new hook-ups', 'Utilities warn of a hook-up freeze: get grid to 7 or more.', 'Grid', '<', 7,
+      [['DC', -2], ['Conf', -0.1]]],
+  },
+  China: {
+    4: ['Chip controls tighten again', 'Washington plans wider chip controls: keep innovation at 12 or more.', 'Innov', '<', 12,
+      [['Chip', -2]]],
+    7: ['Taiwan Strait crisis: sanctions bite', 'Taiwan Strait tension: sanctions likely next year. Own innovation cushions it.',
+      'Always', '>', -1, [['Chip', -3], ['Conf', -0.1]]],
+    8: ['Graduate protests', 'Graduate unemployment is rising: keep adoption at 30% or more.', 'Adopt', '<', 0.3,
+      [['Conf', -0.15]]],
+  },
+};
+
+// Quota: change to this year's chip licence quota. Shield: share of cyber risk removed. WaterCut: share of water build cost removed.
+const VARS = ['Cash', 'Chip', 'Conf', 'Rate', 'Talent', 'Boost', 'Host', 'Water', 'Grid', 'DC', 'Adopt', 'Lab', 'Innov',
+  'Power', 'H', 'Supply', 'Quota', 'Shield', 'WaterCut'];
+
+// ---- world.js ----
+// CHOKEPOINT v3.2 world layer: one shared world event a year, plus crisis meters.
+// Cyber-defence holders (Shield, from the research layer) take smaller cyber hits.
+// Pure data and functions; the engine calls them while building each country's effects for the turn.
+// Timings follow docs/V3_BREAKTHROUGHS.md. Sizes are design judgement [ASM], calibrated with tools/v3-bot-sweep.mjs.
+
+const add = (list, k, v) => { if (Math.abs(v) > 1e-9) list.push([k, v]); };
+const compute = (s) => Math.min(s.Power, s.Grid, s.Water, s.DC, s.Chip);
+
+// ctx = { n, s (state at the start of the year), Gp (world energy pressure this year) }
+const WORLD = {
+  1: { name: 'AI agents go mainstream', text: 'Agents start doing real office work. Countries with compute to run them adopt fastest.',
+    effects: ({ s }) => { const out = []; add(out, 'Adopt', 0.02 * Math.min(1, compute(s) / 6)); return out; } },
+  2: { name: 'AI-powered ransomware wave', text: 'Attackers use AI to break in faster. Heavy AI users with thin research defences pay most.',
+    effects: ({ s }) => { const x = s.Adopt * (1 - Math.min(1, s.Innov / 12)) * (1 - (s.Shield || 0)); const out = []; add(out, 'Cash', -2.5 * x); add(out, 'Conf', -0.1 * x); return out; } },
+  3: { name: 'China sells small reactors abroad', text: 'Cheap reactors add energy to the world market. China earns, everyone gets a little relief.',
+    effects: ({ n }) => { const out = []; if (n === 'China') { add(out, 'Cash', 1); add(out, 'Supply', 0.6); } return out; } },
+  4: { name: 'Quantum code-breaking scare', text: 'Old encryption suddenly looks breakable. Heavy AI users with thin research and no cyber defences pay to re-lock everything.',
+    effects: ({ s }) => { const out = []; add(out, 'Cash', -1.5 * s.Adopt * (1 - Math.min(1, s.Innov / 10)) * (1 - (s.Shield || 0))); return out; } },
+  5: { name: 'The first Western small reactor switches on, years late', text: 'Countries that already built energy security plug the know-how in. The rest get a head start on paper.',
+    effects: ({ s }) => { const out = []; if (s.H >= 6) add(out, 'Power', 1); else add(out, 'H', 0.3); return out; } },
+  6: { name: 'Water shortages hit three continents', text: 'Dry countries (water below 5) lose water this year. Whoever funded water research is selling the fix.',
+    effects: ({ s }) => { const out = []; if (s.Water < 5) add(out, 'Water', -1); return out; } },
+  7: { name: 'Brain-cell computers draw crowds and ethicists', text: 'Living-neuron racks go from lab to pilot. Only research-rich countries with data centres get usable compute from them.',
+    effects: ({ s }) => { const out = []; if (s.Innov >= 8 && s.DC >= 6) add(out, 'Chip', 0.5); return out; } },
+  8: { name: 'Energy price spike', calm: 'Energy markets hold', text: 'If world energy pressure is above 1.5, importers pay and exporters earn. Below it, nothing happens.',
+    effects: ({ n, s, Gp }) => { const k = C[n], out = []; if (Gp > 1.5) { add(out, 'Cash', -2 * k.importDep * (1 - s.H / 10) + (k.exportGain / 0.3)); add(out, 'Conf', -0.05 * k.importDep); } return out; } },
+  9: { name: 'Election year everywhere', text: 'Voters judge AI budgets. Governments that lost investor confidence pay for it; the rest get a bounce.',
+    effects: ({ s }) => { const out = []; if (s.Conf < 0.8) { add(out, 'Conf', -0.1); add(out, 'Rate', 0.005); } else add(out, 'Conf', 0.05); return out; } },
+};
+
+function worldEvent(t, Gp) {
+  const w = WORLD[t];
+  if (!w) return null;
+  return { turn: t, name: t === 8 && Gp <= 1.5 ? w.calm : w.name, text: w.text };
+}
+
+// Crisis meters, 0 to 1+. A meter at 1 or more at the start of a year triggers that crisis this year.
+// No crisis can hit in years 1 and 2 (time to read the meters). After a crisis, the same one cannot hit again the next year.
+const CRISIS_FROM = 3;
+const CRISES = {
+  energy: { name: 'Rolling blackouts', label: 'Energy', fix: 'energy security and power',
+    effects: [['Power', -1.5], ['Adopt', -0.01], ['Conf', -0.1]] },
+  water: { name: 'Water protests against data centres', label: 'Water', fix: 'infrastructure while water is your weakest link',
+    effects: [['DC', -1], ['Cash', -1], ['Conf', -0.15]] },
+  cyber: { name: 'Major AI-enabled breach', label: 'Cyber', fix: 'R&D bets (innovation), or holding the cyber-defence breakthrough',
+    effects: [['Cash', -1.5], ['Adopt', -0.02], ['Conf', -0.1]] },
+};
+
+// Each country's distinctive weak spot [ASM]: the EU's gas dependence, Java's thin grid and Jakarta's sinking
+// groundwater, Australia's exposed online economy, the Gulf's water. 1 = average exposure.
+const EXPOSURE = { EU: { energy: 2.2 }, Indonesia: { energy: 1.3, water: 2.0 }, Australia: { cyber: 1.25 }, UAE: { water: 1.1 } };
+
+function meters({ n, s, Gp, t, stress, crisisThr, pendingH = 0 }) {
+  const k = C[n], x = { energy: 1, water: 1, cyber: 1, ...(EXPOSURE[n] || {}) };
+  // Energy security already contracted (paid for, not yet online) counts half: markets see it coming.
+  const H = Math.min(10, s.H + 0.5 * pendingH);
+  return {
+    fiscal: stress / crisisThr,
+    energy: x.energy * (Math.max(0, Gp - 1) * k.importDep * (1 - H / 10) * 2.6 + Math.max(0, 4 - s.Power) / 4 * 0.9),
+    water: x.water * (Math.max(0, (5 - s.Water) / 5) * (0.7 + 0.6 * s.Adopt) + (t >= 6 ? 0.35 : 0)),
+    cyber: x.cyber * (1 - (s.Shield || 0)) * (s.Adopt * (1 - Math.min(1, s.Innov / 10)) * 1.4 + (t >= 2 ? 0.1 : 0) + (t >= 4 && s.Innov < 6 ? 0.25 : 0)),
+  };
+}
+
+// ---- research.js ----
+// CHOKEPOINT v3.2 research layer: R&D money gets a direction (a track), breakthroughs land on the researched
+// timeline (docs/V3_BREAKTHROUGHS.md), and everyone who does not own one chooses how to get it.
+// Deterministic: dates move only with money, never with chance. Sizes are design judgement [ASM].
+
+const TRACKS = ['AI', 'Security', 'Energy', 'Water', 'Bio', 'Compute'];
+const TRACK_HELP = {
+  AI: 'AI research agents', Security: 'cyber defence and post-quantum locks', Energy: 'small reactors, then fusion',
+  Water: 'cheap desalination', Bio: 'AI-designed drugs and proteins', Compute: 'brain-cell and low-power chips',
+};
+
+// base: the year it lands with ordinary funding (1 = 2027). pull: world funding in the track, summed to the end of the
+// year before, that brings it forward one year. min: below this at its base year, it slips one year.
+// fee: licence price. scale: cash a year for 3 years once you can manufacture it. row: royalties the owner earns
+// from the rest of the world each year for 3 years. tech: what holding it does to you (copies get 70%).
+const BREAKTHROUGHS = [
+  { id: 'shield', short: 'AI cyber shield', track: 'Security', base: 3, pull: 4, fee: 1.2, scale: 0.3, row: 0.4,
+    name: 'AI cyber-defence agents', text: 'Software that hunts intruders at machine speed. Holders cut their cyber risk by half, for good.',
+    tech: () => [['Shield', 0.5]] },
+  { id: 'drug', short: 'AI-designed drug', track: 'Bio', base: 4, pull: 14, fee: 1.5, scale: 0.6, row: 0.8,
+    name: 'First AI-designed drug approved', text: 'A drug found by AI clears its final trial. Research cycles shorten for whoever holds the platform.',
+    tech: () => [['Innov', 0.5], ['Boost', 0.02]] },
+  { id: 'agents', short: 'AI research agents', track: 'AI', base: 5, pull: 12, fee: 2.0, scale: 0.4, row: 0.6,
+    name: 'AI research agents', text: 'Agents that run experiments end to end. Holders innovate faster for 3 years and adopt AI faster.',
+    tech: () => [['Boost', 0.05], ['Adopt', 0.02]] },
+  { id: 'desal', short: 'cheap desalination', track: 'Water', base: 6, pull: 13, min: 4, fee: 1.2, scale: 0.3, row: 0.4,
+    name: 'Cheap solar desalination', text: 'Seawater for less than bottled water. Holders build water 40% cheaper and get water at once; everyone else gets 15% cheaper water from the published papers.',
+    tech: () => [['WaterCut', 0.4], ['Water', 1]] },
+  { id: 'smr', short: 'factory-built reactors', track: 'Energy', base: 7, pull: 40, fee: 2.0, scale: 0.4, row: 0.6,
+    name: 'Factory-built small reactors', text: 'Reactors roll off assembly lines. Holders gain energy security and power; low public confidence brings protests.',
+    tech: ({ s }) => [['H', 1.5], ['Power', 1], ...(s.Conf < 0.8 ? [['Conf', -0.05]] : [])] },
+  { id: 'neuro', short: 'brain-cell computers', track: 'Compute', base: 8, pull: 8, fee: 1.5, scale: 0.3, row: 0.4,
+    name: 'Brain-cell compute racks', text: 'Living-neuron racks go commercial. Holders add chips outside any export quota (half as much without data centres at 5 or more).',
+    tech: ({ s }) => [['Chip', s.DC >= 5 ? 1 : 0.5]] },
+  { id: 'fusion', short: 'fusion power', track: 'Energy', base: 10, pull: 60, fee: 3.0, scale: 0.5, row: 1.0, longShot: true,
+    name: 'Fusion power on the grid', text: 'Due after 2035. Only an all-in energy research push brings it inside the game.',
+    tech: () => [['H', 2], ['Power', 1], ['Supply', 0.5]] },
+];
+const BT = Object.fromEntries(BREAKTHROUGHS.map((b) => [b.id, b]));
+
+const RESPONSES = {
+  license: { label: 'License it', factor: 1 },
+  copy: { label: 'Copy it', factor: 0.7 },
+  codev: { label: 'Co-develop', factor: 1 },
+  skip: { label: 'Skip', factor: 0 },
+};
+const KIND_FACTOR = { own: 1, license: 1, codev: 1, copy: 0.7 };
+const COPY = { conf: -0.05, friction: -0.3, frictionYears: 2, quotaCut: -0.3, quotaYears: 3 };
+const CODEV = { feeShare: 0.5, Innov: 0.4, Talent: 0.3 };
+const DIFFUSION = { desal: [['WaterCut', 0.15]] };
+const ROYALTY_YEARS = 3;
+const SCALE_YEARS = 3;
+const ROUTE = { own: 1, China: 1, ally: 0.6, none: 0.3 };
+
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const scaleFx = (fx, k) => fx.map(([v, x]) => [v, x * k]);
+
+function worldFunding(state, track) {
+  return sum(COUNTRIES.map((n) => state.rd?.[n]?.[track] || 0));
+}
+
+// Does breakthrough b land at the start of year t? Uses funding up to the end of year t-1, so it is known in advance.
+function landsIn(state, b, t) {
+  if (state.bt?.[b.id]) return false;
+  const cum = worldFunding(state, b.track);
+  if (t === b.base - 1 && cum >= b.pull) return true;
+  if (t === b.base && (!b.min || cum >= b.min)) return true;
+  if (b.min && t === b.base + 1) return true;
+  return false;
+}
+const landing = (state, t = state.turn) => BREAKTHROUGHS.filter((b) => landsIn(state, b, t));
+
+// The top funder of the track owns the IP. Nobody funded it: a global consortium owns it.
+function ownerOf(state, b) {
+  let best = null, top = 0.5;
+  for (const n of COUNTRIES) { const v = state.rd?.[n]?.[b.track] || 0; if (v > top + 1e-9) { top = v; best = n; } }
+  return best;
+}
+
+// The year a breakthrough is expected, for the research race panel.
+function outlook(state, b, t = state.turn) {
+  const landed = state.bt?.[b.id];
+  if (landed) return { landed: true, year: landed.year, owner: landed.owner };
+  const cum = worldFunding(state, b.track);
+  let year = b.base;
+  if (b.min && cum < b.min && t >= b.base) year = b.base + 1;
+  if (t <= b.base - 1 && cum >= b.pull) year = b.base - 1;
+  return { landed: false, year, cum, pull: b.pull, canPull: t <= b.base - 1, owner: ownerOf(state, b) };
+}
+
+// Tracks that still have a breakthrough coming inside the game (fusion counts only for an all-in player).
+function pendingTracks(state, t = state.turn, { longShots = false } = {}) {
+  return TRACKS.filter((tr) => BREAKTHROUGHS.some((b) => b.track === tr && !state.bt?.[b.id] && (longShots || !b.longShot)
+    && outlook(state, b, t).year >= t));
+}
+
+// What a response does to you in the year the breakthrough lands.
+function responseEffects(b, kind, s) {
+  const fx = [];
+  if (kind === 'own' || kind === 'license') fx.push(...b.tech({ s }));
+  if (kind === 'license') fx.push(['Cash', -b.fee]);
+  if (kind === 'copy') fx.push(...scaleFx(b.tech({ s }), KIND_FACTOR.copy), ['Conf', COPY.conf]);
+  if (kind === 'codev') fx.push(['Cash', -b.fee * CODEV.feeShare], ['Innov', CODEV.Innov], ['Talent', CODEV.Talent]);
+  if (kind === 'skip' && DIFFUSION[b.id]) fx.push(...DIFFUSION[b.id]);
+  return fx;
+}
+
+// Short labels for the response buttons.
+function responseText(b, kind, owner) {
+  const o = owner || 'a global consortium';
+  return {
+    license: `Pay ${b.fee} now, full effect now. ${o} earns the fee.`,
+    copy: `Free, 70% of the effect now. ${owner ? `${o} retaliates: −${Math.abs(COPY.friction)} a year in trade for ${COPY.frictionYears} years${owner === 'US' ? ` and a smaller US chip quota for ${COPY.quotaYears} years` : ''}` : 'Lawyers circle'}, confidence −5%.`,
+    codev: `Pay ${b.fee * CODEV.feeShare} now and learn how it works (innovation +${CODEV.Innov}, talent +${CODEV.Talent}); full effect arrives next year.`,
+    skip: `Nothing now.${DIFFUSION[b.id] ? ' You still get 15% cheaper water from the published papers.' : ''}`,
+  };
+}
+
+// ---- pacts.js ----
+// CHOKEPOINT v3.2 pacts. Offers arrive from the bots and from Japan (a partner, not a player); each player can also
+// propose one pact a year. Pacts start the year after signing and run 3 years. Breaking one costs confidence and cash,
+// and the partner comes back next year with worse terms. Deterministic: offers and bot answers follow fixed rules.
+
+const PARTNER = 'Japan';
+const YEARS = 3;
+const BREAK = { conf: -0.1, cash: -0.5 };
+const WORSE = 1.5; // renegotiated terms: the member's costs rise by half
+const OFFER_YEARS = [2, 8]; // first and last year offers arrive (a pact signed in the last year would never run)
+const SELLERS = ['UAE', 'Australia', 'Indonesia'];
+const BUYERS = ['India', 'EU', 'China'];
+const BUYS_FROM = { India: 'UAE', EU: 'Australia', China: 'Indonesia' };
+
+// member = the side that asked for or receives the main benefit; host = the side that supplies it.
+const PACTS = {
+  chips: { short: 'US chip pact', name: 'US chip alignment', member: [['Quota', 0.4], ['Cash', -0.3]], host: [['Cash', 0.3]], excl: 'factory',
+    text: 'A bigger US chip quota every year. China cuts trade with you in return.' },
+  factory: { short: 'China factory deal', name: 'China factory scale-up', member: [['Quota', -0.4], ['Cash', 0.4]], host: [['Cash', 0.3]], route: 'China', excl: 'chips',
+    text: 'Chinese factories mass-produce your breakthroughs at full scale and cut your costs. The US cuts your chip quota.' },
+  energy: { short: 'energy deal', name: 'Energy supply deal', member: [['H', 0.4], ['Cash', -0.4]], host: [['Cash', 0.4], ['Power', -0.2]],
+    text: 'The buyer gains energy security every year. The seller earns cash but sends some power abroad.' },
+  talent: { short: 'talent swap', name: 'Talent exchange', member: [['Talent', 0.25], ['Cash', -0.3]], host: [['Talent', 0.15], ['Cash', -0.2]],
+    text: 'Researchers swap labs. Both sides gain talent and pay for the visas.' },
+  water: { short: 'water deal', name: 'Water technology deal', member: [['Water', 0.5], ['Cash', -0.4]], host: [['Cash', 0.4]],
+    text: 'Desalination and recycling kit, installed every year. The supplier earns the fees.' },
+  allyfab: { short: 'Japan factory deal', name: 'Allied factories in Japan', member: [['Cash', -0.3]], host: [], route: 'ally',
+    text: 'Japanese factories build your breakthroughs at 60% scale. Slower than China, no strings.' },
+};
+
+const isCountry = (x) => COUNTRIES.includes(x);
+const covers = (p, t) => p.from <= t && t <= p.to;
+const involves = (p, n) => p.host === n || p.member === n;
+const pactsOf = (state, n) => (state.pacts || []).filter((p) => involves(p, n));
+const activePacts = (state, n, t = state.turn) => pactsOf(state, n).filter((p) => covers(p, t));
+// A pact of this type for n that is running now or signed to start later.
+const running = (state, n, type, t, role) => pactsOf(state, n).some((p) => p.type === type && p.to >= t && (!role || p[role] === n));
+
+function pactEffects(state, n, t = state.turn) {
+  const out = [];
+  for (const p of activePacts(state, n, t)) {
+    const role = p.member === n ? 'member' : 'host';
+    for (const [k, v] of PACTS[p.type][role]) out.push([k, role === 'member' && p.worse && v < 0 ? v * WORSE : v]);
+  }
+  return out;
+}
+
+// How breakthroughs get manufactured this year: own factories, a factory pact, or small batches.
+function routeOf(state, n, t = state.turn) {
+  const s = state.st[n];
+  const pacts = activePacts(state, n, t).filter((p) => p.member === n && PACTS[p.type].route).map((p) => PACTS[p.type].route);
+  if (pacts.includes('China')) return 'China';
+  if (s.Talent >= 7 && s.DC >= 7) return 'own';
+  if (pacts.includes('ally')) return 'ally';
+  return 'none';
+}
+
+const offer = (type, host, member, to, t, extra = {}) => ({ id: `${type}.${host}.${member}.${t}`, type, host, member, to, t, ...extra });
+
+// Offers that reach country n at the start of year t, most urgent first, at most two (plus any from human players).
+function offersFor(state, n, t = state.turn, { cyber = 0, energy = 0, water = 0, Gp = 1, holds = 0 } = {}) {
+  if (t < OFFER_YEARS[0] || t > OFFER_YEARS[1]) return [];
+  const s = state.st[n], out = [];
+  // Only bots and Japan make offers on their own; human players offer through proposals (the inbox).
+  const botish = (x) => state.seats?.[x] !== 'human';
+  const inbox = (state.inbox?.[n] || []).filter((o) => o.t === t);
+  // Renegotiation: whoever was let down last year comes back with worse terms.
+  for (const p of state.pacts || []) {
+    if (p.broken !== t - 1 || p.breaker !== n) continue;
+    const other = p.host === n ? p.member : p.host;
+    if (state.seats?.[other] === 'human') continue;
+    if (!running(state, n, p.type, t)) out.push(offer(p.type, p.host, p.member, n, t, { worse: p.member === n, reneg: true }));
+  }
+  const notUSChina = n !== 'US' && n !== 'China';
+  const chipWeak = LINK_KEYS.every((k) => s.Chip <= s[k]);
+  if (notUSChina && (t === 2 || t === 5) && (s.Chip < 6 || chipWeak) && !running(state, n, 'chips', t) && !running(state, n, 'factory', t))
+    out.push(offer('chips', 'US', n, n, t));
+  if (notUSChina && (t === 3 || t === 6) && (holds > 0 || s.Innov >= 4) && !running(state, n, 'chips', t) && !running(state, n, 'factory', t))
+    out.push(offer('factory', 'China', n, n, t));
+  // Energy: sellers offer in even years, buyers ask in odd years, once energy is getting tight.
+  if (Gp > 1 || energy >= 0.4) {
+    if (BUYS_FROM[n] && t % 2 === 0 && !running(state, n, 'energy', t, 'member')) out.push(offer('energy', BUYS_FROM[n], n, n, t));
+  }
+  if (Gp > 1 && SELLERS.includes(n) && t % 2 === 1) {
+    const buyer = Object.keys(BUYS_FROM).find((b) => BUYS_FROM[b] === n);
+    if (buyer && !running(state, buyer, 'energy', t, 'member')) out.push(offer('energy', n, buyer, n, t));
+  }
+  if ((t === 5 || t === 7) && (s.Water < 4 || water >= 0.5) && !running(state, n, 'water', t, 'member')) {
+    const owner = state.bt?.desal?.owner;
+    const host = owner && owner !== n ? owner : PARTNER;
+    out.push(offer('water', host, n, n, t));
+  }
+  if (t === 4 && n !== 'US' && s.Talent < 6 && !running(state, n, 'talent', t, 'member')) out.push(offer('talent', n === 'EU' ? PARTNER : 'EU', n, n, t));
+  if ((t === 4 || t === 7) && notUSChina && holds > 0 && routeOf(state, n, t) === 'none' && !running(state, n, 'allyfab', t) && !running(state, n, 'factory', t))
+    out.push(offer('allyfab', PARTNER, n, n, t));
+  // A bot only offers what it would itself sign (a seller short of power keeps it at home).
+  const willing = (o) => { const other = counterpart(o, n); return botish(other) && (o.reneg || accepts(state, other, o, { Gp }).ok); };
+  return [...inbox, ...out.filter(willing).slice(0, 2)];
+}
+
+// Pacts country n can propose this year, to anyone (bots and Japan answer at once, human players next year).
+function proposable(state, n, t = state.turn) {
+  if (t > OFFER_YEARS[1]) return [];
+  const out = [];
+  const add = (type, host, member) => { if (!running(state, member, type, t, 'member')) out.push(offer(type, host, member, host === n ? member : host, t, { from: n })); };
+  if (n !== 'US' && n !== 'China') { add('chips', 'US', n); add('factory', 'China', n); add('allyfab', PARTNER, n); }
+  if (BUYS_FROM[n] || BUYERS.includes(n)) for (const sel of SELLERS) if (sel !== n) add('energy', sel, n);
+  if (SELLERS.includes(n)) for (const b of BUYERS) if (b !== n) add('energy', n, b);
+  if (n !== 'EU') add('talent', 'EU', n);
+  add('talent', PARTNER, n);
+  add('water', PARTNER, n);
+  return out;
+}
+
+const offerId = (o) => o.id;
+const counterpart = (o, n) => (o.host === n ? o.member : o.host);
+
+// Rule-based answers. `who` is the side being asked. Japan always deals; bots follow their persona.
+const BOT_TAKES = {
+  India: { chips: false, factory: false, energy: true, talent: true, water: true, allyfab: true },
+  UAE: { chips: true, factory: false, energy: true, talent: true, water: true, allyfab: true },
+  EU: { chips: false, factory: false, energy: true, talent: true, water: false, allyfab: true },
+  Indonesia: { chips: false, factory: true, energy: true, talent: true, water: true, allyfab: false },
+  Australia: { chips: true, factory: false, energy: true, talent: true, water: false, allyfab: true },
+  US: { chips: true, factory: false, energy: false, talent: true, water: false, allyfab: false },
+  China: { chips: false, factory: true, energy: true, talent: false, water: false, allyfab: false },
+};
+
+function accepts(state, who, o, { stressed = false, Gp = 1 } = {}) {
+  const t = o.t, other = counterpart(o, who);
+  if (who === PARTNER) return { ok: true, why: 'Japan signs: it sells the kit' };
+  if (o.type === 'chips' && who === 'US') {
+    if (running(state, other, 'factory', t)) return { ok: false, why: `US declines: ${other} builds with China` };
+    return { ok: true, why: 'US signs: one more customer for American chips' };
+  }
+  if (o.type === 'factory' && who === 'China') {
+    if (running(state, other, 'chips', t)) return { ok: false, why: `China declines: ${other} is in the US chip pact` };
+    return { ok: true, why: 'China signs: more factories, more friends' };
+  }
+  if (o.type === 'energy' && who === o.host) {
+    if (state.st[who].Power < 4) return { ok: false, why: `${who} declines: it needs its power at home` };
+    return { ok: true, why: `${who} signs: steady energy sales` };
+  }
+  if (o.type === 'talent' && who === o.host && who === 'EU') {
+    if (state.st[other].Talent < 3) return { ok: false, why: 'EU declines: not enough researchers to swap' };
+    return { ok: true, why: 'EU signs: researchers flow both ways' };
+  }
+  if (o.type === 'water' && who === o.host) return { ok: true, why: `${who} signs: it sells the kit` };
+  // The side receiving the main benefit (the member) decides by persona, and avoids new costs under debt stress.
+  const takes = BOT_TAKES[who]?.[o.type];
+  const costs = PACTS[o.type][who === o.member ? 'member' : 'host'].some(([k, v]) => k === 'Cash' && v < 0);
+  if (!takes) return { ok: false, why: `${who} declines: not its kind of deal` };
+  const me = state.st[who];
+  if (o.type === 'factory' && (me.Chip < 6 || me.Chip <= Math.min(...LINK_KEYS.map((k) => me[k])) + 0.5)) return { ok: false, why: `${who} declines: it is short of chips and the US would cut them` };
+  if (stressed && costs) return { ok: false, why: `${who} declines: debt stress` };
+  if (o.type === 'energy' && who === o.member && Gp <= 1 && !o.reneg) return { ok: false, why: `${who} declines: energy is cheap` };
+  return { ok: true, why: `${who} signs` };
+}
+
+function makePact(o, t, signer) {
+  return { id: `${o.type}.${o.host}.${o.member}.${t}`, type: o.type, host: o.host, member: o.member, from: t + 1, to: t + YEARS,
+    signed: t, signer, worse: !!o.worse, broken: null, breaker: null };
+}
+
+const isHumanPartner = (state, x) => isCountry(x) && state.seats?.[x] === 'human';
+
+// ---- engine.js ----
+// CHOKEPOINT v3.1 turn resolver. Deterministic, no randomness, no network.
+// v3.0 (three countries) matched design/v3-resolver/model2.py to 1e-9. From v3.1 this file is the source of truth.
+// v3.1 changes: seven countries (US and China bot-only), chips are a buildable link, events can move
+// energy security (H) and world energy supply (Supply).
+// v3.2: a world event every year and crisis meters (world.js); research tracks and breakthroughs (research.js);
+// pacts (pacts.js). Everything a country can be charged this year is known at the start of the year, so the
+// budget preview still equals the resolved budget.
+
+
+
+
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+const argminFirst = (a) => { let i = 0; for (let j = 1; j < a.length; j++) if (a[j] < a[i]) i = j; return i; };
+const zeroEffects = () => Object.fromEntries(VARS.map((v) => [v, 0]));
+
+const VERSION = 'v3.2.4';
+const RESPONSE_KINDS = ['license', 'copy', 'codev', 'skip'];
+const frontier = (t) => G.F0 + G.Fstep * (t - 1);
+
+function outcomes(n, s, t, interest) {
+  const k = C[n];
+  const compute = Math.min(s.Power, s.Grid, s.Water, s.DC, s.Chip);
+  const F = frontier(t);
+  // At the frontier a lab earns frontier rent; below it, a sovereign lab earns from home adoption once 'good enough'.
+  const labRent = s.Lab >= F ? Math.min(G.rentMax, G.rentBase + G.rentStep * (s.Lab - F)) : G.sovRate * k.E * s.Adopt * Math.min(1, s.Lab / (G.sovShare * F));
+  const vc = k.E * s.Adopt * (G.vcBase + G.vcC * compute);
+  const demand = G.demandCoef * k.E * s.Adopt;
+  const host = G.hostCoef * Math.max(0, compute - demand);
+  const cap = labRent - G.upkeep * s.Lab + G.innovRent * s.Innov + host;
+  const own = Math.min(1, (compute + s.Lab / 2 + s.Innov / 2) / G.ownDiv);
+  const rentOut = G.rentShare * vc * (1 - own);
+  const P = vc + cap - rentOut;
+  const res = (s.Chip + compute + Math.min(10, s.Innov)) / 3 - 2 * s.Hosted - Math.min(3, interest);
+  return { P, VC: vc, Cap: cap, RentOut: rentOut, LabRent: labRent, HostRent: host, Own: own, Res: res, F,
+    Lab: s.Lab, Adopt: s.Adopt, Talent: s.Talent, Innov: s.Innov, compute, interest, Chip: s.Chip, Conf: s.Conf,
+    Power: s.Power, Grid: s.Grid, Water: s.Water, DC: s.DC, Debt: s.Debt, H: s.H };
+}
+
+// Exact split of a change in prosperity between two years into its five drivers: the physical links (compute),
+// adoption, innovation, the frontier lab and time (the frontier moving on). Shapley values, so the parts always
+// add up to the change. a and b are history records; ta and tb their turn numbers.
+const DRIVERS = ['links', 'Adopt', 'Innov', 'Lab', 'time'];
+function explainChange(n, a, b, ta, tb) {
+  const P = (mask) => {
+    const L = mask & 1 ? b : a;
+    const s = { Power: L.Power, Grid: L.Grid, Water: L.Water, DC: L.DC, Chip: L.Chip,
+      Adopt: (mask & 2 ? b : a).Adopt, Innov: (mask & 4 ? b : a).Innov, Lab: (mask & 8 ? b : a).Lab };
+    return outcomes(n, s, mask & 16 ? tb : ta, 0).P;
+  };
+  const vals = Array.from({ length: 32 }, (_, m) => P(m));
+  const fact = [1, 1, 2, 6, 24, 120], bits = (m) => m.toString(2).replace(/0/g, '').length;
+  const out = {};
+  DRIVERS.forEach((d, i) => {
+    let v = 0;
+    for (let m = 0; m < 32; m++) if (!(m & (1 << i))) v += (fact[bits(m)] * fact[4 - bits(m)] / fact[5]) * (vals[m | (1 << i)] - vals[m]);
+    out[d] = v;
+  });
+  return out;
+}
+
+function eventEffects(state, n, t, choice) {
+  const eff = zeroEffects();
+  if (choice !== 'A' && choice !== 'B') return eff;
+  const card = DECK[n][t];
+  for (const [v, size0] of (choice === 'A' ? card[3] : card[4])) {
+    let size = size0;
+    if (size === 'US4') size = state.choices.US[3] === 'A' ? 3 : 1;
+    eff[v] += size;
+  }
+  return eff;
+}
+
+function metric(name, s, interest) {
+  return { Power: s.Power, Talent: s.Talent, Interest: interest, Grid: s.Grid, Water: s.Water, Innov: s.Innov, H: s.H,
+    Adopt: s.Adopt, Always: 0 }[name];
+}
+
+function newGame({ scenario = 'calm', seats = { India: 'human' } } = {}) {
+  seats = Object.fromEntries(COUNTRIES.map((n) => [n, seats[n] === 'human' ? 'human' : 'bot']));
+  const rowMult = (SCENARIOS[scenario] || SCENARIOS.calm).rowMult;
+  const state = { version: VERSION, scenario, rowMult, turn: 1, seats: { ...seats }, supplyBonus: 0, cool: {},
+    choices: {}, st: {}, hist: {}, rec: {}, boostAdded: {}, log: [],
+    rd: {}, track: {}, bt: {}, hold: {}, sched: {}, pacts: [], inbox: {}, deals: [] };
+  for (const n of COUNTRIES) {
+    const k = C[n];
+    const s = { Power: k.Power0, Grid: k.Grid0, Water: k.Water0, DC: k.DC0, Chip: k.Chip0, Talent: k.Talent0,
+      Innov: k.Innov0, Lab: k.Lab0, Adopt: k.Adopt0, Debt: k.Debt0, Rate: k.Rate0, Conf: 1.0, Hosted: 0, H: k.H0, target: 'None',
+      Shield: 0, WaterCut: 0, Red: k.red };
+    const o = outcomes(n, s, 0, s.Debt * s.Rate);
+    state.st[n] = s;
+    state.hist[n] = [o];
+    state.rec[n] = { demand: [G.aiEnergy * k.E * s.Adopt], Etal: [], Ehedge: [0, 0], stress: [0, 0], compute: [o.compute], held: [0, 0] };
+    state.boostAdded[n] = [];
+    state.choices[n] = [];
+    state.cool[n] = { energy: 0, water: 0, cyber: 0 };
+    state.rd[n] = Object.fromEntries(TRACKS.map((tr) => [tr, 0]));
+    state.track[n] = 'AI';
+    state.hold[n] = [];
+    state.sched[n] = [];
+    state.inbox[n] = [];
+  }
+  return state;
+}
+
+const isOver = (state) => state.turn > TURNS;
+
+// World energy pressure for the coming turn: set by last year's demand of all players plus the rest of the world.
+function worldPressure(state, t = state.turn) {
+  return (state.rowMult * (G.rowE0 + G.rowEstep * t) + sum(COUNTRIES.map((n) => state.rec[n].demand.at(-1)))) /
+    (G.supE0 + G.supEstep * t + (state.supplyBonus || 0));
+}
+
+// Money available this turn, given this country's own event choice, borrowing and incentive target.
+// Everything else it depends on is already known at the start of the turn, so the preview equals the resolved budget.
+function previewBudget(state, n, { event, borrow = 0, target = 'None', bt = {}, pact = {}, reform = false }) {
+  const t = state.turn, k = C[n], s = state.st[n], rec = state.rec[n];
+  const e = eventEffects(state, n, t, event);
+  const sh = SHOCKS[n][t];
+  let hit = false;
+  if (sh) {
+    const v = metric(sh[2], s, state.hist[n].at(-1).interest);
+    hit = sh[3] === '<' ? v < sh[4] : v > sh[4];
+    if (hit) for (const [v2, size] of sh[5]) e[v2] += size;
+  }
+  if (t === G.taiwanTurn) e.Chip += G.taiwanSize * Math.min(1, s.Innov / 30);
+  const Gp = worldPressure(state, t);
+  // The world event hits every country, scaled by its exposure at the start of the year.
+  const worldFx = WORLD[t] ? WORLD[t].effects({ n, s, Gp }) : [];
+  for (const [v2, size] of worldFx) e[v2] += size;
+  // Crisis meters: full at the start of the year means the crisis hits this year (not twice in a row).
+  const m = crisisMeters(state, n, t);
+  const crises = t < CRISIS_FROM ? [] : Object.keys(CRISES).filter((c) => m[c] >= 1 && t > (state.cool?.[n]?.[c] ?? 0));
+  for (const c of crises) for (const [v2, size] of CRISES[c].effects) e[v2] += size;
+  const cash0 = e.Cash;
+  // Breakthroughs landing this year: the top funder owns it, everyone else licenses, copies, co-develops or skips.
+  const research = landing(state, t).map((b) => {
+    const owner = ownerOf(state, b);
+    const kind = owner === n ? 'own' : RESPONSE_KINDS.includes(bt[b.id]) ? bt[b.id] : 'skip';
+    const fx = responseEffects(b, kind, s);
+    for (const [v2, size] of fx) e[v2] += size;
+    return { id: b.id, kind, owner, fx };
+  });
+  // Scale income: breakthroughs you hold earn cash for 3 years, at the scale your factories allow.
+  const grants = research.filter((r) => ['own', 'license', 'copy'].includes(r.kind)).map((r) => ({ id: r.id, kind: r.kind, from: t }));
+  const route = routeOf(state, n, t);
+  const scaleCash = [...(state.hold?.[n] || []), ...grants].filter((h) => h.from <= t && t < h.from + SCALE_YEARS)
+    .reduce((a2, h) => a2 + BT[h.id].scale * KIND_FACTOR[h.kind] * ROUTE[route], 0);
+  e.Cash += scaleCash;
+  // Scheduled: royalties earned, co-developed tech arriving, retaliation for copying.
+  const sched = (state.sched?.[n] || []).filter((x) => x.t === t);
+  for (const x of sched) for (const [v2, size] of x.fx) e[v2] += size;
+  const researchCash = e.Cash - cash0;
+  // Pacts running this year, and the cost of breaking one now (it still runs to the end of this year).
+  const pfx = pactEffects(state, n, t);
+  for (const [v2, size] of pfx) e[v2] += size;
+  const breaks = (pact.break || []).filter((id) => activePacts(state, n, t).some((p) => p.id === id && p.to > t));
+  e.Conf += BREAK.conf * breaks.length; e.Cash += BREAK.cash * breaks.length;
+  // Cutting red tape: paid now, takes effect on this year's projects.
+  const reformed = !!reform && redOf(state, n) > G.redFloor + 1e-9;
+  if (reformed) { e.Cash -= G.reformCash; e.Conf -= G.reformConf; }
+  const pactCash = e.Cash - cash0 - researchCash;
+  const rate = s.Rate + e.Rate;
+  const debt = s.Debt + borrow;
+  const interest = debt * rate;
+  const fuel = G.fuelCoef * k.N * Math.max(0, Gp - 1) * (k.importDep * (1 - s.H / 10) - k.exportGain);
+  const crisis = rec.stress.at(-1) > G.crisisThr && rec.stress.at(-2) > G.crisisThr;
+  const rev = t > 1 && target !== s.target ? G.reversal : 0;
+  const conf = Math.min(1.2, Math.max(0.5, s.Conf + G.drift - rev + e.Conf - (crisis ? G.crisisConf : 0)));
+  const inc = target === 'None' ? 0 : G.incCost;
+  const base = k.d * k.N * (crisis ? G.crisisCut : 1);
+  const budget = base + borrow - interest - fuel + e.Cash - inc;
+  const flight = t >= G.flightFrom && rec.compute.at(-1) < G.flightThr ? G.flightMult : 1;
+  // Red tape also keeps private investors away: they put in less where approvals are slow.
+  const redNow = reformed ? Math.max(G.redFloor, redOf(state, n) - G.reformCut) : redOf(state, n);
+  const pv = (1 - k.d) * k.N * conf * flight * (1 - G.redPrivate * redNow);
+  return { e, hit, shock: sh ? sh[0] : '', Gp, rate, debt, interest, fuel, crisis, rev, conf, inc, base, budget, flight, pv,
+    eventCash: e.Cash, world: worldEvent(t, Gp), worldFx, meters: m, crises,
+    research, scaleCash, researchCash, route, sched, pactFx: pfx, pactCash, breaks, reformed };
+}
+
+// Offers reaching country n this year (from bots, Japan, or a human player's proposal last year).
+function offersOf(state, n, t = state.turn) {
+  const m = crisisMeters(state, n, t);
+  return offersFor(state, n, t, { energy: m.energy, water: m.water, cyber: m.cyber, Gp: worldPressure(state, t),
+    holds: (state.hold?.[n] || []).length });
+}
+const stressOf = (state, n) => state.rec[n].stress.at(-1);
+const redOf = (state, n) => state.st[n].Red ?? C[n].red;
+// How a bot (or Japan) answers a proposal from n: known before the player commits.
+function answerTo(state, n, o) {
+  const other = counterpart(o, n);
+  if (state.seats?.[other] === 'human') return { ok: null, why: `${other}’s player decides next year` };
+  return accepts(state, other, o, { stressed: state.rec[other] ? stressOf(state, other) > 0.45 : false, Gp: worldPressure(state, state.turn) });
+}
+
+// Crisis meters for a country at the start of year t (what the player sees while deciding).
+function crisisMeters(state, n, t = state.turn) {
+  const rec = state.rec[n];
+  return meters({ n, s: state.st[n], Gp: worldPressure(state, t), t, stress: rec.stress.at(-1), crisisThr: G.crisisThr,
+    pendingH: G.hedgeCoef * (rec.Ehedge.at(-1) + rec.Ehedge.at(-2)) });
+}
+
+function shockWarning(n, t) {
+  const sh = SHOCKS[n][t];
+  return sh ? { name: sh[0], text: sh[1], metric: sh[2], cmp: sh[3], threshold: sh[4] } : null;
+}
+
+// decisions[n] = { event: 'A'|'B', borrow: number, target: string, spend: [6 numbers] }
+function resolveTurn(prev, decisions) {
+  if (isOver(prev)) throw new Error('Game is over');
+  const state = structuredClone(prev);
+  const t = state.turn;
+  for (const n of COUNTRIES) state.choices[n][t - 1] = decisions[n].event;
+  const crowd = (t === 3 || t === 6) ? Math.max(1, COUNTRIES.filter((n) => decisions[n].event === 'A').length) : 1;
+  const Gp = worldPressure(state, t);
+  const pre = {};
+  for (const n of COUNTRIES) { // pass 1: money and effective spend
+    const k = C[n], d = decisions[n];
+    const spend = d.spend.map((x) => Math.max(0, Number(x) || 0));
+    const borrow = Math.max(0, Number(d.borrow) || 0);
+    const target = d.target || 'None';
+    const track = TRACKS.includes(d.track) ? d.track : (state.track?.[n] || 'AI');
+    const q = previewBudget(state, n, { event: d.event, borrow, target, bt: d.bt || {}, pact: d.pact || {}, reform: !!d.reform });
+    const w = k.pref.map((pr, i) => (target !== 'None' ? (1 - G.tilt) * pr + G.tilt * (BUCKETS[i] === target ? 1 : 0) : pr));
+    const spent = sum(spend);
+    const scale = spent <= 0 ? 1 : Math.min(1, Math.max(0, q.budget) / spent);
+    const E = spend.map((x, i) => x * scale * (1 - 0.25 * k.d) + q.pv * w[i]);
+    pre[n] = { ...q, target, borrow, spend, spent, scale, E, w, track };
+    state.rec[n].Etal.push(E[2]);
+  }
+  const report = { turn: t, Gp, crowd, countries: {} };
+  for (const n of COUNTRIES) { // pass 2: stocks and outcomes
+    const k = C[n], s = state.st[n], q = pre[n], e = q.e, E = q.E, rec = state.rec[n];
+    rec.Ehedge.push(E[5]);
+    const H = Math.min(10, Math.max(0, s.H + G.hedgeCoef * rec.Ehedge[rec.Ehedge.length - 3] + e.H));
+    const M = 1 + Math.max(0, Gp - 1) * G.mCoef * k.importDep * (1 - H / 10);
+    const erosion = Math.max(0, Gp - 1) * k.importDep * (1 - H / 10) * G.erosion;
+    // Five links: power, grid, water, data centres, chips. Infrastructure money builds the weakest one.
+    const links = [s.Power + e.Power - erosion + G.hedgePower * (H - s.H), s.Grid + e.Grid, s.Water + e.Water, s.DC + e.DC,
+      s.Chip + e.Chip];
+    const wi = argminFirst(links);
+    const waterCut = Math.min(0.5, (s.WaterCut || 0) + e.WaterCut);
+    const chipCap = Math.max(0, k.chipCap + e.Quota);
+    const costs = [k.cost[0] * M, k.cost[1] * M, k.cost[2] * (1 - waterCut), k.cost[3], k.cost[4]];
+    // Chips can only be bought up to the yearly export-licence quota (chipCap). Money left over
+    // spills to the next weakest physical link.
+    // Red tape: a share of this year's infrastructure and lab money waits a year for approvals and loses a quarter
+    // to delay costs; what survives from last year arrives now.
+    const red = q.reformed ? Math.max(G.redFloor, redOf(state, n) - G.reformCut) : redOf(state, n);
+    const held = state.rec[n].held || [0, 0];
+    const infraNow = E[0] * (1 - red) + held[0], labNow = E[4] * (1 - red) + held[1];
+    state.rec[n].held = [E[0] * red * (1 - G.redLoss), E[4] * red * (1 - G.redLoss)];
+    let money = infraNow, powerBuild = 0, chipBought = 0;
+    const build = (i) => {
+      let pts = money / costs[i];
+      if (i === 4) pts = Math.min(pts, Math.max(0, chipCap - chipBought));
+      pts = Math.min(pts, Math.max(0, 10 - links[i]));
+      links[i] += pts; money -= pts * costs[i];
+      if (i === 4) chipBought += pts;
+      if (i === 0) powerBuild += pts * costs[i];
+    };
+    build(wi);
+    if (money > 1e-9) build(argminFirst(links.map((v, i) => (i === wi ? Infinity : v))));
+    for (let i = 0; i < 5; i++) links[i] = clamp(links[i], 0, 10);
+    const chip = links[4];
+    const compute = Math.min(...links);
+    const others = sum(COUNTRIES.filter((m) => m !== n).map((m) => state.rec[m].Etal.at(-1)));
+    const leak = Math.max(0, k.leak0 - G.retain * E[2]) + G.poach * others;
+    const talent = Math.min(k.TalCap, Math.max(0, s.Talent * (1 - leak) + G.talCoef * E[2] + e.Talent));
+    state.boostAdded[n].push(e.Boost / crowd);
+    const boost = sum(state.boostAdded[n].slice(-3));
+    const tf = Math.min(1, talent / 8);
+    const innov = s.Innov + s.Innov * (G.g0 + boost) * tf * (1 - s.Innov / G.Imax) +
+      G.rdCoef * Math.max(0, E[1]) ** G.rdPower * Math.min(1, talent / 10) + e.Innov;
+    const lab = s.Lab * G.labDecay + G.labCoef * labNow * Math.min(1, talent / G.labCap, compute / G.labCap) + e.Lab;
+    const hosted = Math.min(1, s.Hosted + e.Host);
+    const access = G.accBase + G.accC * compute + G.hostBonus * hosted;
+    const adopt = Math.min(0.95, s.Adopt + G.adoptRate * access * s.Adopt * (1 - s.Adopt) + G.adoptCoef * E[3] + e.Adopt);
+    const s2 = { Power: links[0], Grid: links[1], Water: links[2], DC: links[3], Chip: chip, Talent: talent, Innov: innov,
+      Lab: lab, Adopt: adopt, Debt: q.debt, Rate: q.rate, Conf: q.conf, Hosted: hosted, H, target: q.target,
+      Shield: Math.min(0.9, (s.Shield || 0) + e.Shield), WaterCut: waterCut, Red: red };
+    state.st[n] = s2;
+    const o = outcomes(n, s2, t, q.interest);
+    Object.assign(o, { budget: q.budget, fuel: q.fuel, crisis: q.crisis, flight: q.flight, hit: q.hit, shock: q.shock,
+      G: Gp, M, leak, weakest: LINKS[argminFirst(links)], built: LINKS[wi], spent: q.spent,
+      world: q.world, worldFx: q.worldFx, meters: q.meters, crises: q.crises, chipCap, red, heldOut: [E[0] * red, E[4] * red], heldIn: held, reformed: q.reformed,
+      research: q.research.map(({ id, kind, owner }) => ({ id, kind, owner })), scaleCash: q.scaleCash, researchCash: q.researchCash,
+      route: q.route, pactCash: q.pactCash, track: pre[n].track,
+      scale: q.scale, E, pv: q.pv, borrow: q.borrow, target: q.target });
+    state.hist[n].push(o);
+    rec.demand.push(G.aiEnergy * k.E * adopt + G.buildDemand * powerBuild + G.hedgeDemand * E[5]);
+    state.supplyBonus = (state.supplyBonus || 0) + e.Supply;
+    rec.stress.push((q.interest + Math.max(0, q.fuel)) / (k.d * k.N));
+    for (const c of q.crises) state.cool[n][c] = t + 1;
+    rec.compute.push(compute);
+    report.countries[n] = { decision: { event: decisions[n].event, borrow: q.borrow, target: q.target, spend: q.spend, track: q.track, reform: !!decisions[n].reform },
+      stress: rec.stress.at(-1) };
+  }
+  research(prev, state, pre, t);
+  pacts(prev, state, decisions, t);
+  state.log.push(report);
+  state.turn = t + 1;
+  return state;
+}
+
+const later = (state, n, t, fx, why) => { if (fx.length) state.sched[n].push({ t, fx, why }); };
+
+// Research bookkeeping after the year: funding by track, who holds what, royalties and retaliation for later years.
+function research(prev, state, pre, t) {
+  for (const n of COUNTRIES) {
+    const q = pre[n];
+    state.rd[n][q.track] += Math.max(0, q.E[1]);
+    state.track[n] = q.track;
+  }
+  for (const b of landing(prev, t)) {
+    const owner = ownerOf(prev, b);
+    state.bt[b.id] = { year: t, owner, resp: Object.fromEntries(COUNTRIES.map((n) => [n, pre[n].research.find((r) => r.id === b.id).kind])) };
+    let fees = 0;
+    for (const n of COUNTRIES) {
+      const kind = state.bt[b.id].resp[n], s = prev.st[n];
+      if (kind === 'skip') continue;
+      state.hold[n].push({ id: b.id, kind, from: kind === 'codev' ? t + 1 : t });
+      if (kind === 'license') fees += b.fee;
+      if (kind === 'codev') { fees += b.fee * CODEV.feeShare; later(state, n, t + 1, b.tech({ s }), `${b.id}.codev`); }
+      if (kind === 'copy' && owner) {
+        for (let y = 1; y <= COPY.frictionYears; y++) later(state, n, t + y, [['Cash', COPY.friction]], `${b.id}.copy.${owner}`);
+        if (owner === 'US') for (let y = 1; y <= COPY.quotaYears; y++) later(state, n, t + y, [['Quota', COPY.quotaCut]], `${b.id}.copy.US`);
+      }
+    }
+    if (owner) for (let y = 1; y <= ROYALTY_YEARS; y++) later(state, owner, t + y, [['Cash', b.row + fees / ROYALTY_YEARS]], `${b.id}.royalty`);
+  }
+}
+
+// Pact bookkeeping: accepted offers, breaks and proposals. Rules read the start-of-year state, so bots answer as previewed.
+function pacts(prev, state, decisions, t) {
+  // Running next year (signed this year counts): no duplicate pair, no chip pact alongside a China factory pact.
+  const running = (type, member, host) => state.pacts.some((p) => p.type === type && p.member === member && (!host || p.host === host) && p.to >= t + 1);
+  const sign = (o, signer, how) => {
+    const ex = PACTS[o.type].excl;
+    if (running(o.type, o.member, o.host) || (ex && running(ex, o.member))) return false;
+    state.pacts.push(makePact(o, t, signer));
+    state.deals.push({ t, kind: 'signed', type: o.type, host: o.host, member: o.member, by: signer, how, worse: !!o.worse });
+    return true;
+  };
+  for (const n of COUNTRIES) {
+    const d = decisions[n].pact || {};
+    const offers = offersOf(prev, n, t);
+    for (const id of d.accept || []) {
+      const o = offers.find((x) => x.id === id);
+      if (o) sign(o, n, o.from ? 'proposal' : o.reneg ? 'renegotiation' : 'offer');
+    }
+    state.inbox[n] = (state.inbox[n] || []).filter((o) => o.t > t);
+    for (const id of d.break || []) {
+      const p = state.pacts.find((x) => x.id === id && (x.host === n || x.member === n) && x.from <= t && t < x.to);
+      if (!p) continue;
+      p.to = t; p.broken = t; p.breaker = n;
+      state.deals.push({ t, kind: 'broken', type: p.type, host: p.host, member: p.member, by: n });
+    }
+    const pr = d.propose && proposable(prev, n, t).find((x) => x.id === d.propose);
+    if (pr) {
+      const other = counterpart(pr, n);
+      if (prev.seats[other] === 'human') {
+        state.inbox[other].push({ ...pr, id: `${pr.type}.${pr.host}.${pr.member}.${t + 1}`, to: other, t: t + 1, from: n });
+        state.deals.push({ t, kind: 'proposed', type: pr.type, host: pr.host, member: pr.member, by: n, to: other });
+      } else {
+        const ans = answerTo(prev, n, pr);
+        if (ans.ok) sign(pr, n, 'proposal');
+        else state.deals.push({ t, kind: 'declined', type: pr.type, host: pr.host, member: pr.member, by: n, to: other, why: ans.why });
+      }
+    }
+  }
+}
+
+function goalMet(n, last) {
+  return { India: last.Adopt >= 0.45 && last.Talent >= 5, US: last.Lab >= last.F && last.interest <= 1.6,
+    UAE: last.HostRent >= 3.5 && last.Innov >= 9, EU: last.Adopt >= 0.8 && last.Own >= 0.9,
+    Indonesia: last.Adopt >= 0.45 && last.compute >= 6,
+    Australia: last.Innov >= 10 && last.HostRent >= 2.5, China: last.Lab >= last.F - 1 && last.Chip >= 6 }[n];
+}
+
+function scoreOf(state, n) {
+  const h = state.hist[n], last = h.at(-1);
+  const goal = goalMet(n, last);
+  const growth = last.P / h[0].P - 1;
+  return { score: 100 * growth + 5 * last.Res + 25 * (goal ? 1 : 0), growth, res: last.Res, goal,
+    crises: h.slice(1).filter((x) => x.crisis).length, flights: h.slice(1).filter((x) => x.flight < 1).length,
+    hits: h.map((x, i) => (x.hit ? i : null)).filter((x) => x !== null) };
+}
+
+// Run fixed plans (used by tests and the Python parity check). plans[n] = { event:[9], borrow:[9], target:[9], spend:[[6]x9] }
+function runPlans(plans, scenario = 'calm') {
+  let state = newGame({ scenario, seats: Object.fromEntries(COUNTRIES.map((n) => [n, 'bot'])) });
+  for (let t = 1; t <= TURNS; t++) {
+    const dec = {};
+    for (const n of COUNTRIES) {
+      const p = plans[n];
+      dec[n] = { event: p.event[t - 1], borrow: p.borrow[t - 1], target: p.target[t - 1], spend: p.spend[t - 1] };
+    }
+    state = resolveTurn(state, dec);
+  }
+  return state;
+}
+
+function plan(event, borrow, target, spend) {
+  return { event: [...event], borrow: Array(9).fill(borrow), target: Array(9).fill(target), spend: Array(9).fill(spend) };
+}
+
+// ---- bots.js ----
+// Rule-based bots for CHOKEPOINT v3. Deterministic: same state, same decision.
+// Each bot has a persona: what the country says it will do versus what it actually does.
+// Rules read only what a human player can see on screen (state, budget preview, next year's warning, world pressure).
+
+
+
+
+// tracks: where each bot aims its research, in order. bt: how it gets a breakthrough it does not own
+// (falls back to `cheap` when the licence is unaffordable or debt stress is high).
+const PERSONA = {
+  India: { target: 'Adoption', base: [0.35, 0.15, 0.25, 0.25, 0, 0], tracks: ['Bio', 'AI', 'Water'],
+    bt: (b) => (b.id === 'drug' ? 'copy' : 'license'), cheap: 'copy',
+    value: { Boost: 8, Lab: 0.4, Host: 0.3 } }, // short-termist: licenses breakthroughs, tolerates dependence, copies drugs
+  US: { target: 'Infrastructure', base: [0.55, 0.2, 0, 0, 0.25, 0], tracks: ['AI', 'Security', 'Compute'],
+    bt: () => 'license', cheap: 'skip',
+    value: { Boost: 30, Lab: 1.2, Host: 0 } }, // private money leads; government guards grid and lab
+  UAE: { target: 'Infrastructure', base: [0.32, 0.16, 0.16, 0.16, 0.16, 0.04], tracks: ['Water', 'AI', 'Energy'],
+    bt: () => 'license', cheap: 'codev',
+    value: { Boost: 30, Lab: 0.4, Host: 0.2 } }, // cash rich: doubles down, buys infrastructure, rents talent
+  EU: { target: 'R&D bets', base: [0.25, 0.3, 0.15, 0.1, 0.1, 0.1], tracks: ['Bio', 'Energy', 'AI'],
+    bt: () => 'license', cheap: 'codev',
+    value: { Boost: 12, Lab: 0.8, Host: -0.5, Adopt: 12 } }, // says trustworthy AI; funds research, rents US clouds
+  Indonesia: { target: 'Infrastructure', base: [0.45, 0.05, 0.15, 0.3, 0, 0.05], tracks: ['Water', 'Energy'],
+    bt: () => 'codev', cheap: 'copy',
+    value: { Boost: 6, Lab: 0.2, Host: 0.3 } }, // hub talk; sells land and power, chases adoption, takes cash now
+  Australia: { target: 'None', base: [0.3, 0.25, 0.15, 0.2, 0, 0.1], tracks: ['Security', 'Energy'],
+    bt: (b, owner) => (owner === 'China' ? 'codev' : 'license'), cheap: 'codev',
+    value: { Boost: 10, Lab: 0.2, Host: 0.2 } }, // superpower talk; hosts others, ships raw minerals
+  China: { target: 'Infrastructure', base: [0.4, 0.3, 0.1, 0.05, 0.15, 0], tracks: ['Energy', 'Compute', 'AI'],
+    bt: (b, owner) => (owner === 'US' ? 'copy' : 'codev'), cheap: 'copy',
+    value: { Boost: 30, Lab: 1.0, Host: -0.5 } }, // self-reliance: state money into chips, power and labs
+};
+
+// Research direction: the first persona track with a breakthrough still to come; meters can override.
+function botTrack(state, n) {
+  const open = pendingTracks(state, state.turn), m = crisisMeters(state, n, state.turn);
+  if (m.cyber >= 0.6 && open.includes('Security')) return 'Security';
+  if (m.water >= 0.6 && open.includes('Water')) return 'Water';
+  return PERSONA[n].tracks.find((tr) => open.includes(tr)) || open[0] || PERSONA[n].tracks[0];
+}
+
+// How a bot gets a breakthrough it does not own. Skips what it does not need.
+function botResponse(state, n, b, owner, budget, stressed) {
+  const s = state.st[n], m = crisisMeters(state, n, state.turn);
+  const useless = (b.id === 'shield' && m.cyber < 0.3 && s.Adopt < 0.4) || (b.id === 'desal' && s.Water >= 7)
+    || (b.id === 'smr' && C[n].importDep < 0.1 && s.H >= 7) || (b.id === 'neuro' && s.Chip >= 8);
+  if (useless) return 'skip';
+  let pick = PERSONA[n].bt(b, owner);
+  const cost = pick === 'license' ? b.fee : pick === 'codev' ? b.fee / 2 : 0;
+  if (stressed || cost > 0.35 * Math.max(0, budget)) pick = PERSONA[n].cheap;
+  if (pick === 'codev' && b.fee / 2 > 0.35 * Math.max(0, budget)) pick = n === 'US' ? 'skip' : 'copy';
+  // Copying from the US costs chip quota: only China (by persona) or the chip-rich take that risk.
+  if (pick === 'copy' && owner === 'US' && n !== 'China' && s.Chip < 7) pick = 'skip';
+  return pick;
+}
+
+const VALUE = { Cash: 1, Chip: 0.6, Conf: 4, Rate: -60, Talent: 0.7, Water: 0.6, Grid: 0.6, DC: 0.6, Power: 0.6,
+  Adopt: 20, Innov: 0.8, H: 0.8, Supply: 0.3 };
+
+function weakestLink(s) {
+  const links = LINK_KEYS.map((k) => s[k]);
+  let i = 0; for (let j = 1; j < links.length; j++) if (links[j] < links[i]) i = j;
+  return { name: LINKS[i], key: LINK_KEYS[i], value: links[i] };
+}
+
+function eventValue(state, n, option, stressed) {
+  const card = DECK[n][state.turn];
+  const p = PERSONA[n], s = state.st[n], weak = weakestLink(s);
+  let v = 0;
+  for (const [k, size0] of (option === 'A' ? card[3] : card[4])) {
+    const size = size0 === 'US4' ? (state.choices.US[3] === 'A' ? 3 : 1) : size0;
+    let unit = p.value[k] ?? VALUE[k] ?? 0;
+    if (k === 'Cash' && stressed) unit *= 1.6;
+    if (k === weak.key) unit += 0.8;
+    v += unit * size;
+  }
+  return v;
+}
+
+
+function botDecision(state, n) {
+  const t = state.turn, k = C[n], p = PERSONA[n], s = state.st[n];
+  const why = [];
+  const stressed = stressOf(state, n) > 0.45;
+  const a = eventValue(state, n, 'A', stressed), b = eventValue(state, n, 'B', stressed);
+  const event = a >= b ? 'A' : 'B';
+
+  const target = p.target;
+  // Research and pacts first: they change this year's money.
+  const track = botTrack(state, n);
+  const base0 = previewBudget(state, n, { event, borrow: 0, target }).budget;
+  const bt = {};
+  for (const b of landing(state, t)) {
+    const owner = ownerOf(state, b);
+    if (owner === n) { why.push(`owns the breakthrough ${BT[b.id].name}`); continue; }
+    bt[b.id] = botResponse(state, n, b, owner, base0, stressed);
+    if (bt[b.id] !== 'skip') why.push(`${{ license: 'licensed', copy: 'copied', codev: 'co-developed' }[bt[b.id]]} ${BT[b.id].name}`);
+  }
+  const Gp0 = worldPressure(state, t), accept = [], taken = new Set();
+  for (const o of offersOf(state, n, t)) {
+    const ex = PACTS[o.type].excl;
+    if (taken.has(o.type) || (ex && taken.has(ex))) continue;
+    if (accepts(state, n, o, { stressed, Gp: Gp0 }).ok) {
+      accept.push(o.id); taken.add(o.type);
+      why.push(`signed the ${PACTS[o.type].name} pact with ${o.host === n ? o.member : o.host}`);
+    }
+  }
+  const pact = { accept, break: [], propose: null };
+  let borrow = 0;
+  const trial = previewBudget(state, n, { event, borrow: 0, target, bt, pact });
+  if (!stressed && trial.budget < 0.5 * k.d * k.N && stressOf(state, n) < 0.3) {
+    borrow = 1;
+    why.push('borrowed 1 because the budget was thin and debt stress was low');
+  }
+  const q = previewBudget(state, n, { event, borrow, target, bt, pact });
+
+  const w = [...p.base];
+  const warn = shockWarning(n, t + 1);
+  if (warn && warn.metric !== 'Always') {
+    const now = warn.metric === 'Interest' ? state.hist[n].at(-1).interest : s[warn.metric];
+    const failing = warn.cmp === '<' ? now < warn.threshold : now > warn.threshold;
+    if (failing && ['Power', 'Grid', 'Water'].includes(warn.metric)) { w[0] += 0.4; why.push(`built infrastructure against the ${warn.name.toLowerCase()} warning`); }
+    if (failing && warn.metric === 'Talent') { w[2] += 0.3; why.push(`funded talent against the ${warn.name.toLowerCase()} warning`); }
+    if (failing && warn.metric === 'Innov') { w[1] += 0.3; why.push(`funded research against the ${warn.name.toLowerCase()} warning`); }
+    if (failing && warn.metric === 'H') { w[5] += 0.4; why.push(`bought energy security against the ${warn.name.toLowerCase()} warning`); }
+    if (failing && warn.metric === 'Adopt') { w[3] += 0.3; why.push(`pushed adoption against the ${warn.name.toLowerCase()} warning`); }
+  }
+  // Crisis meters: bots act once a meter looks dangerous. India's short-termist bot waits longer.
+  const m = crisisMeters(state, n, t), alarm = n === 'India' ? 0.85 : 0.7;
+  if (m.energy >= alarm) { w[5] += 0.35; why.push(`bought energy security: blackout risk at ${Math.round(m.energy * 100)}%`); }
+  if (m.water >= alarm) { w[0] += 0.3; why.push(`built infrastructure: water unrest risk at ${Math.round(m.water * 100)}%`); }
+  if (m.cyber >= alarm) { w[1] += 0.3; why.push(`funded research: cyber risk at ${Math.round(m.cyber * 100)}%`); }
+  const Gp = worldPressure(state, t);
+  if (Gp > 1.1 && k.importDep > 0.05) { w[5] += 0.25 * Math.min(2, Gp); why.push(`bought energy security because world energy pressure is ${Gp.toFixed(2)}`); }
+  if ((n === 'US' || n === 'China') && Gp > 1.3) { w[5] += 0.3; why.push('locked in energy as the world scrambles for it'); }
+  const weak = weakestLink(s);
+  if (weak.value < 3) { w[0] += 0.3; why.push(`fixed the weakest link (${weak.name})`); }
+  if (weak.value >= 8) { w[1] += w[0] * 0.6; w[0] *= 0.4; why.push('moved money from infrastructure to research: the links are already strong'); }
+  if (n !== 'US' && s.Talent < 6) { w[2] += 0.15; }
+  const F = frontier(t);
+  const labBots = ['US', 'China'];
+  if (!labBots.includes(n) && s.Lab < F - 3) w[4] = 0;
+  if (labBots.includes(n) && s.Lab < F + 1) { w[4] += 0.2; why.push('defended the frontier lab'); }
+
+  const total = w.reduce((x, y) => x + y, 0) || 1;
+  const pot = Math.max(0, q.budget) * (stressed ? 0.9 : 0.98);
+  const spend = w.map((x) => Math.floor((pot * x / total) * 100) / 100); // round down so rounding never overspends
+  if (stressed) why.push('held back 10% because debt stress is high');
+  return { event, borrow, target, spend, why, track, bt, pact };
+}
+
+function botLine(n, d) {
+  const top = d.spend.map((x, i) => [x, BUCKETS[i]]).filter(([x]) => x > 0.05).sort((x, y) => y[0] - x[0]).slice(0, 2)
+    .map(([x, name]) => `${name} ${x.toFixed(1)}`).join(', ');
+  const deals = d.why.filter((w) => /^(licensed|copied|co-developed|owns|signed)/.test(w));
+  const rest = d.why.filter((w) => !deals.includes(w));
+  return `${n} chose ${d.event}${d.borrow ? `, borrowed ${d.borrow}` : ''}; most money to ${top || 'nothing'}; research aimed at ${d.track || 'AI'}.` +
+    (deals.length ? ` ${deals.join('; ')}.` : '') + (rest.length ? ` Why: ${rest.slice(0, 2).join('; ')}.` : '');
+}
+
+// ---- news.js ----
+// CHOKEPOINT v3.1 front page. Made-up outlets react to what each country did and suffered this year.
+// Deterministic: the same game always prints the same paper. Satire hits every country.
+// Style guide (from Rahul's ratings, 29 Nov 2026): one line, specific, a twist at the end.
+// What landed: hypocrisy reversals, literal-minded geography, bureaucratic euphemism. What did not: plain cheering.
+
+
+
+const OUTLETS = {
+  bugle: { name: 'Bharat Bugle', city: 'Delhi', home: 'India' },
+  albion: { name: 'Albion Broadcasting Service', city: 'London', home: null },
+  gulf: { name: 'Gulf Horizon', city: 'Doha', home: 'UAE' },
+  harmony: { name: 'The Harmony Times', city: 'Beijing', home: 'China' },
+  ledger: { name: 'The Capital Ledger', city: 'New York', home: 'US' },
+  brussels: { name: 'The Brussels Bulletin', city: 'Brussels', home: 'EU' },
+  pagi: { name: 'Jakarta Pagi', city: 'Jakarta', home: 'Indonesia' },
+  courier: { name: 'Southern Cross Courier', city: 'Sydney', home: 'Australia' },
+};
+const HOME = Object.fromEntries(Object.entries(OUTLETS).filter(([, o]) => o.home).map(([k, o]) => [o.home, k]));
+
+// Stories about a specific event choice: country.turn.option -> [[outlet, headline], ...]
+const EVENT = {
+  'India.1.A': [['albion', 'India fast-tracks data centres; reservoirs to be fast-tracked later'],
+    ['bugle', 'World’s cloud giants bow before Indian land approvals, eventually']],
+  'India.1.B': [['ledger', 'India demands local partners; cloud giants discover the joint venture']],
+  'India.2.A': [['albion', 'India pays its scientists to stay, a radical idea']],
+  'India.2.B': [['bugle', 'Indian-origin CEOs now run half of Silicon Valley; India claims all of them, keeps none']],
+  'India.4.A': [['bugle', 'Self-reliance achieved: Indian servers now run foreign AI'],
+    ['harmony', 'Indian startup picks a foreign model; sovereignty scheduled for next quarter']],
+  'India.4.B': [['ledger', 'India blocks cheap foreign AI to protect expensive Indian AI it has not built yet']],
+  'India.7.A': [['harmony', 'Hegemonic chip deal leaves India free to choose from one supplier']],
+  'India.7.B': [['ledger', 'India stays non-aligned, buys chips from everyone at everyone’s prices']],
+  'India.9.B': [['albion', 'India announces a national frontier lab, to be completed by the next election year']],
+  'UAE.1.A': [['gulf', 'Visionary leadership turns desert into data centre; desert unavailable for comment'],
+    ['harmony', 'UAE free to buy any chip it likes, as long as it is American']],
+  'UAE.5.B': [['ledger', 'UAE gives its AI away; analysts search for the catch, find generosity, panic']],
+  'UAE.8.A': [['gulf', 'Falling oil prices handled with rising borrowing, a proven strategy']],
+  'EU.1.A': [['brussels', 'EU leads world in AI, measured in pages of regulation']],
+  'EU.1.B': [['albion', 'Brussels simplifies AI rules with a 400-page simplification package']],
+  'EU.2.A': [['ledger', 'Europe secures energy independence with American gas']],
+  'EU.2.B': [['brussels', 'Europe restarts nuclear plants it closed to be greener, to be greener']],
+  'EU.4.B': [['ledger', 'European AI champion finally achieves the European dream: an American owner']],
+  'EU.5.A': [['harmony', 'Europe’s sovereign cloud arrives, sovereign to Seattle']],
+  'EU.7.B': [['brussels', 'EU chip strategy updated: buy them']],
+  'Indonesia.1.A': [['albion', 'Batam boom: Singapore discovers land']],
+  'Indonesia.2.A': [['ledger', 'Indonesia bans raw ore exports; free traders demand the freedom to buy it cheap']],
+  'Indonesia.4.A': [['albion', 'Indonesia powers its AI future with the past']],
+  'Indonesia.7.A': [['ledger', 'Indonesia takes China’s smart-city loan; the city will be smart, the loan smarter']],
+  'Australia.1.A': [['courier', 'Land of sun, wind and data centres waiting for a grid connection']],
+  'Australia.2.B': [['courier', 'Australia digs up the future, ships it to China, buys it back with a chip on top']],
+  'Australia.4.A': [['harmony', 'Australia chooses chips over customers; customers take note']],
+  'Australia.7.B': [['courier', 'Australia apologises to China for something, details to follow']],
+  'Australia.9.A': [['courier', 'Nuclear power legalised in country that sells the world uranium']],
+  'US.1.A': [['ledger', 'Permitting reform cuts the wait for a grid connection to seven years, down from eight']],
+  'US.2.A': [['gulf', 'Washington brings democracy to Venezuela’s oil fields first'],
+    ['ledger', 'Venezuela reopens for business, mostly ours']],
+  'US.4.A': [['harmony', 'US approves chip sales to allies, list of allies updated weekly']],
+  'US.4.B': [['gulf', 'Washington protects free trade by banning it']],
+  'US.7.B': [['harmony', 'American labs move up-market as Chinese model moves into their market']],
+  'US.8.A': [['albion', 'Greenland data centre runs on free cooling and freely given sovereignty']],
+  'US.9.B': [['bugle', 'US closes its doors to Indian talent; Indian talent already runs the door company']],
+  'China.1.A': [['ledger', 'China answers chip controls with chips; lawyers baffled']],
+  'China.2.A': [['ledger', 'China builds reactors faster than America finishes environmental reviews']],
+  'China.2.B': [['harmony', 'China’s small reactors come with no strings, only cables']],
+  'China.4.A': [['ledger', 'China gives away its AI; Silicon Valley condemns unfair competition from free']],
+  'China.7.A': [['courier', 'China restricts rare earths; Australia digs faster, ships them to China']],
+};
+
+// Stories about shocks that hit (or missed) a country: shock name -> hit lines, miss lines
+const SHOCK = {
+  'Heatwave strains the grid': { hit: [['bugle', 'Power cuts a chance to reconnect with family, says minister with backup generator'],
+    ['albion', 'India’s AI ambitions overheat, literally']] },
+  'Strait of Hormuz closed for months': { hit: [['gulf', 'Strait closure reminds world that water is the new oil, and oil is still the oil']] },
+  'Brain-drain wave as foreign labs hire': { hit: [['bugle', 'Indian talent conquers Silicon Valley, leaves India to cheer from home']] },
+  'Expats leave after a regional scare': { hit: [['gulf', 'Expat exodus: UAE briefly meets its own population']] },
+  'Winter gas squeeze': { hit: [['brussels', 'Europe’s energy security strengthened by strongly worded statement']] },
+  'Compliance backlog stalls AI launches': { hit: [['brussels', 'AI launches paused for audit; the auditors’ AI also paused for audit']] },
+  'Java blackout': { hit: [['pagi', 'AI hub runs on hope and diesel during Java blackout']] },
+  'Nickel price crash': { hit: [['pagi', 'Nickel crash a buying opportunity, says country selling nickel']] },
+  'Bushfires cut transmission lines': { hit: [['courier', 'Bushfires cut power to data centres; the outback reclaims the cloud']] },
+  'Mineral prices slump': { hit: [['courier', 'Mineral prices fall; Australia reminded it sells rocks']] },
+  'Bond markets revolt': { hit: [['gulf', 'Bond markets punish Washington; Washington responds with more bonds']] },
+  'Grid freeze: utilities halt new hook-ups': { hit: [['ledger', 'Utilities freeze new hook-ups; data centres consider Greenland']] },
+  'Chip controls tighten again': { hit: [['harmony', 'New American chip rules make Chinese chips more patriotic']] },
+  'Taiwan Strait blockade': { hit: [['ledger', 'Blockade lets world discover where chips come from'],
+    ['albion', 'Experts urge every country to have built a chip fab in 2015']] },
+};
+
+// The shared world event of each year leads the paper.
+const WORLD_NEWS = {
+  1: ['albion', 'AI agents now do most office work, including the meetings about AI agents'],
+  2: ['albion', 'Ransomware gangs thank governments for digitising everything at once'],
+  3: ['harmony', 'Small reactors, big friendships: China ships nuclear power with free maintenance for ever'],
+  4: ['ledger', 'Quantum computers threaten all encryption; banks respond by changing passwords to quantum123'],
+  5: ['harmony', 'First Western small reactor opens, only years late and billions over: a triumph of the market'],
+  6: ['albion', 'Water shortages hit three continents; data centres say they are also very thirsty'],
+  7: ['albion', 'Computers made of human brain cells raise ethical questions, mostly from the brain cells'],
+  8: ['ledger', 'Energy prices soar; free market works perfectly, for sellers'],
+  '8calm': ['courier', 'Energy markets hold steady; traders report crippling boredom'],
+  9: ['albion', 'Seven governments face voters; all seven claim to have won the AI race'],
+};
+const WORLD_EXTRA = {};
+// Cutting red tape, as each home press sees it.
+const REFORM = {
+  India: ['bugle', 'Government cuts red tape; ribbon-cutting ceremony postponed pending approvals'],
+  EU: ['brussels', 'Brussels cuts red tape; new agency created to supervise the cutting'],
+  Indonesia: ['pagi', 'Jakarta cuts red tape, keeps the red'],
+  Australia: ['courier', 'Canberra cuts red tape; inquiry launched into the scissors'],
+  UAE: ['gulf', 'UAE cuts red tape it did not know it had'],
+};
+
+// Breakthroughs: a landing headline, then lines on the owner and on how others got it.
+// {O} owner, {C} the country responding, {B} breakthrough name, {Y} a year that will never come.
+const BT_LAND = {
+  shield: ['ledger', 'AI now defends against the AI attacks it also sells; analysts call it a complete market'],
+  drug: ['albion', 'First AI-designed drug approved; the AI asks to be named on the patent'],
+  agents: ['ledger', 'AI research agents now write the papers, review the papers and cite the papers'],
+  desal: ['gulf', 'Desalination goes cheap; Gulf reminds world it has been drinking the sea for decades'],
+  smr: ['harmony', 'Reactors now roll off assembly lines; protests still made by hand'],
+  neuro: ['albion', 'Brain-cell computers go on sale; ethicists ask the cells, the cells ask for a pay rise'],
+  fusion: ['ledger', 'Fusion arrives inside the decade for the first time in seventy years; physicists check the calendar'],
+};
+const BT_OWN = {
+  India: ['bugle', 'India wins the patent on {B}; ministry names it after a scheme that already had a name'],
+  UAE: ['gulf', 'UAE wins the patent on {B}; visionary leadership foresaw it, then bought it'],
+  EU: ['brussels', 'Europe wins the patent on {B}; drafting of the rules to stop Europe using it begins at once'],
+  Indonesia: ['pagi', 'Indonesia wins the patent on {B}; Jakarta celebrates on slightly higher ground'],
+  Australia: ['courier', 'Australia wins the patent on {B}; plans to ship it raw to China and buy it back'],
+  US: ['ledger', 'America wins the patent on {B}; royalties earmarked for the next export ban'],
+  China: ['harmony', 'China wins the patent on {B}; win-win licence terms, China wins twice'],
+};
+// Lookup order: country.breakthrough, country, any.
+const BT_RESP = {
+  copy: { 'India.drug': ['bugle', 'India launches the generic before the press release ends'],
+    'India.drug.2': ['ledger', 'India copies the AI-designed drug; patients outraged by affordable prices'],
+    China: ['harmony', 'China independently invents {B}, one day after {O} published the paper'],
+    any: ['ledger', '{C} copies {O}’s {B}; {O} calls it theft, {C} calls it a tribute'] },
+  license: { any: ['albion', '{C} licenses {O}’s {B}; sovereignty now available on subscription'] },
+  codev: { EU: ['brussels', 'Europe co-develops {B}; the committee co-develops a committee'],
+    any: ['brussels', '{C} co-develops {B}; both sides claim they did the hard part'] },
+  skip: { any: ['courier', '{C} skips {B}, promises its own version by {Y}'] },
+};
+// Pacts: one line for the signing; a hypocrisy line when a country that signed the same pact scolds the newcomer.
+const PACT_NEWS = {
+  chips: ['harmony', '{M} joins the US chip club; membership includes a lecture on free trade'],
+  factory: ['ledger', '{M} sends its inventions to Chinese factories; Washington remembers {M} exists, cuts its chips'],
+  energy: ['gulf', '{H} sells {M} energy security, invoiced monthly'],
+  talent: ['albion', '{M} and {H} swap researchers; both sides say they got the better half'],
+  water: ['gulf', '{M} buys water technology; the water ministry finally has some'],
+  allyfab: ['courier', 'Japan agrees to build {M}’s inventions, politely and on schedule, the schedule being next year'],
+};
+const PACT_HYPOCRISY = {
+  chips: '{O} warns {M} the US chip pact threatens its independence; {S} signed it in {Y}',
+  factory: '{O} warns {M} against Chinese factories; {S} has used them since {Y}',
+  energy: '{O} lectures {M} on energy dependence; {S} signed the same supply deal in {Y}',
+  talent: '{O} accuses {M} of poaching researchers; {S} signed the same swap in {Y}',
+  water: '{O} mocks {M} for buying water technology; {S} bought the same kit in {Y}',
+  allyfab: '{O} says {M} has outsourced its future to Japan; {S} did it first, in {Y}',
+};
+const PACT_BROKEN = ['albion', '{B} tears up its {P} with {X}; lawyers report a record year'];
+const HOME_OUTLET = { India: 'bugle', UAE: 'gulf', EU: 'brussels', Indonesia: 'pagi', Australia: 'courier', US: 'ledger', China: 'harmony' };
+const ONAME = { India: 'India', UAE: 'The UAE', EU: 'The EU', Indonesia: 'Indonesia', Australia: 'Australia', US: 'Washington', China: 'Beijing' };
+
+// Crises from the meters: country-specific lines first, then a line for anyone.
+const CRISIS_NEWS = {
+  energy: { India: ['bugle', 'Rolling blackouts are scheduled outages, ministry clarifies by candlelight'],
+    EU: ['brussels', 'Europe asks citizens to save energy so data centres can use it'],
+    any: ['albion', '{C} rations power; its AI asked to think less'] },
+  water: { Indonesia: ['pagi', 'Jakarta sinks a little faster; ministry calls it a soft landing'],
+    UAE: ['gulf', 'Protesters ask why data centres drink first; data centres too busy cooling to reply'],
+    any: ['albion', 'Protesters in {C} ask why data centres get water before people'] },
+  cyber: { Australia: ['courier', 'Massive breach exposes Australians’ data again, as tradition demands'],
+    any: ['ledger', '{C} hit by AI-powered breach; hackers praise its openness'] },
+};
+
+// Situations that are not tied to one card
+const CRISIS = {
+  India: ['bugle', 'Government blames 60 years of previous rule for India missing generative AI, invented in 2022'],
+  EU: ['brussels', 'Austerity returns to Europe, promises to be temporary, as always'],
+  UAE: ['gulf', 'UAE trims budget; visionary leadership now leaner and more visionary'],
+  Indonesia: ['pagi', 'Budget cuts described as a strategic pause, not a pause'],
+  Australia: ['courier', 'Australia tightens its belt, finds it was already tight'],
+};
+// Several lines each, so a country's own paper never repeats itself within a game.
+const HOME_UP = {
+  India: ['India’s AI growth beats every country that agreed to be measured', 'India grows again; the Bugle grows its font size',
+    'Experts confirm India’s rise, experts confirmed by the Bugle'],
+  UAE: ['Visionary leadership delivers another visionary year', 'UAE grows so fast the skyline needs a software update',
+    'Another record year; the records were also built this year'],
+  EU: ['EU growth confirmed, pending a review of the confirmation', 'Europe grows; Commission drafts a regulation on growing',
+    'Growth returns to Europe, subject to a public consultation'],
+  Indonesia: ['AI growth on track, says ministry; track under construction', 'Indonesia grows; Jakarta grows too, mostly downwards',
+    'New growth figures beat targets set last week'],
+  Australia: ['Australia has a solid year, mostly by digging', 'Economy booms; Australians blame the weather anyway',
+    'Australia grows, ships the growth to China'],
+};
+const HOME_DOWN = {
+  India: ['Temporary dip in prosperity is a long-term investment, sources close to the dip confirm',
+    'Prosperity falls, but with more confidence than any other country'],
+  UAE: ['Minor correction in the UAE described as a visionary pause', 'UAE dips; a committee of visionaries is formed'],
+  EU: ['EU prosperity dips; Commission forms a working group on dipping', 'Europe shrinks, but in full compliance'],
+  Indonesia: ['Prosperity dips only in absolute terms, ministry clarifies', 'Slowdown is a strategic breathing space, says ministry, breathing heavily'],
+  Australia: ['Australia goes backwards, calls it reverse swing', 'Prosperity falls; Australians say she’ll be right. She isn’t'],
+};
+const SCARCITY = ['Energy scarcity hits importers; Gulf offers thoughts, prayers and long-term contracts',
+  'Importers discover energy has a price; exporters discover it has two',
+  'World energy squeeze tightens; Gulf announces sympathy at market rates'];
+const FLIGHT = ['Investors flee {C}: compute too low, excuses too high',
+  'Investors quit {C}, citing a shortage of computers and a surplus of plans'];
+
+const fmtEffects = (list) => list.map(([k, v]) => {
+  const name = { Cash: 'cash', Chip: 'chips', Conf: 'confidence', Rate: 'interest rate', Talent: 'talent', Boost: 'innovation boost',
+    Host: 'foreign dependence', Water: 'water', Grid: 'grid', DC: 'data centres', Adopt: 'adoption', Lab: 'lab', Innov: 'innovation',
+    Power: 'power', H: 'energy security', Supply: 'world energy supply', Quota: 'chip quota', Shield: 'cyber risk cut',
+    WaterCut: 'water build cost cut' }[k] || k;
+  if (v === 'US4') return 'chips +1 to +3';
+  const val = ['Adopt', 'Conf', 'Rate', 'Shield', 'WaterCut'].includes(k) ? `${v > 0 ? '+' : '−'}${Math.round(Math.abs(v) * 1000) / 10}%` : `${v > 0 ? '+' : '−'}${Math.round(Math.abs(v) * 100) / 100}`;
+  return `${name} ${val}`;
+}).join(', ');
+
+function facts(state) {
+  const t = state.turn - 1;
+  return COUNTRIES.map((c) => {
+    const h = state.hist[c][t], p = state.hist[c][t - 1];
+    return { c, t, ev: state.choices[c][t - 1], h, dP: h.P - p.P, pct: (h.P / p.P - 1) * 100 };
+  });
+}
+
+// Returns up to 3 clippings for the viewer: one from home, one from abroad about the viewer, one world story.
+function frontPage(state, viewer, used = []) {
+  const t = state.turn - 1, F = facts(state), me = F.find((f) => f.c === viewer);
+  const seen = new Set(used), out = [];
+  const take = (id, outlet, headline, about, dek) => {
+    if (seen.has(id) || out.some((x) => x.outlet === outlet) || out.length >= 4) return false;
+    seen.add(id); out.push({ id, outlet, ...OUTLETS[outlet], headline, about, dek, year: START_YEAR + t - 1 });
+    return true;
+  };
+  const card = (c, ev) => DECK[c][t];
+  const fresh = (prefix, lines) => { const i = lines.findIndex((_, k) => !seen.has(`${prefix}.${k}`)); return i < 0 ? null : [`${prefix}.${i}`, lines[i]]; };
+  const evDek = (f) => { const cd = card(f.c, f.ev); return cd ? `${f.c} chose: ${f.ev === 'A' ? cd[1] : cd[2]}. Effect: ${fmtEffects(f.ev === 'A' ? cd[3] : cd[4]) || 'none'}.` : ''; };
+  const shockDek = (f) => `${f.h.shock} hit ${f.c}.`;
+  const home = HOME[viewer];
+
+  // 0. The world event leads every edition.
+  const Gp0 = state.log.at(-1)?.Gp ?? 1;
+  const wkey = t === 8 && Gp0 <= 1.5 ? '8calm' : t;
+  if (WORLD_NEWS[wkey]) take(`world.${t}`, WORLD_NEWS[wkey][0], WORLD_NEWS[wkey][1], null, me.h.world ? `World event: ${me.h.world.name}. ${me.h.world.text}` : '');
+  // 1. Viewer: meter crises, fiscal crisis, shock, event, then home spin on the year
+  for (const c of me.h.crises || []) {
+    const [o, h] = CRISIS_NEWS[c][viewer] || CRISIS_NEWS[c].any;
+    take(`crisis.${c}.${viewer}.${t}`, o, h.replace('{C}', viewer), viewer, `${viewer}’s ${c} meter was full: crisis this year.`);
+  }
+  if (me.h.crisis && CRISIS[viewer]) take(`crisis.${viewer}.${t}`, CRISIS[viewer][0], CRISIS[viewer][1], viewer, `${viewer} is in a fiscal crisis: base budget halved.`);
+  if (me.h.hit && SHOCK[me.h.shock]) for (const [o, h] of SHOCK[me.h.shock].hit) take(`shock.${me.h.shock}.${o}`, o, h, viewer, shockDek(me));
+  for (const [o, h] of EVENT[`${viewer}.${t}.${me.ev}`] || []) take(`ev.${viewer}.${t}.${me.ev}.${o}`, o, h, viewer, evDek(me));
+  // Red-tape reform: every government cuts it its own way.
+  if (me.h.reformed && REFORM[viewer]) take(`reform.${viewer}.${t}`, REFORM[viewer][0], REFORM[viewer][1], viewer, `${viewer} cut red tape: more of its builds happen this year, and private investors put in more.`);
+  // Breakthroughs: the viewer's own angle (owner, licence, copy...), then the landing itself.
+  const fill = (str, o) => str.replace(/\{(\w)\}/g, (m, k) => (o[k] ?? m));
+  const landed = Object.entries(state.bt || {}).filter(([, r]) => r.year === t);
+  const ownLine = (id, n) => take(`bt.own.${id}`, BT_OWN[n][0], fill(BT_OWN[n][1], { B: BT[id].short }), n, `${BT[id].name}: ${n} funded ${BT[id].track} research most, so it owns the IP and earns royalties.`);
+  for (const [id, rec] of landed) {
+    const b = BT[id], kind = rec.resp[viewer], owner = rec.owner || 'a global consortium';
+    const dek = `${b.name}: owned by ${owner}. ${viewer} ${{ own: 'owns it', license: 'licensed it', copy: 'copied it', codev: 'co-develops it', skip: 'skipped it' }[kind]}.`;
+    if (kind === 'own') ownLine(id, viewer);
+    else if (kind) {
+      const keys = [`${viewer}.${id}`, `${viewer}.${id}.2`, viewer, 'any'].filter((k) => BT_RESP[kind][k]);
+      for (const k of keys) if (take(`bt.${kind}.${id}.${viewer}.${k}`, BT_RESP[kind][k][0], fill(BT_RESP[kind][k][1], { C: viewer, O: owner, B: b.short, Y: START_YEAR + t + 20 }), viewer, dek)) break;
+    }
+  }
+  // Pacts the viewer signed or broke this year.
+  const deals = (state.deals || []).filter((x) => x.t === t && (x.kind === 'signed' || x.kind === 'broken'));
+  let hyp = false;
+  const pactLine = (x) => {
+    const P = PACTS[x.type].short;
+    if (x.kind === 'broken') { const other = x.by === x.host ? x.member : x.host; return take(`pact.broken.${x.type}.${x.by}.${t}`, PACT_BROKEN[0], fill(PACT_BROKEN[1], { B: x.by, P, X: other }), x.by, `${x.by} broke the ${PACTS[x.type].name} pact. It ends after ${START_YEAR + t - 1}.`); }
+    const dek = `${x.member} signed the ${PACTS[x.type].name} pact with ${x.host}, running ${START_YEAR + t} to ${START_YEAR + t + 2}.`;
+    const elder = !hyp && (state.deals || []).find((y) => y.kind === 'signed' && y.type === x.type && y.t < t && y.member !== x.member && y.member !== x.host && HOME_OUTLET[y.member]);
+    if (elder && take(`pact.hyp.${x.type}.${x.member}.${elder.member}`, HOME_OUTLET[elder.member], fill(PACT_HYPOCRISY[x.type], { O: ONAME[elder.member], S: ONAME[elder.member].replace(/^The /, 'the '), M: x.member, Y: START_YEAR + elder.t - 1 }), x.member, dek))
+      { hyp = true; return true; }
+    return take(`pact.${x.type}.${x.member}`, PACT_NEWS[x.type][0], fill(PACT_NEWS[x.type][1], { M: x.member, H: x.host }), x.member, dek);
+  };
+  for (const x of deals.filter((y) => y.member === viewer || y.host === viewer || y.by === viewer)) pactLine(x);
+  if (!out.some((x) => x.outlet === home)) {
+    const pick = fresh(`home.${viewer}.${me.dP >= 0 ? 'up' : 'down'}`, (me.dP >= 0 ? HOME_UP : HOME_DOWN)[viewer] || []);
+    if (pick) take(pick[0], home, pick[1], viewer, `Prosperity ${me.dP >= 0 ? '+' : '−'}${Math.abs(me.dP).toFixed(2)} this year.`);
+  }
+  if (me.h.flight < 1) { const pick = fresh(`flight.${viewer}`, FLIGHT); if (pick) take(pick[0], 'ledger', pick[1].replace('{C}', viewer), viewer, 'Private money cut by 30% because compute fell below 2.5.'); }
+
+  // 1d. The landing headlines, other owners, and other countries' pacts (hypocrisy first).
+  for (const [id, rec] of landed) {
+    take(`bt.land.${id}`, BT_LAND[id][0], BT_LAND[id][1], null, `Breakthrough: ${BT[id].name}. ${BT[id].text}`);
+    if (rec.owner && rec.owner !== viewer) ownLine(id, rec.owner);
+  }
+  for (const x of deals.filter((y) => !(y.member === viewer || y.host === viewer || y.by === viewer)).slice(0, 2)) pactLine(x);
+
+  // 2. World: other countries' crises, shocks and choices, US and China first, then everyone else
+  const others = F.filter((f) => f.c !== viewer).sort((a, b) => ['US', 'China'].indexOf(b.c) - ['US', 'China'].indexOf(a.c));
+  for (const f of others) for (const c of f.h.crises || []) {
+    const [o, h] = CRISIS_NEWS[c][f.c] || CRISIS_NEWS[c].any;
+    take(`crisis.${c}.${f.c}.${t}`, o, h.replace('{C}', f.c), f.c, `${f.c}’s ${c} meter was full: crisis this year.`);
+  }
+  if (WORLD_EXTRA[t]) take(`world.extra.${t}`, WORLD_EXTRA[t][0], WORLD_EXTRA[t][1], null, '');
+  for (const f of others) {
+    if (out.length >= 4) break;
+    if (f.h.hit && SHOCK[f.h.shock]) for (const [o, h] of SHOCK[f.h.shock].hit) take(`shock.${f.h.shock}.${o}`, o, h, f.c, shockDek(f));
+    for (const [o, h] of EVENT[`${f.c}.${t}.${f.ev}`] || []) take(`ev.${f.c}.${t}.${f.ev}.${o}`, o, h, f.c, evDek(f));
+  }
+  // 3. Energy market colour when energy is scarce
+  const Gp = state.log.at(-1)?.Gp ?? 1;
+  if (Gp > 1.3) { const pick = fresh('energy', SCARCITY); if (pick) take(pick[0], 'gulf', pick[1], null, `World energy pressure ${Gp.toFixed(2)}: importers pay more for fuel and builds.`); }
+  return out;
+}
+
+return { COUNTRIES, PLAYABLE, BOT_ONLY, BUCKETS, LINKS, LINK_KEYS, TURNS, START_YEAR, C, G, SCENARIOS, PROFILE, BUCKET_HELP, DECK, SHOCKS, VARS, WORLD, worldEvent, CRISIS_FROM, CRISES, EXPOSURE, meters, TRACKS, TRACK_HELP, BREAKTHROUGHS, BT, RESPONSES, KIND_FACTOR, COPY, CODEV, DIFFUSION, ROYALTY_YEARS, SCALE_YEARS, ROUTE, scaleFx, worldFunding, landsIn, landing, ownerOf, outlook, pendingTracks, responseEffects, responseText, PARTNER, YEARS, BREAK, WORSE, OFFER_YEARS, SELLERS, BUYERS, PACTS, pactsOf, activePacts, pactEffects, routeOf, offersFor, proposable, offerId, counterpart, accepts, makePact, isHumanPartner, VERSION, RESPONSE_KINDS, frontier, outcomes, DRIVERS, explainChange, eventEffects, newGame, isOver, worldPressure, previewBudget, offersOf, stressOf, redOf, answerTo, crisisMeters, shockWarning, resolveTurn, goalMet, scoreOf, runPlans, plan, PERSONA, botTrack, botResponse, botDecision, botLine, OUTLETS, fmtEffects, frontPage, proposable };
+})();
 const NAME = { Americas: 'Americas', Europe: 'Europe', Gulf: 'Gulf', SouthAsia: 'South Asia', EastAsia: 'East Asia', SEAsia: 'South-east Asia', Oceania: 'Oceania' };
 const HOME = { Americas: 'US', Europe: 'EU', Gulf: 'UAE', SouthAsia: 'India', EastAsia: 'China', SEAsia: 'Indonesia', Oceania: 'Australia' };
 let P = 'India';   // the country you play
@@ -269,7 +1834,7 @@ const start = () => ({
 let S = start();
 const RULES = [['i-chip','Chips',['Open','Licensed','Controlled']],['i-scale','Liability',['Light','Shared','Strict']],['i-data','Data',['Free','Mixed','Kept home']],['i-lock','Patents',['Open','Balanced','Locked']],['i-pass','Visas',['Open','Quota','Closed']]];
 const TREND = { UAE: 1.6, EU: 1.2, China: .9, India: .6, US: .3, Australia: -.2, Indonesia: -.5 };   // rival pace vs par each year [ASM]
-const RIVALS = () => Object.keys(TREND).map((n) => [n, n === P ? S.par : S.rv[n]]).sort((a, b) => b[1] - a[1]);
+const RIVALS = () => Object.keys(TREND).map((n) => [n, (n === P ? S.par : S.rv[n]) + econ(n)]).sort((a, b) => b[1] - a[1]);   // board points plus the economy vs bot pace
 const rankOf = (n) => RIVALS().findIndex(([m]) => m === n);
 const propCost = () => rankOf(P) < 2 ? 3 : 2;   // the top two face scrutiny: proposals cost more
 // Original cartoon archetypes, drawn in SVG. No real people.
@@ -357,6 +1922,7 @@ function chrome() {
   $('rivals').innerHTML = rv.map(([n, v], i) => { const w = Math.min(50, Math.abs(v) / 12 * 50);
     const tag = i < 2 ? '<svg class="ico s"><title>Scrutiny at the summit</title><use href="#i-eye"/></svg>' : i >= rv.length - 2 ? '<svg class="ico a"><title>Catch-up aid</title><use href="#i-lift"/></svg>' : '<span></span>';
     return `<span class="rv${n === P ? ' me' : ''}">${avatar(n, 20)}<span class="nmr">${n === P ? n + ' (you)' : n}</span><span class="mb"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${COL[n]}"></i></span><span class="num">${v >= 0 ? '+' : ''}${v.toFixed(1)}</span>${tag}</span>`; }).join('');
+  if (SG && S.plan) { $('sPlan').textContent = f2(Math.max(0, planQ().budget)); $('planB').classList.toggle('fresh', !S.plan.seen); } else $('sPlan').textContent = '–';
   $('sBud').textContent = S.bud.toFixed(1); $('sInf').textContent = S.inf; $('sPar').textContent = (S.par >= 0 ? '+' : '') + S.par.toFixed(1);
   document.querySelectorAll('.pb').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === S.posture)));
   $('left').innerHTML = !S.posture ? 'Pick a posture' : S.left ? `${'<span class="tk"></span>'.repeat(S.left)} to place: tap a glowing region` : 'All tokens placed';
@@ -474,6 +2040,7 @@ function watchItems() {
   return [...S.intents.map((it) => [COL[it.who], `${it.who} pushes ${it.n} token into ${NAME[it.to]}`, false, it.to]),
     ...Object.entries(S.warn).map(([r, k]) => ['var(--warn)', `${DIS[k].n} warned for ${NAME[r]}${S.prep[r] ? ' (you prepared)' : ''}`, true, r]),
     ...Object.entries(S.hit).map(([r, k]) => ['var(--water)', `${DIS[k].n} hit ${NAME[r]} this year`, true, r]),
+    ...econWatch(),
     ...S.retal.map((x) => [COL[x.who] || 'var(--warn)', `Retaliation: ${x.text}`, true, REG[P]])];
 }
 const RULE_NOTE = ['How freely advanced chips cross borders. Controlled hurts chip importers.', 'Who pays when an AI system causes harm. Strict slows launches but builds trust.', 'Whether data can leave the country. Kept home favours big home markets.', 'How tightly new AI inventions are protected. Locked favours the leaders.', 'How easily skilled people move. Open lets rich countries hire engineers away from poorer ones. Closed keeps talent at home.'];
@@ -548,7 +2115,7 @@ function setupYear() {   // rivals show their next moves, a disaster is warned, 
   const ks = Object.keys(DIS), k = ks[Math.floor(rnd() * ks.length)], w = DIS[k].where[0] === 'HOME' ? [REG[P]] : DIS[k].where; S.warn = { [w[Math.floor(rnd() * w.length)]]: k };
   deal();
 }
-function newGame(p) { setPlayer(p); S = start(); S.started = true; setupYear(); chrome(); draw(); }
+function newGame(p) { setPlayer(p); S = start(); S.started = true; simStart(); setupYear(); chrome(); draw(); }
 const MOVES = [['US','Americas','Europe'],['China','EastAsia','SEAsia'],['EU','Europe','Gulf'],['UAE','Gulf','SouthAsia'],['China','EastAsia','SouthAsia'],['US','Americas','Oceania'],['Australia','Oceania','SEAsia'],['Indonesia','SEAsia','Oceania'],['US','Americas','Gulf']];
 function newYear() {
   S.retal = []; S.prep = {}; S.hint = {};
@@ -556,11 +2123,12 @@ function newYear() {
   S.par += S.posture === 'Build' ? 1.2 : S.posture === 'Deal' ? 1 : .6;
   for (const n of Object.keys(TREND)) if (n !== P) S.rv[n] += TREND[n] + (rnd() - .5) * 1.4;
   if (S.year === 2035) { S.over = true; S.posture = null; S.left = 0; S.hand = []; S.intents = []; S.warn = {}; chrome(); draw();
-    banner('Game over', `${P} ends ${(S.par >= 0 ? '+' : '') + S.par.toFixed(1)} vs par, rank ${rankOf(P) + 1} of 7`); $('end').disabled = false; return; }
+    banner('Game over', `${P} ends ${(S.par >= 0 ? '+' : '') + S.par.toFixed(1)} vs par, rank ${rankOf(P) + 1} of 7`); $('end').disabled = false; S.plan = null; setTimeout(() => sheet('report'), 2700); return; }
   S.year += 1; S.posture = null; S.left = 0; S.placed = 0;
   Object.keys(S.pacts).forEach((k) => { if (S.pacts[k] < S.year) delete S.pacts[k]; });
   S.bonus = Object.keys(S.pacts).reduce((n, k) => n + (PACTS[k].tokens || 0), 0);
-  setupYear(); chrome(); draw();
+  draftPlan(); setupYear(); chrome(); draw();
+  if (S.rep) setTimeout(() => sheet('report'), 2700);
   if (rankOf(P) >= 5) { S.bud += 1; toast(`Catch-up aid: you are in the bottom two, so you get +1 budget`); }
   if ([2029, 2032, 2035].includes(S.year)) banner(`${S.year} summit`, S.year === 2035 ? 'Final summit. It counts double.' : 'Propose one rule change. Influence buys votes.');
   else if (rankOf(P) < 5) toast(`${S.year}: pick a posture, then place tokens and play your cards`);
@@ -570,6 +2138,7 @@ $('end').onclick = () => {
   if (S.over) { $('help').onclick(); return; }
   if (!S.posture) { toast('Pick a posture first'); $('end').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
   $('pop').classList.remove('on'); $('end').disabled = true;
+  resolveEconomy();   // every country's national plan runs: yours as you set it, the rest as their bots choose
   let t = 0; const step = (ms, f) => setTimeout(f, t += ms);
   // 1. rivals carry out the moves they showed
   S.intents.forEach((it) => step(500, () => { const T = S.tok[it.to]; T.t.push(it.who); if (T.t.length > 3) T.t.shift(); draw(); bump(it.to, `${it.who} +1`); }));
@@ -589,13 +2158,246 @@ $('end').onclick = () => {
   // 4. a new year
   step(2700, newYear);
 };
+// ---- the economy layer: the v3.2.4 rules engine (SIM) runs under the board ----
+// Every country has a national budget split across six lines. You set yours in the National plan; bots set the rest.
+// Standings add your board points to how your economy runs against a bot playing your country (bot pace).
+let SG = null, SCN = 'calm', PARS = {};
+const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1), f2 = (x) => Number(x).toFixed(2), pct = (x) => `${Math.round(x * 100)}%`;
+const sgn = (x, d = 1) => `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(d)}`;
+const yr = (t) => 2026 + t;
+const BUCKET_SHORT = ['Infrastructure', 'R&D', 'Talent', 'Adoption', 'Frontier lab', 'Energy security'];
+function parFor(scn) {   // an all-bot game: par is what a bot would do in each seat
+  if (PARS[scn]) return PARS[scn];
+  let s = SIM.newGame({ scenario: scn, seats: {} });
+  const out = Object.fromEntries(SIM.COUNTRIES.map((n) => [n, [SIM.scoreOf(s, n).score]])), P0 = Object.fromEntries(SIM.COUNTRIES.map((n) => [n, [s.hist[n][0].P]]));
+  while (!SIM.isOver(s)) { const d = {}; for (const n of SIM.COUNTRIES) d[n] = SIM.botDecision(s, n); s = SIM.resolveTurn(s, d);
+    for (const n of SIM.COUNTRIES) { out[n].push(SIM.scoreOf(s, n).score); P0[n].push(s.hist[n].at(-1).P); } }
+  return (PARS[scn] = { score: out, P: P0 });
+}
+const econ = (n) => !SG ? 0 : (SIM.scoreOf(SG, n).score - parFor(SCN).score[n][SG.turn - 1]) / 10;   // economy vs bot pace, in board points [ASM]
+function draftPlan() {   // the adviser drafts the plan a bot would choose; the player can change any of it
+  if (!SG || SIM.isOver(SG)) { S.plan = null; return; }
+  const d = SIM.botDecision(SG, P);
+  S.plan = { event: d.event, borrow: d.borrow, target: d.target, spend: d.spend.map((x) => +x.toFixed(2)), track: d.track, bt: { ...d.bt },
+    pact: { accept: [...d.pact.accept], break: [], propose: null }, reform: false, why: d.why, seen: false };
+}
+function simStart() { SG = SIM.newGame({ scenario: SCN, seats: { [P]: 'human' } }); parFor(SCN); S.rep = null; S.lastRank = null; S.news = []; draftPlan(); }
+const planQ = () => SIM.previewBudget(SG, P, S.plan);
+// Resolve the year for every country: you play your plan, bots play theirs. Runs when you press End.
+function resolveEconomy() {
+  if (!SG || SIM.isOver(SG) || !S.plan) return;
+  const t = SG.turn, dec = {}, lines = {};
+  for (const n of SIM.COUNTRIES) {
+    if (n === P) dec[n] = { event: S.plan.event, borrow: S.plan.borrow, target: S.plan.target, spend: S.plan.spend.map(Number), track: S.plan.track,
+      bt: { ...S.plan.bt }, pact: { accept: [...S.plan.pact.accept], break: [...S.plan.pact.break], propose: S.plan.pact.propose }, reform: !!S.plan.reform };
+    else { dec[n] = SIM.botDecision(SG, n); lines[n] = SIM.botLine(n, dec[n]); }
+  }
+  const rank0 = rankOf(P);
+  SG = SIM.resolveTurn(SG, dec);
+  const page = SIM.frontPage(SG, P, S.news);
+  S.news = [...S.news, ...page.map((x) => x.id)];
+  S.rep = { t, page, lines, dec: dec[P], rank0 };
+  if (SIM.isOver(SG)) S.plan = null;   // no plan after 2035
+}
+// ---- pieces shared by the plan and the report ----
+const LINKS5 = [['Power', 'Power'], ['Grid', 'Grid'], ['Water', 'Water'], ['DC', 'Data centres'], ['Chip', 'Chips']];
+function chainHTML(s, prev) {
+  const v = LINKS5.map(([k]) => s[k]), wi = v.indexOf(Math.min(...v));
+  return `<div class="chain">${LINKS5.map(([k, l], i) => { const d = prev ? s[k] - prev[k] : 0;
+    return `<span class="lk${i === wi ? ' weak' : ''}" title="${l} ${f1(s[k])} of 10"><i style="height:${Math.max(6, s[k] * 10)}%"></i><b>${f1(s[k])}${Math.abs(d) > .05 ? `<em class="${d > 0 ? 'up' : 'down'}">${sgn(d)}</em>` : ''}</b><small>${l}</small></span>`; }).join('')}</div>
+    <p><small>The five links of your AI chain. Compute equals the weakest one (${LINKS5[wi][1].toLowerCase()}, ${f1(v[wi])}). Infrastructure money builds the weakest link first.</small></p>`;
+}
+const METERS4 = [['fiscal', 'Debt'], ['energy', 'Energy'], ['water', 'Water'], ['cyber', 'Cyber']];
+const tone = (v) => (v >= 1 ? 'm4' : v >= .75 ? 'm3' : v >= .5 ? 'm2' : 'm1');
+function projectMeters() {   // next year's meters if you keep this plan and everyone else plays as their bot
+  const t = SG.turn; if (t >= SIM.TURNS) return null;
+  const dec = {}; for (const n of SIM.COUNTRIES) dec[n] = n === P ? { ...S.plan, spend: S.plan.spend.map(Number) } : SIM.botDecision(SG, n);
+  const nx = SIM.resolveTurn(SG, dec); return { m: SIM.crisisMeters(nx, P, t + 1), cool: nx.cool[P] };
+}
+function metersHTML(ghost) {
+  const t = SG.turn, m = SIM.crisisMeters(SG, P, t), cool = (k, c = SG.cool[P], tt = t) => k !== 'fiscal' && tt <= (c?.[k] ?? 0);
+  return `<div class="meters4">${METERS4.map(([k, l]) => { const g = ghost?.m?.[k];
+    return `<div class="m4c ${cool(k) ? 'cool' : tone(m[k])}"><b>${pct(m[k])}</b><small>${l}${cool(k) ? ' · safe' : ''}</small><span class="mt"><i class="ml"></i>${g === undefined ? '' : `<i class="mg ${tone(g)}" style="width:${Math.min(100, g / 1.25 * 100)}%"></i>`}<i class="mn" style="width:${Math.min(100, m[k] / 1.25 * 100)}%"></i></span>${g === undefined ? '' : `<small class="${g >= 1 && !cool(k, ghost.cool, t + 1) ? 'down' : ''}">next ${cool(k, ghost.cool, t + 1) ? 'safe' : pct(g)}</small>`}</div>`; }).join('')}</div>
+    <p><small>Crisis meters. Energy, water or cyber at 100% (the white line) at the start of a year means that crisis hits that year${t < SIM.CRISIS_FROM ? ` (none before ${yr(SIM.CRISIS_FROM)})` : ''}. Debt above 100% two years running means austerity: your base budget halves. "Next" is next year on this plan.</small></p>` +
+    (ghost ? METERS4.filter(([k]) => k !== 'fiscal' && ghost.m[k] >= 1 && !cool(k, ghost.cool, t + 1)).map(([k, l]) => `<div class="alert bad"><b>${l} crisis next year on this plan.</b> Fix: ${SIM.CRISES[k].fix}.</div>`).join('') : '');
+}
+function shockHTML() {
+  const t = SG.turn, out = [], now = SIM.shockWarning(P, t), metric = (m) => (m === 'Interest' ? SG.hist[P].at(-1).interest : SG.st[P][m]);
+  if (now) { const q = SIM.previewBudget(SG, P, {}); out.push(q.hit ? `<div class="alert bad"><b>This year: ${now.name}.</b> It will hit you${now.metric === 'Always' ? ', though your own innovation softens it' : ` (${now.metric === 'H' ? 'energy security' : now.metric.toLowerCase()} is ${f2(metric(now.metric))})`}.</div>` : `<div class="alert"><b>This year: ${now.name}.</b> You are ready, so it misses you.</div>`); }
+  const nx = t < SIM.TURNS ? SIM.shockWarning(P, t + 1) : null;
+  if (nx) { if (nx.metric === 'Always') out.push(`<div class="alert warn"><b>Next year:</b> ${nx.text}</div>`);
+    else { const v = metric(nx.metric), ok = nx.cmp === '<' ? v >= nx.threshold : v <= nx.threshold; out.push(`<div class="alert ${ok ? '' : 'warn'}"><b>Next year:</b> ${nx.text} Now ${f2(v)}${ok ? ', so you are on track.' : '. Act this year.'}</div>`); } }
+  return out.join('');
+}
+function statsHTML(n = P) {
+  const h = SG.hist[n].at(-1), s = SG.st[n], tt = SG.turn - 1, F = SIM.frontier(Math.min(SG.turn, SIM.TURNS)), pace = parFor(SCN).P[n][tt];
+  const row = [['Prosperity', `${f2(h.P)}`, `bot pace ${f2(pace)}`], ['AI adoption', pct(s.Adopt)], ['Talent', f1(s.Talent), `max ${SIM.C[n].TalCap}`], ['Innovation', f1(s.Innov)],
+    ['Lab vs frontier', `${f1(s.Lab)} / ${f1(F)}`], ['Compute', f1(h.compute)], ['Energy security', f1(s.H)], ['Investor confidence', pct(s.Conf)], ['Debt', f1(s.Debt)],
+    ['Interest bill', f2(h.interest)], ['Hosting income', f2(h.HostRent)], ['AI stack you own', pct(h.Own)]];
+  return `<div class="st12">${row.map(([l, v, x]) => `<span><b>${v}</b><small>${l}${x ? ` (${x})` : ''}</small></span>`).join('')}</div>`;
+}
+const fx = (list) => SIM.fmtEffects(list) || 'nothing now';
+// ---- the national plan ----
+function planHTML() {
+  if (!SG || !S.plan) return `<h3>National plan</h3><p>The game is over. Play again to plan a new country.</p>`;
+  const d = S.plan, t = SG.turn, q = planQ(), card = SIM.DECK[P][t], s = SG.st[P];
+  const spent = d.spend.reduce((a, b) => a + Number(b), 0), budget = Math.max(0, q.budget), max = Math.max(1, Math.ceil(Math.max(budget, spent) * 2) / 2);
+  const lands = SIM.landing(SG, t), offers = SIM.offersOf(SG, P, t), mine = SIM.activePacts(SG, P, t), props = SIM.proposable(SG, P, t);
+  const pick = props.find((o) => o.id === d.pact.propose), ans = pick ? SIM.answerTo(SG, P, pick) : null;
+  const roleFx = (o) => SIM.PACTS[o.type][o.member === P ? 'member' : 'host'].map(([k, v]) => [k, o.member === P && o.worse && v < 0 ? v * 1.5 : v]);
+  const other = (o) => SIM.counterpart(o, P), red = SIM.redOf(SG, P), held = SG.rec[P].held || [0, 0];
+  const nb = SIM.landing(SG, t).length + offers.length + mine.length;
+  return `<h3>National plan, ${yr(t)}</h3>
+    <div class="hint">${avatar('adviser', 44)}<p>${S.plan.seen ? 'Your plan so far.' : 'I drafted this the way a cautious government would.'} <b>Goal for ${P}:</b> ${esc(SIM.PROFILE[P].goal)} Change anything, or keep it and press End on the board.</p></div>
+    <div class="pbar"><button class="sm" data-pa="adv">Use the adviser's plan</button><button class="sm" data-pa="rep" ${S.rep ? '' : 'disabled'}>Last year's report</button></div>
+    <h4>Your country now</h4>${chainHTML(s)}${statsHTML()}
+    <h4>World, shocks and crises</h4>${q.world ? `<div class="wev"><small>World event ${yr(t)}</small><b>${esc(q.world.name)}</b><span>${esc(q.world.text)}</span><small>Effect on ${P}: ${fx(q.worldFx)}.</small></div>` : ''}
+    <p><small>World energy pressure ${f2(q.Gp)}${q.Gp > 1 ? ': demand is above supply, so importers pay more for fuel and power' : ': supply covers demand'}.</small></p>
+    ${q.crises.map((c) => `<div class="alert bad"><b>${SIM.CRISES[c].name} this year.</b> Your ${c} meter was full: ${fx(SIM.CRISES[c].effects)}.</div>`).join('')}
+    ${metersHTML(projectMeters())}${shockHTML()}
+    <h4>1. This year's headline</h4><p class="hl">${esc(card[0])}</p>
+    ${['A', 'B'].map((k, i) => `<button class="opt${d.event === k ? ' on' : ''}" data-pa="ev" data-v="${k}"><b>${k}</b><span>${esc(card[i + 1])}<small>${esc(fx(SIM.eventEffects(SG, P, t, k) ? Object.entries(SIM.eventEffects(SG, P, t, k)).filter(([, v]) => Math.abs(v) > 1e-9) : []))}</small></span></button>`).join('')}
+    ${nb || props.length ? `<h4>2. Research breakthroughs and pacts</h4>` : ''}
+    ${lands.map((b) => { const owner = SIM.ownerOf(SG, b), txt = SIM.responseText(b, null, owner);
+      return `<div class="wev bt"><small>Breakthrough ${yr(t)} · ${b.track} research</small><b>${esc(b.name)}</b><span>${esc(b.text)}</span><small>Owner: ${owner || 'a global consortium'}, the top funder of ${b.track} research.</small></div>` +
+        (owner === P ? `<div class="alert ok"><b>You own it.</b> ${fx(SIM.responseEffects(b, 'own', s))} now, and royalties for 3 years.</div>` :
+          SIM.RESPONSE_KINDS.map((k) => `<button class="opt${d.bt[b.id] === k ? ' on' : ''}" data-pa="bt" data-id="${b.id}" data-v="${k}"><b>${SIM.RESPONSES[k].label}</b><span>${esc(txt[k])}<small>${esc(fx(SIM.responseEffects(b, k, s)))}</small></span></button>`).join('')); }).join('')}
+    ${offers.map((o) => { const on = d.pact.accept.includes(o.id), ex = SIM.PACTS[o.type].excl, clash = ex && d.pact.accept.some((id) => id.startsWith(`${ex}.`));
+      return `<div class="offer">${avatar(other(o), 34)}<div><b>${other(o)} offers: ${SIM.PACTS[o.type].name}</b>${o.reneg ? ' (renegotiated: your costs +50%)' : ''}<small>${esc(SIM.PACTS[o.type].text)} Runs ${yr(t + 1)} to ${yr(t + 3)}. You get ${fx(roleFx(o))} a year.</small>
+        ${clash ? '<small class="down">You cannot sign both the US chip pact and the China factory deal.</small>' : `<span class="seg"><button data-pa="offer" data-id="${o.id}" data-v="1" class="${on ? 'on' : ''}">Accept</button><button data-pa="offer" data-id="${o.id}" data-v="0" class="${on ? '' : 'on'}">Decline</button></span>`}</div></div>`; }).join('')}
+    ${mine.map((p) => { const brk = d.pact.break.includes(p.id), o = p.host === P ? p.member : p.host;
+      return `<div class="offer">${avatar(o, 34)}<div><b>${SIM.PACTS[p.type].name} with ${o}</b>, to ${yr(p.to)}<small>This year: ${fx(roleFx(p))}.</small>${p.to > t ? `<button class="sm${brk ? ' on' : ''}" data-pa="brk" data-id="${p.id}">${brk ? 'Breaking it (tap to keep)' : 'Break it'}</button><small>Breaking costs ${pct(-SIM.BREAK.conf)} confidence and ${-SIM.BREAK.cash} now.</small>` : ''}</div></div>`; }).join('')}
+    ${props.length ? `<p><label class="sel">Propose a pact (one a year): <select data-pa="propose"><option value="">No proposal</option>${props.map((o) => `<option value="${o.id}" ${o.id === d.pact.propose ? 'selected' : ''}>${SIM.PACTS[o.type].name} with ${other(o)}${o.type === 'energy' ? (o.member === P ? ' (you buy)' : ' (you sell)') : ''}</option>`).join('')}</select></label></p>
+      ${pick ? `<p><small>You would get ${fx(roleFx(pick))} a year, ${yr(t + 1)} to ${yr(t + 3)}. <span class="${ans.ok ? 'up' : ans.ok === false ? 'down' : ''}">${ans.ok ? 'They will accept: ' : ans.ok === false ? 'They will refuse: ' : ''}${esc(ans.why)}.</span></small></p>` : ''}` : ''}
+    <h4>3. Spend the national budget</h4>
+    <div class="money"><b>${f2(budget)}</b><span>to spend this year<small>Base ${f2(q.base)}${q.crisis ? ' (halved by austerity)' : ''}, interest −${f2(q.interest)}, fuel ${q.fuel >= 0 ? '−' : '+'}${f2(Math.abs(q.fuel))}${d.borrow ? `, borrowed +${d.borrow}` : ''}${Math.abs(q.eventCash) > .005 ? `, events, research and pacts ${sgn(q.eventCash, 2)}` : ''}${q.inc ? `, steering −${f2(q.inc)}` : ''}. Your card budget on the board is separate: it pays for deals and cards.</small></span></div>
+    ${SIM.BUCKETS.map((b, i) => `<div class="sl"><label for="pl${i}">${BUCKET_SHORT[i]}</label><output id="po${i}">${f2(d.spend[i])}</output><input id="pl${i}" type="range" min="0" max="${max}" step="0.05" value="${d.spend[i]}" data-i="${i}">
+      <small>${esc(SIM.BUCKET_HELP[i])}${i === 4 && s.Lab < SIM.frontier(t) - 3 ? ' <span class="down">Your lab is far behind the frontier.</span>' : ''}</small>${i === 1 ? `<span class="trk">Aim R&D at: ${SIM.TRACKS.map((tr) => `<button class="sm${d.track === tr ? ' on' : ''}" data-pa="track" data-v="${tr}" title="${esc(SIM.TRACK_HELP[tr])}">${tr}</button>`).join('')}</span><small>${esc(trackLine(d.track))}</small>` : ''}</div>`).join('')}
+    <div class="spent"><i style="width:${Math.min(100, budget > 0 ? spent / budget * 100 : 0)}%" class="${spent > budget + 1e-9 ? 'over' : ''}"></i></div><p id="pleft"><small>${leftText(spent, budget)}</small></p>
+    <p><small>Private investors add about <b>${f2(q.pv)}</b>${q.flight < 1 ? ' (cut by 30%: compute is too low)' : ''}${red > .05 ? `, less because of red tape` : ''}.</small></p>
+    <h4>4. Red tape, borrowing and private money</h4>
+    <p><small>Red tape <b>${pct(red)}</b>: that share of infrastructure and lab money waits a year for approvals, and a quarter of it is lost to delay.${held[0] + held[1] > .005 ? ` ${f2(held[0] + held[1])} approved from last year arrives now.` : ''}</small></p>
+    ${red > SIM.G.redFloor + 1e-9 ? `<button class="sm${d.reform ? ' on' : ''}" data-pa="reform">${d.reform ? 'Cutting red tape (tap to undo)' : 'Cut red tape'}</button><small> Costs ${SIM.G.reformCash} now and ${pct(SIM.G.reformConf)} confidence; red tape falls by ${pct(SIM.G.reformCut)}.</small>` : '<p><small>Red tape is at its floor.</small></p>'}
+    <p>Borrow this year: <span class="seg">${[0, 1, 2, 3].map((b) => `<button data-pa="borrow" data-v="${b}" class="${d.borrow === b ? 'on' : ''}">${b}</button>`).join('')}</span></p>
+    <p><small>Debt is for good: interest comes out of every future budget.</small></p>
+    <p><label class="sel">Steer private money to: <select data-pa="target">${['None', ...SIM.BUCKETS].map((b) => `<option ${d.target === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label></p>
+    <p><small>Steering costs ${SIM.G.incCost} a year. Changing it after the first year costs ${pct(SIM.G.reversal)} confidence.</small></p>
+    <button class="go1 done" data-pa="close">Done: back to the board</button>`;
+}
+function trackLine(tr) {
+  const b = SIM.BREAKTHROUGHS.find((x) => x.track === tr && !SG.bt?.[x.id]);
+  if (!b) return `Nothing left to discover in ${tr} before 2035. The money still raises innovation.`;
+  const o = SIM.outlook(SG, b, SG.turn);
+  return `Next in ${tr}: ${b.name}, due ${o.year > SIM.TURNS ? 'after 2035' : yr(o.year)}. Top funder so far: ${o.owner ? (o.owner === P ? 'you' : o.owner) : 'nobody'}. The top funder owns it.`;
+}
+const leftText = (spent, budget) => { const left = budget - spent; return `Planned ${f2(spent)} of ${f2(budget)}. ${left > .05 ? `${f2(left)} left: unspent money is lost.` : left < -.001 ? `<span class="down">Over by ${f2(-left)}: every line will be scaled down.</span>` : 'Fully planned.'}`; };
+function renderPlan() {
+  const big = $('big'), top = big.scrollTop || 0;
+  big.innerHTML = `<button class="close" aria-label="Close">&times;</button>${planHTML()}`; big.scrollTop = top; bindPlan();
+}
+function bindPlan() {
+  const big = $('big'), d = S.plan;
+  big.querySelector('.close').onclick = () => { $('modal').classList.remove('on'); chrome(); };
+  big.querySelectorAll('[data-pa]').forEach((el) => {
+    const a = el.dataset.pa;
+    if (el.tagName === 'SELECT') { el.onchange = () => { if (a === 'propose') d.pact.propose = el.value || null; else d.target = el.value; renderPlan(); }; return; }
+    el.onclick = () => {
+      if (a === 'close') { $('modal').classList.remove('on'); chrome(); return; }
+      if (a === 'rep') { sheet('report'); return; }
+      if (a === 'adv') { draftPlan(); S.plan.seen = true; toast("Back to the adviser's plan"); }
+      if (a === 'ev') d.event = el.dataset.v;
+      if (a === 'bt') d.bt[el.dataset.id] = el.dataset.v;
+      if (a === 'offer') { const id = el.dataset.id; d.pact.accept = d.pact.accept.filter((x) => x !== id); if (el.dataset.v === '1') d.pact.accept.push(id); }
+      if (a === 'brk') { const id = el.dataset.id; d.pact.break = d.pact.break.includes(id) ? d.pact.break.filter((x) => x !== id) : [...d.pact.break, id]; }
+      if (a === 'track') d.track = el.dataset.v;
+      if (a === 'borrow') d.borrow = +el.dataset.v;
+      if (a === 'reform') d.reform = !d.reform;
+      renderPlan();
+    };
+  });
+  big.querySelectorAll('input[type=range]').forEach((el) => {
+    const i = +el.dataset.i;
+    el.oninput = () => { d.spend[i] = +el.value; $('po' + i).textContent = f2(el.value); const q = planQ(), spent = d.spend.reduce((x, y) => x + y, 0), b = Math.max(0, q.budget);
+      const bar = big.querySelector('.spent i'); if (bar) { bar.style.width = `${Math.min(100, b > 0 ? spent / b * 100 : 0)}%`; bar.className = spent > b + 1e-9 ? 'over' : ''; }
+      $('pleft').innerHTML = `<small>${leftText(spent, b)}</small>`; };
+    el.onchange = () => renderPlan();
+  });
+}
+// ---- the year report ----
+const DRIVERS5 = { links: 'Links and compute', Adopt: 'AI adoption', Innov: 'Innovation', Lab: 'Frontier lab', time: 'The frontier moving on' };
+function reportHTML() {
+  const r = S.rep; if (!r) return '<h3>Year report</h3><p>No year has ended yet.</p>';
+  const t = r.t, a = SG.hist[P][t - 1], h = SG.hist[P][t], parP = parFor(SCN).P[P], dP = h.P - a.P;
+  const ex = SIM.explainChange(P, a, h, t - 1, t), mx = Math.max(.01, ...Object.values(ex).map(Math.abs));
+  const w = warnings(h, r.dec), rv = RIVALS(), rk = rankOf(P);
+  const over = SIM.isOver(SG), sc = SIM.scoreOf(SG, P);
+  const bt = Object.entries(SG.bt || {}).filter(([, x]) => x.year === t), deals = (SG.deals || []).filter((x) => x.t === t);
+  const KIND = { own: 'own', license: 'licensed', copy: 'copied', codev: 'are co-developing', skip: 'skipped' };
+  return `<h3>${over ? 'Final report, 2035' : `Year report, ${yr(t)}`}</h3>
+    <div class="money"><b>${f2(h.P)}</b><span>prosperity, ${sgn(dP, 2)} this year<small>Bot pace for ${P}: ${f2(parP[t])}. You are ${h.P >= parP[t] ? 'ahead of' : 'behind'} it by ${f2(Math.abs(h.P - parP[t]))}.</small></span></div>
+    ${over ? `<div class="alert ok"><b>${P} finishes rank ${rk + 1} of 7, ${sgn(rv[rk][1])} vs par.</b> Economy score ${f1(sc.score)} (growth ${pct(sc.growth)}, resilience ${f1(sc.res)}${sc.goal ? ', goal met: +25' : ', goal missed'}); bot pace ${f1(parFor(SCN).score[P][SIM.TURNS])}. Board points ${sgn(S.par)}.</div>` : ''}
+    <h4>Why prosperity moved</h4><div class="drv">${Object.entries(ex).map(([k, v]) => `<span><small>${DRIVERS5[k]}</small><em><i class="${v >= 0 ? 'pos' : 'neg'}" style="width:${Math.abs(v) / mx * 50}%;${v >= 0 ? 'left:50%' : 'right:50%'}"></i></em><b>${sgn(v, 2)}</b></span>`).join('')}</div>
+    <p><small>Each bar is that driver's exact share of the change, so they add up to ${sgn(dP, 2)}.</small></p>
+    ${chainHTML(SG.st[P], { Power: a.Power, Grid: a.Grid, Water: a.Water, DC: a.DC, Chip: a.Chip })}
+    ${h.crises?.length ? h.crises.map((c) => `<div class="alert bad"><b>${SIM.CRISES[c].name}.</b> Your ${c} meter was full: ${fx(SIM.CRISES[c].effects)}.</div>`).join('') : ''}
+    ${h.hit ? `<div class="alert bad"><b>${esc(h.shock)} hit you.</b></div>` : ''}
+    ${w.map(([c, x]) => `<div class="alert ${c}">${x}</div>`).join('')}
+    ${bt.length ? `<h4>Breakthroughs</h4>${bt.map(([id, x]) => `<p><b>${esc(SIM.BT[id].name)}</b>: owned by ${x.owner || 'a global consortium'}. You ${KIND[x.resp[P]]} it.</p>`).join('')}` : ''}
+    ${deals.length ? `<h4>Pacts</h4>${deals.filter((x) => x.by === P || x.host === P || x.member === P).map((x) => `<p><small>${x.kind === 'signed' ? `${x.by} signed the ${SIM.PACTS[x.type].name} (${x.host} and ${x.member}), ${yr(t + 1)} to ${yr(t + 3)}.` : x.kind === 'broken' ? `${x.by} broke the ${SIM.PACTS[x.type].name}.` : `${x.by} proposed the ${SIM.PACTS[x.type].name}; ${esc(x.why || 'the other side decides next year')}.`}</small></p>`).join('')}<p><small>${deals.filter((x) => x.kind === 'signed').length} pacts signed and ${deals.filter((x) => x.kind === 'broken').length} broken worldwide.</small></p>` : ''}
+    ${r.page.length ? `<h4>In the papers</h4><div class="paper">${r.page.map((c, i) => `<article style="--tilt:${[-1.2, .8, -.4, .5][i]}deg"><header><b>${esc(c.name)}</b><small>${esc(c.city)} · ${c.year}</small></header><h5>${esc(c.headline)}</h5>${c.dek ? `<p>${esc(c.dek)}</p>` : ''}</article>`).join('')}</div><p><small>All outlets are made up. The satire is about governments, rich and poor alike.</small></p>` : ''}
+    <h4>Standings</h4><table class="tbl"><tr><th>Country</th><th>vs par</th><th>Economy</th><th>Board</th></tr>${rv.map(([n, v], i) => `<tr class="${n === P ? 'me' : ''}"><td>${i + 1}. ${n === P ? n + ' (you)' : n}${n === P && r.rank0 !== null && r.rank0 !== i ? ` <span class="${i < r.rank0 ? 'up' : 'down'}">${i < r.rank0 ? '▲' : '▼'}</span>` : ''}</td><td>${sgn(v)}</td><td>${sgn(econ(n))}</td><td>${sgn(n === P ? S.par : S.rv[n])}</td></tr>`).join('')}</table>
+    <details><summary>What the bots did</summary>${Object.entries(r.lines).map(([n, x]) => `<p><small>${esc(x)}</small></p>`).join('')}</details>
+    ${over ? '<button class="go1 done" data-pa="again">Play again</button>' : `<button class="go1 done" data-pa="plan">Plan ${yr(t + 1)}</button>`}`;
+}
+function warnings(h, dec) {
+  const w = [], stress = SG.rec[P].stress.at(-1);
+  if (h.crisis) w.push(['bad', 'Fiscal crisis: austerity halved your base budget. Cut borrowing and interest to recover.']);
+  if (h.flight < 1) w.push(['bad', `Investors pulled back because compute was below ${SIM.G.flightThr}: private money cut by 30%.`]);
+  if (stress > SIM.G.crisisThr) w.push(['warn', `Debt stress is ${pct(stress)} of your base budget. Two years above ${pct(SIM.G.crisisThr)} triggers austerity.`]);
+  if (h.scale < 1) w.push(['warn', 'You planned more than you had, so every line was scaled down.']);
+  if (h.budget - h.spent > .3 && h.budget > 0) w.push(['warn', `${f1(h.budget - h.spent)} of your budget went unspent and was lost.`]);
+  if (dec && dec.spend[4] > 0 && h.Lab < h.F) w.push(['warn', `Your lab is behind the frontier (${f1(h.Lab)} vs ${f1(h.F)}), so it earns little.`]);
+  if (h.leak >= .03) w.push(['warn', `${pct(h.leak)} of your talent left this year.`]);
+  if (h.fuel > .3) w.push(['warn', `Fuel imports cost ${f2(h.fuel)} this year. Energy security cuts this.`]);
+  if (h.fuel < -.3) w.push(['ok', `Energy exports earned you ${f2(-h.fuel)} this year.`]);
+  return w;
+}
+SHEETS.plan = planHTML;
+SHEETS.report = reportHTML;
+
+function econWatch() {   // this year's shock and crises join the watch list
+  if (!SG || !S.plan || SIM.isOver(SG)) return [];
+  const q = planQ(), out = q.crises.map((c) => ['var(--bad)', `${SIM.CRISES[c].name} in ${P} this year`, true, REG[P]]);
+  if (q.hit) out.push(['var(--bad)', `${q.shock} will hit ${P} this year`, true, REG[P]]);
+  const nx = SG.turn < SIM.TURNS ? SIM.shockWarning(P, SG.turn + 1) : null;
+  if (nx) out.push(['var(--warn)', `Next year: ${nx.name.toLowerCase()} (see your plan)`, true, REG[P]]);
+  return out;
+}
+const you0 = SHEETS.you;
+SHEETS.you = () => you0() + (SG ? `<div class="srow"><svg class="ico"><use href="#i-build"/></svg><b>Economy vs bot pace: ${sgn(econ(P))}</b><small>How your national plan runs against a bot playing ${P}, in board points (a tenth of the economy score gap). Standings add this to your board points: ${sgn(S.par)} + ${sgn(econ(P))}.</small></div>
+  <div class="srow"><svg class="ico"><use href="#i-par"/></svg><b>Economy score ${f1(SIM.scoreOf(SG, P).score)}</b><small>100 × prosperity growth since 2027, plus 5 × resilience, plus 25 if you meet your goal: ${esc(SIM.PROFILE[P].goal)}</small></div>
+  <button class="go1 done" data-pa="plan">Open the national plan</button>` : '');
+const sheet0 = sheet;
+sheet = function (kind) {   // the plan and the report have their own buttons
+  sheet0(kind);
+  if (kind === 'plan') { if (S.plan) S.plan.seen = true; bindPlan(); chrome(); }
+  if (kind === 'you') $('big').querySelectorAll('[data-pa="plan"]').forEach((el) => el.onclick = () => sheet('plan'));
+  if (kind === 'report') $('big').querySelectorAll('[data-pa]').forEach((el) => el.onclick = () => { if (el.dataset.pa === 'plan') sheet('plan'); else { $('modal').classList.remove('on'); $('help').onclick(); } });
+};
+$('planB').onclick = () => sheet('plan');
+
 new ResizeObserver(() => $('pop').classList.remove('on')).observe(stage);
-setPlayer(P); setupYear(); chrome(); draw();
+setPlayer(P); simStart(); setupYear(); chrome(); draw();
 // ---- opener ----
 let pick = P;
-const drawPick = () => { $('pick').innerHTML = Object.keys(TREND).map((k) => `<button role="radio" aria-checked="${k === pick}" data-k="${k}">${avatar(k, 52)}<span>${k}</span></button>`).join(''); $('pick').querySelectorAll('button').forEach((b) => b.onclick = () => { pick = b.dataset.k; drawPick(); }); };
+let drawPick = () => { $('pick').innerHTML = Object.keys(TREND).map((k) => `<button role="radio" aria-checked="${k === pick}" data-k="${k}">${avatar(k, 52)}<span>${k}</span></button>`).join(''); $('pick').querySelectorAll('button').forEach((b) => b.onclick = () => { pick = b.dataset.k; drawPick(); }); };
+let pickS = SCN;
+const drawProf = () => { const f = SIM.PROFILE[pick]; $('prof').innerHTML = `<b>${pick}</b> <span>${esc(f.hand)}</span><span><i>Goal:</i> ${esc(f.goal)}</span><small>${esc(f.says)} ${esc(f.does.replace(/^Bot does:/, 'Played by a bot, it'))}</small>`;
+  $('scn').querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.s === pickS))); };
+$('scn').querySelectorAll('button').forEach((b) => b.onclick = () => { pickS = b.dataset.s; drawProf(); });
+const drawPick0 = drawPick; drawPick = () => { drawPick0(); drawProf(); };
 drawPick();
-function begin() { if (!S.started || S.over || pick !== P) newGame(pick); }
+function begin() { if (!S.started || S.over || pick !== P || pickS !== SCN) { SCN = pickS; newGame(pick); } }
 $('cast').innerHTML = ['adviser','Japan','scientist','labchief','captain'].map((k) => `<figure>${avatar(k, 56)}<figcaption>${CAST[k].r}</figcaption></figure>`).join('');
 $('cast').querySelectorAll('figure').forEach((f, i) => f.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 150 + i * 60, fill: 'backwards', easing: 'ease-out' }));
 const hideOpener = () => $('opener').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).onfinish = () => { $('opener').hidden = true; };
@@ -603,7 +2405,7 @@ $('tSkip').onclick = () => { begin(); hideOpener(); setTimeout(() => toast(`Your
 $('tStart').onclick = () => { begin(); hideOpener(); setTimeout(() => tour(0), 280); };
 $('deckB').onclick = () => sheet('deck');
 $('tDeck').onclick = () => { hideOpener(); setTimeout(() => sheet('deck'), 280); };
-$('help').onclick = () => { pick = P; drawPick(); $('pnote').hidden = !S.started || S.over; $('opener').hidden = false; $('opener').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); };
+$('help').onclick = () => { pick = P; pickS = SCN; drawPick(); $('pnote').hidden = !S.started || S.over; $('opener').hidden = false; $('opener').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); };
 // ---- tutorial: spotlight a real part of the board, with the adviser explaining it ----
 const TOUR = [
   ['#board', 'adviser', 'This is the world', 'Seven regions, linked by trade routes. Your home region is where you start strongest. Borders follow India\'s official map.'],
@@ -614,7 +2416,8 @@ const TOUR = [
   ['.panel[data-sheet="rivals"]', 'China', 'Standings vs par', 'Par is where an average player should be by now. Leaders face scrutiny. The last two get catch-up aid.'],
   ['.post', 'YOU', 'Pick a posture', 'Build grows your economy. Deal reaches further and earns influence. Defend halves disaster damage.'],
   ['#hand', 'scientist', 'Play cards', 'Cards bring warnings, breakthroughs, offers from other nations and summit votes. Tap one and the person behind it makes their pitch. Three a year, from a deck of 21.'],
-  ['#end', 'adviser', 'End the year', 'Rivals move, disasters strike, scores update. Then the next year begins. Tap the question mark to see this again.'],
+  ['#planB', 'labchief', 'Your national plan', 'Your country also runs an economy. Split the national budget across six lines, watch the crisis meters, and race for research breakthroughs. Your adviser drafts a plan each year, so you can leave it as it is.'],
+  ['#end', 'adviser', 'End the year', 'Every country runs its plan, rivals move, disasters strike. Then a year report shows what moved and why. Tap the question mark to see this again.'],
 ];
 let step = -1;
 function tour(i) {
