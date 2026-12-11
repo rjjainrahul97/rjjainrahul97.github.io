@@ -143,6 +143,11 @@ button:focus-visible,.hub:focus-visible{outline:2px solid var(--you);outline-off
 .op .tag{margin:6px 0 14px;font-size:clamp(16px,2.4vw,20px);color:#cfd9dc}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px;text-align:left}
 .why div{padding:10px 12px;border-radius:12px;background:#0e2129;border:1px solid var(--edge);font-size:14px;color:var(--muted)}.why b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.pickh{font:600 13px Barlow,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 6px}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:8px}
+.pick button{display:grid;justify-items:center;gap:4px;width:82px;padding:6px 4px;border-radius:12px;border:2px solid var(--edge);background:#0e2129;font-size:13px}
+.pick button .av{border-radius:50%}.pick button[aria-checked="true"]{border-color:var(--you);background:#2a2416;box-shadow:0 0 0 3px rgba(233,186,124,.25)}
+.pnote{margin:0 0 8px;font-size:13px;color:var(--warn)}
 .cast{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin-bottom:18px}
 .cast figure{margin:0;width:78px;display:grid;justify-items:center;gap:3px;font-size:11.5px;color:var(--muted);line-height:1.2}
 .cast figure .av{transition:transform .2s}.cast figure:hover .av{transform:translateY(-4px) rotate(-4deg)}
@@ -154,7 +159,7 @@ button:focus-visible,.hub:focus-visible{outline:2px solid var(--you);outline-off
 .coach b{font:600 17px "Barlow Condensed",sans-serif}.coach p{margin:2px 0 8px;font-size:14px;color:#cfd9dc}
 .cn{display:flex;gap:6px;align-items:center}.cn span{margin-right:auto;font-size:12px;color:var(--muted)}
 .cn button{min-height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--edge);background:#12262e;font-size:13px}.cn .nx{background:var(--you);color:#081319;border-color:var(--you);font-weight:600}
-@media(max-width:620px){.why{grid-template-columns:1fr}.cast figure{width:64px}}
+@media(max-width:620px){.why{grid-template-columns:1fr}.cast figure{width:64px}.pick button{width:70px}}
 .big .ico{width:44px;height:44px;color:#1d1d1d}.big h3{margin:6px 0 4px;font:700 26px "Barlow Condensed",sans-serif}.big p{margin:0 0 12px;font-size:15px}
 .opts{display:grid;gap:8px}.opts button{min-height:44px;border-radius:10px;border:1px solid #c9bfa8;background:#fffaf0;font-weight:600;text-align:left;padding:0 12px}
 .opts button span{font-weight:400;color:#666;font-size:13px}
@@ -190,7 +195,7 @@ button:focus-visible,.hub:focus-visible{outline:2px solid var(--you);outline-off
 <div class="app">
  <header class="bar">
   <span class="brand">Chokepoint</span><button class="help" id="help" aria-label="How to play" title="How to play">?</button><button class="help wide" id="deckB" title="See every card in the game">All cards</button>
-  <button class="yrs" data-sheet="years" aria-label="Year track: tap to enlarge"><span class="years" id="years"></span><span class="cap" id="yCap">Year 2031 of 2035 · diamonds are summits</span></button>
+  <button class="yrs" data-sheet="years" aria-label="Year track: tap to enlarge"><span class="years" id="years"></span><span class="cap" id="yCap">Year 2027 of 2035 · diamonds are summits</span></button>
   <div class="stats">
    <button class="stat" data-sheet="you"><span class="v"><svg class="ico"><use href="#i-coin"/></svg><span id="sBud">6.2</span></span><span class="cap">Budget</span></button>
    <button class="stat" data-sheet="you"><span class="v"><svg class="ico"><use href="#i-voice"/></svg><span id="sInf">3</span></span><span class="cap">Influence</span></button>
@@ -225,20 +230,20 @@ button:focus-visible,.hub:focus-visible{outline:2px solid var(--you);outline-off
    <div class="left" id="left">Pick a posture</div>
   </div>
   <div class="hand" id="hand"></div>
-  <button class="end" id="end"><span id="endT">End 2031</span><svg class="ico"><use href="#i-next"/></svg></button>
+  <button class="end" id="end"><span id="endT">End 2027</span><svg class="ico"><use href="#i-next"/></svg></button>
  </footer>
 </div>
 <div class="modal" id="modal"><div class="big" id="big"></div></div>
 <div class="opener" id="opener" role="dialog" aria-label="Welcome to Chokepoint">
  <div class="op">
   <h1>Choke<span>point</span></h1>
-  <p class="tag">2027 to 2035. Lead India through the fight over chips, data, talent and sea lanes.</p>
+  <p class="tag">2027 to 2035. Pick a country and lead it through the fight over chips, data, talent and sea lanes.</p>
   <div class="why">
    <div><b>What it is</b>A board game on a world map. Each year you pick a posture, place tokens in regions and play cards.</div>
    <div><b>Why it exists</b>To show how tech, trade and climate choices link up, and how one move by a rival changes yours.</div>
    <div><b>How you win</b>Hold regions, shape the world rules at summits, and end 2035 furthest above par.</div>
   </div>
-  <div class="cast" id="cast"></div>
+  <div class="pickh">Play as</div><div class="pick" id="pick" role="radiogroup" aria-label="Pick your country"></div><p class="pnote" id="pnote" hidden>Picking another country starts a new game.</p><div class="pickh">Also in the game</div><div class="cast" id="cast"></div>
   <div class="opb"><button class="go1" id="tStart">Show me how to play</button><button id="tSkip">Skip to the board</button><button id="tDeck">See all 21 cards</button></div>
  </div>
 </div>
@@ -249,24 +254,28 @@ button:focus-visible,.hub:focus-visible{outline:2px solid var(--you);outline-off
 const AT = {"Americas":[245,145],"Europe":[515,115],"Gulf":[647,195],"SouthAsia":[715,197],"EastAsia":[770,155],"SEAsia":[818,273],"Oceania":[862,355]}, COL = {"India":"#e9ba7c","UAE":"#8ccfb5","EU":"#9db4ff","Indonesia":"#f29e8e","Australia":"#d7c56b","US":"#8cbcca","China":"#c99ad6"};
 const NAME = { Americas: 'Americas', Europe: 'Europe', Gulf: 'Gulf', SouthAsia: 'South Asia', EastAsia: 'East Asia', SEAsia: 'South-east Asia', Oceania: 'Oceania' };
 const HOME = { Americas: 'US', Europe: 'EU', Gulf: 'UAE', SouthAsia: 'India', EastAsia: 'China', SEAsia: 'Indonesia', Oceania: 'Australia' };
+let P = 'India';   // the country you play
+const REG = Object.fromEntries(Object.entries(HOME).map(([r, n]) => [n, r]));
 const LINKS = [['SouthAsia','Gulf'],['SouthAsia','SEAsia'],['Gulf','Europe'],['Europe','Americas'],['SEAsia','Oceania'],['SEAsia','EastAsia']];
 const start = () => ({
-  year: 2031, posture: null, left: 0, played: [],
+  year: 2027, posture: null, left: 0, played: [], started: false,
   tok: { Americas: { p: ['US','US','US'], t: ['EU','India'] }, Europe: { p: ['EU'], t: ['US','US','US'] }, Gulf: { p: ['UAE','UAE'], t: ['India','US','China'] },
     SouthAsia: { p: ['India','India','US'], t: ['China','India'] }, EastAsia: { p: ['China','China','China'], t: ['US'] }, SEAsia: { p: ['Indonesia'], t: ['China','China','Indonesia'] },
     Oceania: { p: ['Australia','Australia','US'], t: ['Australia'] } },
-  intents: [{ who: 'US', from: 'Americas', to: 'Europe', n: 1 }, { who: 'China', from: 'EastAsia', to: 'SEAsia', n: 1 }],
-  warn: { Gulf: 'heat' }, hit: { SEAsia: 'flood' },
-  rules: [1, 0, 1, 1, 0], bud: 6.2, inf: 3, par: 1.2,
+  intents: [], warn: {}, hit: {},
+  rules: [1, 1, 1, 1, 1], bud: 6.2, inf: 3, par: 0, rv: { India: 0, US: 0, China: 0, EU: 0, UAE: 0, Indonesia: 0, Australia: 0 },
   hand: [], btUsed: [], offered: [], pacts: {}, hint: {}, retal: [], prep: {}, bonus: 0, placed: 0, over: false,
 });
 let S = start();
 const RULES = [['i-chip','Chips',['Open','Licensed','Controlled']],['i-scale','Liability',['Light','Shared','Strict']],['i-data','Data',['Free','Mixed','Kept home']],['i-lock','Patents',['Open','Balanced','Locked']],['i-pass','Visas',['Open','Quota','Closed']]];
-const RIVALS = () => [['UAE', 9.5], ['EU', 6.1], ['China', 3.8], ['India', S.par], ['US', -2.4], ['Australia', -5.9], ['Indonesia', -8.3]].sort((a, b) => b[1] - a[1]);
+const TREND = { UAE: 1.6, EU: 1.2, China: .9, India: .6, US: .3, Australia: -.2, Indonesia: -.5 };   // rival pace vs par each year [ASM]
+const RIVALS = () => Object.keys(TREND).map((n) => [n, n === P ? S.par : S.rv[n]]).sort((a, b) => b[1] - a[1]);
+const rankOf = (n) => RIVALS().findIndex(([m]) => m === n);
+const propCost = () => rankOf(P) < 2 ? 3 : 2;   // the top two face scrutiny: proposals cost more
 // Original cartoon archetypes, drawn in SVG. No real people.
 const CAST = {
   adviser: { r: 'Your adviser', skin: '#8a5636', hair: 'bun', hc: '#1d1816', out: '#e9ba7c', bg: '#2a3b42' },
-  India: { r: 'India delegate (you)', skin: '#a86b45', hair: 'short', hc: '#1d1816', out: '#e9ba7c', bg: '#3a3126' },
+  India: { r: 'India delegate', skin: '#a86b45', hair: 'short', hc: '#1d1816', out: '#e9ba7c', bg: '#3a3126' },
   US: { r: 'US delegate', skin: '#6e4129', hair: 'curly', hc: '#17120f', out: '#8cbcca', bg: '#22363d' },
   China: { r: 'China delegate', skin: '#efc6a0', hair: 'part', hc: '#1d1816', out: '#c99ad6', bg: '#32283a' },
   EU: { r: 'EU delegate', skin: '#f3d0b5', hair: 'bob', hc: '#b98a4e', out: '#9db4ff', bg: '#262f45' },
@@ -305,7 +314,9 @@ function avatar(k, size = 40) {
 const $ = (id) => document.getElementById(id), dyn = $('dyn'), svg = $('board'), stage = $('stage');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NS = 'http://www.w3.org/2000/svg';
-const reach = () => !S.posture ? [] : S.posture === 'Deal' ? ['SouthAsia','Gulf','SEAsia'] : ['SouthAsia','Gulf'];
+const NB = (r) => LINKS.filter((l) => l.includes(r)).map((l) => l[0] === r ? l[1] : l[0]);
+const reach = () => { if (!S.posture) return []; const h = REG[P], nb = NB(h); return S.posture === 'Deal' ? [h, ...nb] : [h, ...nb.slice(0, 1)]; };
+function setPlayer(p) { P = p; for (const k of Object.keys(TREND)) CAST[k].r = `${k} delegate${k === p ? ' (you)' : ''}`; }
 function control(r) {   // home advantage: home permanent tokens count double, home wins ties
   const c = {}, T = S.tok[r]; for (const o of [...T.p, ...T.t]) c[o] = (c[o] || 0) + 1;
   const h = HOME[r]; if (c[h]) c[h] += T.p.filter((o) => o === h).length + .5;
@@ -345,7 +356,7 @@ function chrome() {
   const rv = RIVALS();
   $('rivals').innerHTML = rv.map(([n, v], i) => { const w = Math.min(50, Math.abs(v) / 12 * 50);
     const tag = i < 2 ? '<svg class="ico s"><title>Scrutiny at the summit</title><use href="#i-eye"/></svg>' : i >= rv.length - 2 ? '<svg class="ico a"><title>Catch-up aid</title><use href="#i-lift"/></svg>' : '<span></span>';
-    return `<span class="rv${n === 'India' ? ' me' : ''}">${avatar(n, 20)}<span class="nmr">${n === 'India' ? 'India (you)' : n}</span><span class="mb"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${COL[n]}"></i></span><span class="num">${v >= 0 ? '+' : ''}${v.toFixed(1)}</span>${tag}</span>`; }).join('');
+    return `<span class="rv${n === P ? ' me' : ''}">${avatar(n, 20)}<span class="nmr">${n === P ? n + ' (you)' : n}</span><span class="mb"><i style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%;background:${COL[n]}"></i></span><span class="num">${v >= 0 ? '+' : ''}${v.toFixed(1)}</span>${tag}</span>`; }).join('');
   $('sBud').textContent = S.bud.toFixed(1); $('sInf').textContent = S.inf; $('sPar').textContent = (S.par >= 0 ? '+' : '') + S.par.toFixed(1);
   document.querySelectorAll('.pb').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === S.posture)));
   $('left').innerHTML = !S.posture ? 'Pick a posture' : S.left ? `${'<span class="tk"></span>'.repeat(S.left)} to place: tap a glowing region` : 'All tokens placed';
@@ -361,7 +372,7 @@ const DIS = {
   flood: { n: 'Flood or cyclone', who: 'scientist', where: ['SEAsia', 'SouthAsia', 'Oceania', 'EastAsia'], p: (r) => `Warm seas point to a strong cyclone season near ${NAME[r]}. Ports and data centres there are at risk.` },
   drought: { n: 'Drought', who: 'scientist', where: ['Gulf', 'Oceania', 'Europe', 'SouthAsia', 'Americas'], p: (r) => `Reservoirs in ${NAME[r]} are low. Data centres there may have to cut cooling water next year.` },
   quake: { n: 'Earthquake in a chip hub', who: 'scientist', where: ['EastAsia'], p: () => 'Stress is building on a fault under a chip-making hub in East Asia. A quake would cut chip supply for everyone.' },
-  cyber: { n: 'Grid cyberattack', who: 'adviser', where: ['SouthAsia'], p: () => 'Our grid operators see probing attacks. A large one could take down power to data centres next year.' },
+  cyber: { n: 'Grid cyberattack', who: 'adviser', where: ['HOME'], p: () => 'Our grid operators see probing attacks. A large one could take down power to data centres next year.' },
   lane: { n: 'Shipping lane closed', who: 'captain', where: ['Gulf', 'SEAsia'], p: (r) => `Insurers are pulling cover for ships near ${r === 'Gulf' ? 'Hormuz' : 'Malacca'}. If the lane shuts, trade through it slows for everyone.` },
 };
 const BTS = {
@@ -373,39 +384,40 @@ const BTS = {
   neuro: { t: 'Neuromorphic chips', own: 'Australia', fee: 1.5, gain: 'More compute for each unit of power' },
 };
 const PACTS = {
-  uschips: { by: 'US', t: 'US chip pact', p: 'Join our trusted chip supply line. You get a bigger share of advanced chips for three years.', get: 'More advanced chips for three years', cost: 'Exclusive. Ends any China fab deal, which costs trust and adds debt', par: .8, agenda: 'Read the fine print. Washington will want your vote for Controlled chips at the next summit, and you want them Open.' },
+  uschips: { by: 'US', t: 'US chip pact', p: 'Join our trusted chip supply line. You get a bigger share of advanced chips for three years.', get: 'More advanced chips for three years', cost: 'Exclusive. Ends any China fab deal, which costs trust and adds debt', par: .8, agenda: 'Read the fine print. Washington will want your vote for Controlled chips at the next summit. That ties your hands on chip imports.' },
   chinafab: { by: 'China', t: 'China fab deal', p: 'We will build a chip plant with you. Cheaper chips, and the right to one more token each year.', get: 'Cheaper chips and one more token each year', cost: 'The US cuts your chip quota at year end. Ends any US chip pact', par: .7, tokens: 1, agenda: 'The plant comes with their standards. Expect pressure to vote for Open patents, which helps them copy freely.' },
   japan: { by: 'Japan', t: 'Japan supplier deal', p: 'Our suppliers can ship precision parts for your fabs, and back one more token for you.', get: 'A little more chip supply and one more token', cost: '0.5 budget now', par: .4, tokens: 1, fee: .5 },
-  enUAE: { by: 'UAE', t: 'Gulf energy pact', p: 'Cheaper power for three years, and the right to place one more token in the Gulf.', get: 'Cheaper power and one more token in the Gulf', cost: '0.5 budget now', par: .5, tokens: 1, fee: .5, agenda: 'They will want your vote for free data flows at the summit. You want data kept at home.' },
+  enUAE: { by: 'UAE', t: 'Gulf energy pact', p: 'Cheaper power for three years, and the right to place one more token in the Gulf.', get: 'Cheaper power and one more token in the Gulf', cost: '0.5 budget now', par: .5, tokens: 1, fee: .5, agenda: 'They will want your vote for free data flows at the summit, whatever you think of it.' },
   enAUS: { by: 'Australia', t: 'Australian energy pact', p: 'Steady gas and solar power at a fixed price for three years.', get: 'Cheaper, steadier power', cost: '0.5 budget now', par: .5, fee: .5 },
   enIDN: { by: 'Indonesia', t: 'Indonesian energy pact', p: 'Power from our new geothermal plants for three years, at a friendly price.', get: 'Cheaper power', cost: '0.5 budget now', par: .45, fee: .5 },
   talentEU: { by: 'EU', t: 'EU talent deal', p: 'Our universities and yours swap researchers for three years. Both sides learn.', get: 'More skilled people in your labs', cost: 'Nothing up front', par: .6, agenda: 'Some of your best engineers may stay in Europe. The EU gains talent from this too.' },
 };
-const PREF = [0, 0, 2, 0, 2];   // India's preferred setting for each world rule
+const PREFS = { India: [0, 0, 2, 0, 2], UAE: [0, 0, 0, 1, 0], EU: [1, 2, 2, 2, 0], Indonesia: [0, 0, 2, 0, 2], Australia: [1, 0, 0, 1, 0], US: [2, 0, 0, 2, 0], China: [0, 0, 2, 0, 1] };   // from the sim [ASM]
+const pref = () => PREFS[P];
 function card(id) {
-  if (id.startsWith('w-')) { const k = id.slice(2), d = DIS[k], r = Object.keys(S.warn).find((x) => S.warn[x] === k) || d.where[0];
+  if (id.startsWith('w-')) { const k = id.slice(2), d = DIS[k], r = Object.keys(S.warn).find((x) => S.warn[x] === k) || (d.where[0] === 'HOME' ? REG[P] : d.where[0]);
     return { id, kind: 'warn', k, region: r, by: d.who, t: `${d.n} warned`, s: `${NAME[r]}, next year`, top: 'var(--warn)', p: d.p(r), get: 'Time to prepare', cost: 'Prepare costs 1 budget and halves the hit', o: [['Prepare', 'costs 1 budget, halves the hit'], ['Noted', 'Defend posture also halves it']] }; }
   if (BTS[id]) { const b = BTS[id], fine = (.6 * S.rules[3]).toFixed(1);
-    return { id, kind: 'bt', by: b.own, t: b.t, s: `${b.own}'s breakthrough`, top: '#c99ad6', agenda: b.agenda, p: `Our lab has cracked ${b.t.toLowerCase()}. We will license it to India for ${b.fee} budget, or build the next version with you for half that.`, get: b.gain, cost: `${b.fee} budget to license`,
+    return { id, kind: 'bt', by: b.own, t: b.t, s: `${b.own}'s breakthrough`, top: '#c99ad6', agenda: b.agenda, p: `Our lab has cracked ${b.t.toLowerCase()}. We will license it to you for ${b.fee} budget, or build the next version with you for half that.`, get: b.gain, cost: `${b.fee} budget to license`,
       o: [['License', `costs ${b.fee} budget, safe`], ['Co-develop', `costs ${(b.fee / 2).toFixed(1)}, adds innovation`], ['Copy', `free now. ${b.own} fines you ${fine} under the Patents rule and trust falls${b.own === 'US' ? '. The US also cuts your chip quota' : ''}`], ['Skip', 'you fall a year behind']] }; }
   if (PACTS[id]) { const c = PACTS[id]; return { id, kind: 'pact', ...c, s: `Offer from ${c.by}`, top: COL[c.by], o: [['Accept', c.get], ['Decline', 'keep your hands free']] }; }
   if (id === 'event') return { id, kind: 'event', by: 'adviser', t: 'Budget choice', s: 'Your adviser asks', top: 'var(--good)', p: 'We have a little room this year. Do we invest it, or keep it as cash for a rainy day?', o: [['Invest', 'costs 1.5 budget, adds innovation'], ['Keep cash', 'about +1.2 budget']] };
-  if (id === 'summit') return { id, kind: 'summit', by: 'adviser', t: 'Summit vote', s: `${S.year} summit`, top: '#9db4ff', p: 'Every country may propose one rule change. A proposal costs 2 influence. Which rule should we push?',
-    o: [...RULES.map(([, nm, pos], i) => [S.rules[i] === PREF[i] ? `${nm}: already where we want it` : `Push ${nm} toward ${pos[PREF[i]]}`, `now ${pos[S.rules[i]]}, costs 2 influence`]), ['Abstain', 'save your influence']] };
+  if (id === 'summit') return { id, kind: 'summit', by: 'adviser', t: 'Summit vote', s: `${S.year} summit`, top: '#9db4ff', p: `Every country may propose one rule change. A proposal costs ${propCost()} influence${propCost() > 2 ? ', because the leaders face scrutiny' : ''}. Which rule should we push?`,
+    o: [...RULES.map(([, nm, pos], i) => [S.rules[i] === pref()[i] ? `${nm}: already where we want it` : `Push ${nm} toward ${pos[pref()[i]]}`, `now ${pos[S.rules[i]]}, costs ${propCost()} influence`]), ['Abstain', 'save your influence']] };
 }
 const DECK = [...Object.keys(PACTS), ...Object.keys(BTS), ...Object.keys(DIS).map((k) => 'w-' + k), 'event', 'summit'];
 const RETAL = [
   ['US', 'US cuts your chip quota', 'If you join China\'s fab deal, or copy a US breakthrough. Fewer advanced chips for a year.'],
   ['China', 'Patent fine', 'If you copy a breakthrough, its owner fines you. The fine grows as the Patents rule moves from Open to Locked.'],
   ['EU', 'Trust falls', 'Copying makes every lab less willing to license to you. Your score dips.'],
-  ['India', 'Broken pact', 'The US chip pact and China\'s fab deal exclude each other. Switching ends the old one, costs trust and adds debt.'],
+  ['adviser', 'Broken pact', 'The US chip pact and China\'s fab deal exclude each other. Switching ends the old one, costs trust and adds debt.'],
 ];
 function deal() {   // up to 3 cards a year: a warning, the summit vote, a breakthrough, then an offer or a budget choice
   const h = [], w = Object.values(S.warn)[0];
   if (w) h.push('w-' + w);
   if ([2029, 2032, 2035].includes(S.year)) h.push('summit');
-  const bts = Object.keys(BTS).filter((b) => !S.btUsed.includes(b)), bt = bts[Math.floor(rnd() * bts.length)]; if (bt && h.length < 3) { h.push(bt); S.btUsed.push(bt); }
-  const offers = Object.keys(PACTS).filter((p) => !(S.pacts[p] >= S.year) && !S.offered.includes(p));
+  const bts = Object.keys(BTS).filter((b) => !S.btUsed.includes(b) && BTS[b].own !== P), bt = bts[Math.floor(rnd() * bts.length)]; if (bt && h.length < 3) { h.push(bt); S.btUsed.push(bt); }
+  const offers = Object.keys(PACTS).filter((p) => PACTS[p].by !== P && !(P === 'US' && p === 'chinafab') && !(P === 'China' && p === 'uschips') && !(S.pacts[p] >= S.year) && !S.offered.includes(p));
   if (h.length < 3 && offers.length) { const o = offers[Math.floor(rnd() * offers.length)]; h.push(o); S.offered.push(o); }
   if (h.length < 3) h.push('event');
   S.hand = h; S.played = []; S.hint = {};
@@ -422,7 +434,7 @@ function zoom(id, preview) {
   $('big').innerHTML = `<button class="close" aria-label="Close">&times;</button><div class="spk">${avatar(c.by, 84)}<div class="bub"><small>${CAST[c.by].r}${c.kind === 'pact' ? ' makes an offer' : ''}</small><b>${esc(c.t)}</b><p>“${esc(c.p)}”</p></div></div>
     ${c.get ? `<div class="terms"><div><b>You get</b>${esc(c.get)}</div><div><b>It costs</b>${esc(c.cost)}</div></div>` : ''}
     ${showHint ? `<div class="hint">${avatar('adviser', 40)}<p><b>${preview ? 'Hidden agenda (your adviser hints at it in some games)' : 'Your adviser, quietly'}:</b> ${esc(c.agenda)}</p></div>` : ''}
-    <div class="opts">${c.o.map(([a, b], i) => `<button data-i="${i}"${preview || (c.kind === 'summit' && i < 5 && S.rules[i] === PREF[i]) ? ' disabled' : ''}>${esc(a)}${b ? ` <span>${esc(b)}</span>` : ''}</button>`).join('')}</div>${preview ? '<p style="margin:10px 0 0;font-size:13px">Preview only. This card comes up in play.</p>' : ''}`;
+    <div class="opts">${c.o.map(([a, b], i) => `<button data-i="${i}"${preview || (c.kind === 'summit' && i < 5 && S.rules[i] === pref()[i]) ? ' disabled' : ''}>${esc(a)}${b ? ` <span>${esc(b)}</span>` : ''}</button>`).join('')}</div>${preview ? '<p style="margin:10px 0 0;font-size:13px">Preview only. This card comes up in play.</p>' : ''}`;
   $('modal').classList.add('on');
   $('big').animate([{ transform: 'scale(.7) translateY(60px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' });
   $('big').querySelector('.spk .av').animate([{ transform: 'translateX(-40px) rotate(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: 120, easing: 'cubic-bezier(.2,1.4,.5,1)', fill: 'backwards' });
@@ -439,7 +451,7 @@ function play(c, i) {
   const a = $('big').animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-160px) scale(.4) rotate(-8deg)', opacity: 0 }], { duration: 300, easing: 'ease-in' });
   a.onfinish = () => {
     $('modal').classList.remove('on');
-    if (c.kind === 'summit' && i < 5 && S.inf < 2) { toast('You need 2 influence to propose. Deal earns more.'); return; }
+    if (c.kind === 'summit' && i < 5 && S.inf < propCost()) { toast(`You need ${propCost()} influence to propose. Deal earns more.`); return; }
     S.played.push(c.id);
     if (c.kind === 'warn') { if (i === 0) { S.bud -= 1; S.prep[c.region] = true; toast(`Prepared: the ${DIS[c.k].n.toLowerCase()} will hit half as hard`, c.by); } else toast('Noted. Defend posture also halves the hit.', c.by); }
     else if (c.kind === 'bt') { const b = BTS[c.id];
@@ -454,7 +466,7 @@ function play(c, i) {
         toast(msg); }
       else toast(`${p.t} declined`, p.by); }
     else if (c.kind === 'event') { if (i === 0) { S.bud -= 1.5; S.par += .7; toast('Invested in your labs', 'adviser'); } else { S.bud += 1.2; toast('Cash kept: +1.2 budget', 'adviser'); } }
-    else if (c.kind === 'summit') { if (i < 5) { S.inf -= 2; S.rules[i] += Math.sign(PREF[i] - S.rules[i]); S.par += .6; toast(`Your proposal passed: ${RULES[i][1]} is now ${RULES[i][2][S.rules[i]]}`, 'adviser'); } else toast('You abstained', 'adviser'); }
+    else if (c.kind === 'summit') { if (i < 5) { S.inf -= propCost(); S.rules[i] += Math.sign(pref()[i] - S.rules[i]); S.par += .6; toast(`Your proposal passed: ${RULES[i][1]} is now ${RULES[i][2][S.rules[i]]}`, 'adviser'); } else toast('You abstained', 'adviser'); }
     chrome(); draw();
   };
 }
@@ -462,18 +474,18 @@ function watchItems() {
   return [...S.intents.map((it) => [COL[it.who], `${it.who} pushes ${it.n} token into ${NAME[it.to]}`, false, it.to]),
     ...Object.entries(S.warn).map(([r, k]) => ['var(--warn)', `${DIS[k].n} warned for ${NAME[r]}${S.prep[r] ? ' (you prepared)' : ''}`, true, r]),
     ...Object.entries(S.hit).map(([r, k]) => ['var(--water)', `${DIS[k].n} hit ${NAME[r]} this year`, true, r]),
-    ...S.retal.map((x) => [COL[x.who] || 'var(--warn)', `Retaliation: ${x.text}`, true, 'SouthAsia'])];
+    ...S.retal.map((x) => [COL[x.who] || 'var(--warn)', `Retaliation: ${x.text}`, true, REG[P]])];
 }
-const RULE_NOTE = ['How freely advanced chips cross borders. Controlled hurts importers such as India.', 'Who pays when an AI system causes harm. Strict slows launches but builds trust.', 'Whether data can leave the country. Kept home favours big home markets.', 'How tightly new AI inventions are protected. Locked favours the leaders.', 'How easily skilled people move. Open lets rich countries hire your engineers away. Closed keeps talent at home, so India wants it closed in this game.'];
+const RULE_NOTE = ['How freely advanced chips cross borders. Controlled hurts chip importers.', 'Who pays when an AI system causes harm. Strict slows launches but builds trust.', 'Whether data can leave the country. Kept home favours big home markets.', 'How tightly new AI inventions are protected. Locked favours the leaders.', 'How easily skilled people move. Open lets rich countries hire engineers away from poorer ones. Closed keeps talent at home.'];
 const SHEETS = {
   deck: () => { const grp = (t, ids) => `<h4>${t} (${ids.length})</h4><div class="deck">${ids.map((id) => { const c = card(id); return `<button data-z="${id}" style="--c:${c.top}">${avatar(c.by, 36)}<span><b>${esc(c.t)}</b><small>${esc(c.kind === 'warn' ? CAST[c.by].r + ' warns' : c.s)}${c.agenda ? ' · hidden agenda' : ''}</small></span></button>`; }).join('')}</div>`;
-    return `<h3>All cards</h3><p>21 cards and 4 kinds of retaliation. You draw three cards a year. Tap a card to hear its pitch.</p>` + grp('Offers from other nations', Object.keys(PACTS)) + grp('Breakthroughs', Object.keys(BTS)) + grp('Disaster warnings', Object.keys(DIS).map((k) => 'w-' + k)) + grp('Your own choices', ['event', 'summit']) +
+    return `<h3>All cards</h3><p>21 cards and 4 kinds of retaliation. You draw three cards a year. Offers and breakthroughs from your own country never come to you. Tap a card to hear its pitch.</p>` + grp('Offers from other nations', Object.keys(PACTS)) + grp('Breakthroughs', Object.keys(BTS)) + grp('Disaster warnings', Object.keys(DIS).map((k) => 'w-' + k)) + grp('Your own choices', ['event', 'summit']) +
       `<h4>Retaliations (4)</h4>` + RETAL.map(([w, t, d]) => `<div class="srow rt">${avatar(w, 30)}<b>${t}</b><small>${d}</small></div>`).join(''); },
   rules: () => `<h3>World rules</h3><p>Five rules shape what every country can do. Each sits at one of three settings. At each summit (2029, 2032, 2035) players vote to move one rule by one step.</p>` +
     RULES.map(([ic, nm, pos], i) => `<div class="srow"><svg class="ico"><use href="#${ic}"/></svg><b>${nm}</b><span class="steps">${pos.map((p, j) => `<span class="${j === S.rules[i] ? 'on' : ''}">${p}</span>`).join('')}</span><small>${RULE_NOTE[i]}</small></div>`).join(''),
   rivals: () => { const rv = RIVALS(), held = (n) => Object.keys(AT).filter((r) => control(r) === n).map((r) => NAME[r]).join(', ') || 'none';
     return `<h3>Standings vs par</h3><p>Par is the score an average player should have by this year. Above par means ahead. The top two face scrutiny at the summit, so their votes cost more. The bottom two get catch-up aid.</p><table class="tbl"><tr><th>Country</th><th>vs par</th><th>Regions held</th><th>Status</th></tr>` +
-    rv.map(([n, v], i) => `<tr><td><span style="display:flex;align-items:center;gap:8px">${avatar(n, 30)}${n === 'India' ? 'India (you)' : n}</span></td><td>${v >= 0 ? '+' : ''}${v.toFixed(1)}</td><td>${held(n)}</td><td>${i < 2 ? 'Scrutiny' : i >= rv.length - 2 ? 'Aid' : ''}</td></tr>`).join('') + '</table>'; },
+    rv.map(([n, v], i) => `<tr><td><span style="display:flex;align-items:center;gap:8px">${avatar(n, 30)}${n === P ? n + ' (you)' : n}</span></td><td>${v >= 0 ? '+' : ''}${v.toFixed(1)}</td><td>${held(n)}</td><td>${i < 2 ? 'Scrutiny' : i >= rv.length - 2 ? 'Aid' : ''}</td></tr>`).join('') + '</table>'; },
   watch: () => `<h3>Coming at year end</h3><p>Rivals show their next move a year ahead, and disasters are warned a year ahead, so you can respond first. All of these happen when you press End.</p>` +
     watchItems().map(([c, t, w, r]) => `<div class="srow" style="align-items:center"><span class="d" style="width:12px;height:12px;border-radius:${w ? '2px' : '50%'};background:${c};justify-self:center"></span><span style="display:flex;align-items:center;gap:8px">${esc(t)}<button class="show" data-r="${r}">Show on map</button></span></div>`).join(''),
   years: () => `<h3>Year track</h3><p>The game runs from 2027 to 2035, one turn a year. Summits come in 2029, 2032 and 2035. The 2035 summit counts double.</p>` +
@@ -509,7 +521,7 @@ function place(r) {
   const from = $('left').getBoundingClientRect(), to = svgPoint(...AT[r]), f = document.createElement('div'); f.className = 'fly'; document.body.append(f);
   const a = f.animate([{ left: from.left + 'px', top: from.top + 'px', transform: 'scale(1)' }, { left: (from.left + to.x) / 2 + 'px', top: Math.min(from.top, to.y) - 120 + 'px', transform: 'scale(1.6)', offset: .5 }, { left: to.x - 8 + 'px', top: to.y - 8 + 'px', transform: 'scale(1)' }], { duration: 650, easing: 'ease-in-out' });
   a.onfinish = () => {
-    f.remove(); S.left -= 1; S.placed += 1; const T = S.tok[r]; T.t.push('India'); let bumped = null; if (T.t.length > 3) bumped = T.t.shift();
+    f.remove(); S.left -= 1; S.placed += 1; const T = S.tok[r]; T.t.push(P); let bumped = null; if (T.t.length > 3) bumped = T.t.shift();
     chrome(); draw(); bump(r, '+1'); if (bumped) toast(`${bumped}'s oldest temporary token is pushed out of ${NAME[r]}`);
   };
 }
@@ -531,25 +543,31 @@ document.querySelectorAll('.pb').forEach((b) => b.onclick = () => {
   toast({ Build: 'Build: grow faster, place 2 tokens at home or with partners', Deal: 'Deal: place 2 tokens, neighbours included, and gain influence', Defend: 'Defend: halve disaster damage, keep home tokens safe, place 1' }[S.posture]);
   $('pop').classList.remove('on'); chrome(); draw();
 });
+function setupYear() {   // rivals show their next moves, a disaster is warned, and three cards are dealt
+  let pool = MOVES.filter(([who]) => who !== P); S.intents = [0, 1].map(() => { const [who, from, to] = pool[Math.floor(rnd() * pool.length)]; pool = pool.filter(([w]) => w !== who); return { who, from, to, n: 1 }; });
+  const ks = Object.keys(DIS), k = ks[Math.floor(rnd() * ks.length)], w = DIS[k].where[0] === 'HOME' ? [REG[P]] : DIS[k].where; S.warn = { [w[Math.floor(rnd() * w.length)]]: k };
+  deal();
+}
+function newGame(p) { setPlayer(p); S = start(); S.started = true; setupYear(); chrome(); draw(); }
 const MOVES = [['US','Americas','Europe'],['China','EastAsia','SEAsia'],['EU','Europe','Gulf'],['UAE','Gulf','SouthAsia'],['China','EastAsia','SouthAsia'],['US','Americas','Oceania'],['Australia','Oceania','SEAsia'],['Indonesia','SEAsia','Oceania'],['US','Americas','Gulf']];
 function newYear() {
   S.retal = []; S.prep = {}; S.hint = {};
   S.bud = Math.max(0, S.bud + 1.6 + (S.posture === 'Build' ? .6 : 0)); S.inf += S.posture === 'Deal' ? 2 : 1;
   S.par += S.posture === 'Build' ? 1.2 : S.posture === 'Deal' ? 1 : .6;
+  for (const n of Object.keys(TREND)) if (n !== P) S.rv[n] += TREND[n] + (rnd() - .5) * 1.4;
   if (S.year === 2035) { S.over = true; S.posture = null; S.left = 0; S.hand = []; S.intents = []; S.warn = {}; chrome(); draw();
-    const rank = RIVALS().findIndex(([n]) => n === 'India') + 1; banner('Game over', `India ends ${(S.par >= 0 ? '+' : '') + S.par.toFixed(1)} vs par, rank ${rank} of 7`); $('end').disabled = false; return; }
+    banner('Game over', `${P} ends ${(S.par >= 0 ? '+' : '') + S.par.toFixed(1)} vs par, rank ${rankOf(P) + 1} of 7`); $('end').disabled = false; return; }
   S.year += 1; S.posture = null; S.left = 0; S.placed = 0;
   Object.keys(S.pacts).forEach((k) => { if (S.pacts[k] < S.year) delete S.pacts[k]; });
   S.bonus = Object.keys(S.pacts).reduce((n, k) => n + (PACTS[k].tokens || 0), 0);
-  const pool = [...MOVES]; S.intents = [0, 1].map(() => { const [who, from, to] = pool.splice(Math.floor(rnd() * pool.length), 1)[0]; return { who, from, to, n: 1 }; });
-  const ks = Object.keys(DIS), k = ks[Math.floor(rnd() * ks.length)], w = DIS[k].where; S.warn = { [w[Math.floor(rnd() * w.length)]]: k };
-  deal(); chrome(); draw();
+  setupYear(); chrome(); draw();
+  if (rankOf(P) >= 5) { S.bud += 1; toast(`Catch-up aid: you are in the bottom two, so you get +1 budget`); }
   if ([2029, 2032, 2035].includes(S.year)) banner(`${S.year} summit`, S.year === 2035 ? 'Final summit. It counts double.' : 'Propose one rule change. Influence buys votes.');
-  else toast(`${S.year}: pick a posture, then place tokens and play your cards`);
+  else if (rankOf(P) < 5) toast(`${S.year}: pick a posture, then place tokens and play your cards`);
   $('end').disabled = false;
 }
 $('end').onclick = () => {
-  if (S.over) { S = start(); S.warn = { Gulf: 'heat' }; deal(); chrome(); draw(); toast('New game, India. Pick a posture.'); return; }
+  if (S.over) { $('help').onclick(); return; }
   if (!S.posture) { toast('Pick a posture first'); $('end').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
   $('pop').classList.remove('on'); $('end').disabled = true;
   let t = 0; const step = (ms, f) => setTimeout(f, t += ms);
@@ -559,46 +577,50 @@ $('end').onclick = () => {
   const [wr, wk] = Object.entries(S.warn)[0] || [];
   step(700, () => { S.intents = []; S.hit = {}; S.warn = {};
     if (wk && rnd() < .7) { S.hit[wr] = wk; draw(); ripple(wr, '#f2cf7a');
-      const shared = wk === 'quake' || wk === 'lane', mult = (S.posture === 'Defend' ? .5 : 1) * (S.prep[wr] ? .5 : 1), loss = +((shared ? .6 : wr === 'SouthAsia' ? 1.4 : .8) * mult).toFixed(1);
-      const T = S.tok[wr], k = T.t.indexOf('India'); if (k >= 0 && !shared) T.t.splice(k, 1);
+      const shared = wk === 'quake' || wk === 'lane', mult = (S.posture === 'Defend' ? .5 : 1) * (S.prep[wr] ? .5 : 1), loss = +((shared ? .6 : wr === REG[P] ? 1.4 : .8) * mult).toFixed(1);
+      const T = S.tok[wr], k = T.t.indexOf(P); if (k >= 0 && !shared) T.t.splice(k, 1);
       S.bud = Math.max(0, S.bud - loss); S.par -= loss / 2;
       toast(`${DIS[wk].n} hit ${NAME[wr]}${shared ? ', and trade slowed for everyone' : ''}. You lose ${loss} budget${mult < 1 ? ' (halved by ' + [S.posture === 'Defend' && 'Defend', S.prep[wr] && 'preparing'].filter(Boolean).join(' and ') + ')' : ''}`);
     } else if (wk) { draw(); toast(`The ${DIS[wk].n.toLowerCase()} warned for ${NAME[wr]} did not come`); }
     chrome(); });
   // 3. retaliation for copying, or for picking a side
-  S.retal.forEach((x) => step(2600, () => { S.bud = Math.max(0, S.bud + x.bud); S.par += x.par; bump('SouthAsia', '!'); ripple('SouthAsia', COL[x.who] || '#f2cf7a');
+  S.retal.forEach((x) => step(2600, () => { S.bud = Math.max(0, S.bud + x.bud); S.par += x.par; bump(REG[P], '!'); ripple(REG[P], COL[x.who] || '#f2cf7a');
     toast(`Retaliation: ${x.text}${x.bud ? `, ${(-x.bud).toFixed(1)} budget` : ''}`); chrome(); }));
   // 4. a new year
   step(2700, newYear);
 };
 new ResizeObserver(() => $('pop').classList.remove('on')).observe(stage);
-deal(); chrome(); draw();
+setPlayer(P); setupYear(); chrome(); draw();
 // ---- opener ----
-$('cast').innerHTML = ['adviser','India','US','China','EU','UAE','Japan','Indonesia','Australia','scientist','labchief','captain'].map((k) => `<figure>${avatar(k, 56)}<figcaption>${CAST[k].r}</figcaption></figure>`).join('');
+let pick = P;
+const drawPick = () => { $('pick').innerHTML = Object.keys(TREND).map((k) => `<button role="radio" aria-checked="${k === pick}" data-k="${k}">${avatar(k, 52)}<span>${k}</span></button>`).join(''); $('pick').querySelectorAll('button').forEach((b) => b.onclick = () => { pick = b.dataset.k; drawPick(); }); };
+drawPick();
+function begin() { if (!S.started || S.over || pick !== P) newGame(pick); }
+$('cast').innerHTML = ['adviser','Japan','scientist','labchief','captain'].map((k) => `<figure>${avatar(k, 56)}<figcaption>${CAST[k].r}</figcaption></figure>`).join('');
 $('cast').querySelectorAll('figure').forEach((f, i) => f.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 150 + i * 60, fill: 'backwards', easing: 'ease-out' }));
 const hideOpener = () => $('opener').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250 }).onfinish = () => { $('opener').hidden = true; };
-$('tSkip').onclick = () => { hideOpener(); setTimeout(() => toast('Your turn, India. Pick a posture, then place tokens on the glowing regions.'), 300); };
-$('tStart').onclick = () => { hideOpener(); setTimeout(() => tour(0), 280); };
+$('tSkip').onclick = () => { begin(); hideOpener(); setTimeout(() => toast(`Your turn, ${P}. Pick a posture, then place tokens on the glowing regions.`), 300); };
+$('tStart').onclick = () => { begin(); hideOpener(); setTimeout(() => tour(0), 280); };
 $('deckB').onclick = () => sheet('deck');
 $('tDeck').onclick = () => { hideOpener(); setTimeout(() => sheet('deck'), 280); };
-$('help').onclick = () => { $('opener').hidden = false; $('opener').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); };
+$('help').onclick = () => { pick = P; drawPick(); $('pnote').hidden = !S.started || S.over; $('opener').hidden = false; $('opener').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); };
 // ---- tutorial: spotlight a real part of the board, with the adviser explaining it ----
 const TOUR = [
-  ['#board', 'adviser', 'This is the world', 'Seven regions, linked by trade routes. India starts strong in South Asia. Borders follow India\'s official map.'],
+  ['#board', 'adviser', 'This is the world', 'Seven regions, linked by trade routes. Your home region is where you start strongest. Borders follow India\'s official map.'],
   ['.hub[data-r="Gulf"]', 'UAE', 'Region markers', 'The centre colour shows who holds a region. The number counts tokens. The ring shows each country\'s share. Tap one any time for details.'],
   ['.lane', 'captain', 'Sea lanes', 'Gold diamonds mark Hormuz and Malacca. When a chokepoint shuts, trade through it slows for everyone.'],
   ['.panel.w', 'US', 'Rivals show their hand', 'Arrows on the map and this panel show what rivals and the weather will do at year end. Plan around them.'],
   ['.panel[data-sheet="rules"]', 'EU', 'World rules', 'Five rules shape everyone\'s options. Summits in 2029, 2032 and 2035 vote to shift one rule a step.'],
   ['.panel[data-sheet="rivals"]', 'China', 'Standings vs par', 'Par is where an average player should be by now. Leaders face scrutiny. The last two get catch-up aid.'],
-  ['.post', 'India', 'Pick a posture', 'Build grows your economy. Deal reaches further and earns influence. Defend halves disaster damage.'],
+  ['.post', 'YOU', 'Pick a posture', 'Build grows your economy. Deal reaches further and earns influence. Defend halves disaster damage.'],
   ['#hand', 'scientist', 'Play cards', 'Cards bring warnings, breakthroughs, offers from other nations and summit votes. Tap one and the person behind it makes their pitch. Three a year, from a deck of 21.'],
   ['#end', 'adviser', 'End the year', 'Rivals move, disasters strike, scores update. Then the next year begins. Tap the question mark to see this again.'],
 ];
 let step = -1;
 function tour(i) {
   step = i; const spot = $('spot'), coach = $('coach');
-  if (i < 0 || i >= TOUR.length) { spot.hidden = coach.hidden = true; if (i >= TOUR.length) toast('Your turn, India. Pick a posture to start.'); return; }
-  const [sel, who, title, text] = TOUR[i], el = document.querySelector(sel); if (!el) return tour(i + 1);
+  if (i < 0 || i >= TOUR.length) { spot.hidden = coach.hidden = true; if (i >= TOUR.length) toast(`Your turn, ${P}. Pick a posture to start.`); return; }
+  const [sel, w0, title, text] = TOUR[i], who = w0 === 'YOU' ? P : w0, el = document.querySelector(sel); if (!el) return tour(i + 1);
   const b = el.getBoundingClientRect(), pad = 6;
   Object.assign(spot.style, { left: b.left - pad + 'px', top: b.top - pad + 'px', width: b.width + pad * 2 + 'px', height: b.height + pad * 2 + 'px' }); spot.hidden = false;
   coach.innerHTML = `${avatar(who, 58)}<div><b>${title}</b><p>${text}</p><div class="cn"><span>${i + 1} of ${TOUR.length}</span><button data-a="skip">Skip</button>${i ? '<button data-a="back">Back</button>' : ''}<button class="nx" data-a="next">${i === TOUR.length - 1 ? 'Play' : 'Next'}</button></div></div>`;
